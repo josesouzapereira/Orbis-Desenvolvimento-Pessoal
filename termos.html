@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Serviço | Orbis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Carregamento (Loading Screen) -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="particles-container"></div>
+        <div class="loading-content">
+            <div class="loading-logo-wrapper">
+                <div class="loading-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <h2 class="loading-brand">ORBIS</h2>
+            </div>
+            <div class="loading-messages" id="loadingMessages">Conectando talentos a oportunidades...</div>
+            <div class="loading-progress-container">
+                <div class="loading-progress-bar" id="loadingProgressBar"></div>
+            </div>
+            <div class="loading-percentage" id="loadingPercentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Decorações de Fundo -->
+    <div class="decoration dec-top-left" aria-hidden="true"></div>
+    <div class="decoration dec-bottom-right" aria-hidden="true"></div>
+
+    <!-- Cabeçalho Simplificado -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-text">ORBIS DESENVOLVIMENTO PROFISSIONAL</span>
+        </div>
+        <nav class="navigation">
+            <a href="index.html" class="btn btn-outline-alt" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Voltar ao Início</a>
+            <div class="header-controls" style="margin-left: 1rem;">
+                <button id="btnAccessibility" class="theme-btn" aria-label="Acessibilidade (Daltonismo)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                      <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                    </svg>
+                </button>
+                <div id="accessibilityMenu" class="access-menu">
+                    <button id="btn-mode-normal">Modo Normal</button>
+                    <button id="btn-mode-protanopia">Protanopia (Sem Vermelho)</button>
+                    <button id="btn-mode-deuteranopia">Deuteranopia (Sem Verde)</button>
+                    <button id="btn-mode-tritanopia">Tritanopia (Sem Azul)</button>
+                    
+                    <!-- Controles de Tamanho da Fonte -->
+                    <div class="tts-section">
+                        <h4>Tamanho da Fonte</h4>
+                        <div class="tts-buttons">
+                            <button id="btnFontDecrease" aria-label="Diminuir Fonte" title="Diminuir Fonte" style="font-weight: 800; font-size: 1rem;">A-</button>
+                            <button id="btnFontDefault" aria-label="Tamanho Padrão" title="Tamanho Padrão" style="font-weight: 800; font-size: 1.1rem;">A</button>
+                            <button id="btnFontIncrease" aria-label="Aumentar Fonte" title="Aumentar Fonte" style="font-weight: 800; font-size: 1.2rem;">A+</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="dark-mode-toggle" class="theme-btn" aria-label="Alternar tema">
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
+                    <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="terms-main">
+        <div class="terms-header reveal">
+            <!-- Ícone de Documento Jurídico -->
+            <div class="terms-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/><path d="M4.5 12.5A.5.5 0 0 1 5 12h3a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm0-2A.5.5 0 0 1 5 10h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm1.639-3.708 1.33.886 1.854-1.855a.25.25 0 0 1 .289-.047l1.888.974V8.5a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V8s1.54-1.274 1.639-1.208zM6.25 6a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/></svg>
+            </div>
+            <h1 class="terms-title">TERMOS DE SERVIÇO</h1>
+            <p class="terms-update">Última atualização: Junho de 2026</p>
+        </div>
+
+        <div class="terms-container">
+            <!-- Índice Lateral -->
+            <aside class="terms-sidebar reveal">
+                <div class="terms-sidebar-title">Índice</div>
+                <a href="#sec-1" class="terms-nav-link active">1. Sobre a Orbis</a>
+                <a href="#sec-2" class="terms-nav-link">2. Aceitação dos Termos</a>
+                <a href="#sec-3" class="terms-nav-link">3. Cadastro do Usuário</a>
+                <a href="#sec-4" class="terms-nav-link">4. Utilização da Plataforma</a>
+                <a href="#sec-5" class="terms-nav-link">5. Oportunidades Profissionais</a>
+                <a href="#sec-6" class="terms-nav-link">6. Serviços Disponibilizados</a>
+                <a href="#sec-7" class="terms-nav-link">7. Propriedade Intelectual</a>
+                <a href="#sec-8" class="terms-nav-link">8. Privacidade dos Dados</a>
+                <a href="#sec-9" class="terms-nav-link">9. Limitação de Responsabilidade</a>
+                <a href="#sec-10" class="terms-nav-link">10. Segurança</a>
+                <a href="#sec-11" class="terms-nav-link">11. Atualizações</a>
+                <a href="#sec-12" class="terms-nav-link">12. Contato e Declaração</a>
+            </aside>
+
+            <!-- Conteúdo Textual -->
+            <div class="terms-content reveal">
+                <p>Bem-vindo à Orbis. Ao acessar e utilizar esta plataforma, o usuário concorda com os presentes Termos de Serviço. Recomendamos a leitura atenta deste documento antes de utilizar nossos recursos e funcionalidades.</p>
+                
+                <section id="sec-1" class="terms-section">
+                    <h2>1. Sobre a Orbis</h2>
+                    <p>A Orbis é uma plataforma desenvolvida com o objetivo de promover a empregabilidade, a capacitação profissional e a conexão entre pessoas e oportunidades de desenvolvimento. O site possui finalidade educacional, informativa e demonstrativa, sendo um projeto acadêmico voltado para o aprendizado e aplicação de tecnologias web.</p>
+                </section>
+
+                <section id="sec-2" class="terms-section">
+                    <h2>2. Aceitação dos Termos</h2>
+                    <p>Ao navegar, cadastrar-se ou utilizar qualquer funcionalidade da plataforma, o usuário declara estar de acordo com todas as condições descritas neste documento.</p>
+                    <p>Caso não concorde com qualquer disposição destes Termos de Serviço, recomenda-se interromper a utilização da plataforma.</p>
+                </section>
+
+                <section id="sec-3" class="terms-section">
+                    <h2>3. Cadastro e Conta do Usuário</h2>
+                    <p>Alguns recursos podem exigir cadastro. Durante o processo de registro, o usuário deverá fornecer informações como:</p>
+                    <ul>
+                        <li>Nome completo</li>
+                        <li>Endereço de e-mail e Número de telefone</li>
+                        <li>Cidade e Área de interesse profissional</li>
+                        <li>Senha de acesso</li>
+                    </ul>
+                    <p>O usuário é responsável por manter a confidencialidade de suas informações de login e pela segurança de sua conta.</p>
+                </section>
+
+                <section id="sec-4" class="terms-section">
+                    <h2>4. Utilização da Plataforma</h2>
+                    <p>O usuário compromete-se a utilizar a Orbis de maneira ética, respeitosa e compatível com os objetivos da plataforma. Não é permitido:</p>
+                    <ul>
+                        <li>Fornecer informações falsas ou utilizar dados de terceiros sem autorização.</li>
+                        <li>Tentar acessar áreas restritas do sistema.</li>
+                        <li>Comprometer a segurança da plataforma.</li>
+                        <li>Publicar conteúdos ofensivos, discriminatórios ou ilegais.</li>
+                    </ul>
+                </section>
+
+                <section id="sec-5" class="terms-section">
+                    <h2>5. Oportunidades Profissionais</h2>
+                    <p>As vagas, mentorias, cursos e demais oportunidades exibidas podem possuir caráter ilustrativo, educacional ou demonstrativo.</p>
+                    <p>A Orbis não garante contratação, aprovação em processos seletivos ou obtenção de emprego por meio das informações apresentadas na plataforma.</p>
+                </section>
+
+                <section id="sec-6" class="terms-section">
+                    <h2>6. Serviços Disponibilizados</h2>
+                    <p>A plataforma pode oferecer funcionalidades como: Cadastro profissional, Painel de oportunidades, Mentorias, Desenvolvimento profissional, Comunidade de networking, Ferramentas de apoio à carreira e Recursos de orientação profissional.</p>
+                    <p>Novos serviços poderão ser adicionados futuramente sem necessidade de aviso prévio.</p>
+                </section>
+
+                <section id="sec-7" class="terms-section">
+                    <h2>7. Propriedade Intelectual</h2>
+                    <p>Todo o conteúdo presente na plataforma, incluindo Nome Orbis, Logotipo, Identidade visual, Layout, Textos, Elementos gráficos e Código-fonte desenvolvido para o projeto, é protegido por direitos autorais e não poderá ser reproduzido sem autorização.</p>
+                </section>
+
+                <section id="sec-8" class="terms-section">
+                    <h2>8. Privacidade dos Dados</h2>
+                    <p>A Orbis valoriza a privacidade dos usuários. As informações fornecidas durante o cadastro são utilizadas exclusivamente para fins de funcionamento da plataforma e melhoria da experiência do usuário.</p>
+                    <p>Os dados não serão comercializados ou compartilhados indevidamente.</p>
+                </section>
+
+                <section id="sec-9" class="terms-section">
+                    <h2>9. Limitação de Responsabilidade</h2>
+                    <p>A Orbis não se responsabiliza por:</p>
+                    <ul>
+                        <li>Interrupções temporárias do sistema ou Problemas de conexão do usuário.</li>
+                        <li>Informações inseridas incorretamente pelos usuários.</li>
+                        <li>Decisões tomadas com base nos conteúdos disponibilizados.</li>
+                    </ul>
+                    <p>Todos os recursos são fornecidos da forma como estão disponíveis no momento de acesso.</p>
+                </section>
+
+                <section id="sec-10" class="terms-section">
+                    <h2>10. Segurança da Plataforma</h2>
+                    <p>Embora sejam adotadas boas práticas de desenvolvimento, nenhuma plataforma digital pode garantir proteção absoluta contra falhas, ataques ou indisponibilidades. Os usuários devem adotar medidas de segurança adequadas para proteger suas informações pessoais.</p>
+                </section>
+
+                <section id="sec-11" class="terms-section">
+                    <h2>11. Atualizações dos Termos</h2>
+                    <p>A Orbis poderá modificar estes Termos de Serviço a qualquer momento para refletir melhorias, novas funcionalidades ou alterações necessárias ao funcionamento da plataforma. A versão mais recente permanecerá sempre disponível para consulta.</p>
+                </section>
+
+                <section id="sec-12" class="terms-section">
+                    <h2>12. Contato e Declaração Final</h2>
+                    <p>Caso tenha dúvidas sobre estes Termos de Serviço, entre em contato através dos canais oficiais disponibilizados pela plataforma.</p>
+                    <p><strong>Ao utilizar a Orbis, o usuário declara ter lido, compreendido e aceitado integralmente todas as condições estabelecidas neste documento.</strong></p>
+                </section>
+
+                <div class="terms-actions reveal">
+                    <button onclick="aceitarTermos()" class="btn btn-primary">Aceito os Termos</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" style="padding-top: 2rem;">
+        <div class="footer-bottom" style="border-top: none;">
+            <p>© 2026 Orbis Desenvolvimento Profissional. Termos atualizados em Junho de 2026.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Função para o botão Aceitar Termos
+        function aceitarTermos() {
+            alert('Obrigado! Seus termos foram aceitos e registrados na sessão.');
+            window.location.href = 'index.html';
+        }
+
+        // Lógica de "Scroll Spy" para a Barra Lateral iluminar conforme a leitura
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.terms-section');
+            const navLinks = document.querySelectorAll('.terms-nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <!-- Toast de Acessibilidade -->
+    <div id="toastNotification" class="toast-notification"></div>
+</body>
+</html>

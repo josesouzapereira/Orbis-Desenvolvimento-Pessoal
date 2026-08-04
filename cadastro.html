@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Orbis Desenvolvimento</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="split-layout">
+        
+        <!-- Lado Esquerdo: Branding e Ilustração -->
+        <div class="split-left">
+            <a href="index.html" class="btn-back-floating">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg> Voltar
+            </a>
+            <div class="split-left-content">
+                <h1>Comece sua jornada profissional.</h1>
+                <p>Conectamos talentos a oportunidades através de orientação, capacitação e desenvolvimento constante.</p>
+                
+                <!-- Ilustração Vetorial Clean de Crescimento (Nodes conectando) -->
+                <svg class="split-illustration" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="150" cy="150" r="140" fill="currentColor" opacity="0.1"/>
+                    <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M80 200 l40 -60 l40 20 l60 -80"/>
+                    <circle cx="80" cy="200" r="8" fill="currentColor"/>
+                    <circle cx="120" cy="140" r="8" fill="currentColor"/>
+                    <circle cx="160" cy="160" r="8" fill="currentColor"/>
+                    <circle cx="220" cy="80" r="12" fill="currentColor"/>
+                    <path fill="currentColor" opacity="0.3" d="M80 200 l40 -60 l40 20 l60 -80 v120 h-140 z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Lado Direito: Formulário Premium -->
+        <div class="split-right">
+            <div class="auth-card">
+                
+                <!-- Formulário de Cadastro -->
+                <div id="authFormContainer">
+                    <div class="auth-header">
+                        <h2>Crie sua conta</h2>
+                        <p>Junte-se à Orbis e alcance seu potencial.</p>
+                    </div>
+                    
+                    <form id="formCadastroPage">
+                        <div class="auth-input-group">
+                            <span class="auth-icon"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+                            <input type="text" id="cadNome" placeholder="Nome Completo" required>
+                        </div>
+                        
+                        <div class="auth-input-group">
+                            <span class="auth-icon"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.801V4.697l-5.803 3.546z"/></svg></span>
+                            <input type="email" id="cadEmail" placeholder="E-mail profissional" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="auth-input-group" style="flex:1;">
+                                <span class="auth-icon"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v2H6V3a2 2 0 0 1 2-2zm3 4V3a3 3 0 1 0-6 0v2H2.5a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-8a.5.5 0 0 0-.5-.5H11z"/></svg></span>
+                                <select id="cadArea" required style="padding-left: 2.8rem;">
+                                    <option value="" disabled selected>Área de interesse</option>
+                                    <option value="tecnologia">Tecnologia</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="vendas">Vendas e Comercial</option>
+                                    <option value="rh">Recursos Humanos</option>
+                                    <option value="design">Design (UI/UX)</option>
+                                    <option value="financeiro">Financeiro e Contábil</option>
+                                    <option value="juridico">Jurídico</option>
+                                    <option value="saude">Saúde</option>
+                                    <option value="engenharia">Engenharia</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="auth-input-group">
+                            <span class="auth-icon"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg></span>
+                            <input type="password" id="cadSenha" placeholder="Crie uma senha segura" required minlength="6">
+                            <button type="button" class="btn-toggle-pwd" data-target="cadSenha" aria-label="Mostrar senha"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></button>
+                        </div>
+                        
+                        <div class="pwd-strength-container">
+                            <div class="pwd-strength-bar"><div id="seg1" class="pwd-segment"></div><div id="seg2" class="pwd-segment"></div><div id="seg3" class="pwd-segment"></div></div>
+                            <div id="pwdStrengthText" class="pwd-strength-text"></div>
+                        </div>
+
+                        <div class="auth-input-group">
+                            <span class="auth-icon"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg></span>
+                            <input type="password" id="cadConfirmaSenha" placeholder="Confirme sua senha" required>
+                            <span id="pwdMatchError" class="auth-error hidden">As senhas não coincidem.</span>
+                        </div>
+                        
+                        <div class="auth-actions">
+                            <button type="submit" class="btn btn-primary w-100">Criar Conta</button>
+                            <a href="index.html" class="btn-secondary-link">Já tenho uma conta. Entrar agora</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tela de Sucesso -->
+                <div id="authSuccessContainer" class="auth-success-container hidden">
+                    <div class="success-circle">✓</div>
+                    <h2>Cadastro concluído!</h2>
+                    <p>Bem-vindo à Orbis. Sua jornada profissional começa agora e estamos muito felizes de tê-lo conosco.</p>
+                    
+                    <div class="auth-success-actions">
+                        <a href="perfil.html" class="btn btn-outline-alt">Ir para Meu Perfil</a>
+                        <a href="index.html" class="btn btn-primary">Página Inicial</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
