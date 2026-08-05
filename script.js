@@ -155,24 +155,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Botão Voltar ao Topo e Rolagem Suave (Smooth Scroll)
     const btnTopo = document.getElementById('btnTopo');
+    const headerOffset = 100;
+
+    const scrollToSection = (targetId) => {
+        const target = document.querySelector(targetId);
+        if (!target) return;
+
+        target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    };
+
     window.addEventListener('scroll', () => {
         if (btnTopo) btnTopo.style.display = window.scrollY > 300 ? 'flex' : 'none';
     });
+
     if (btnTopo) {
         btnTopo.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                const offset = 80;
-                const bodyRect = document.body.getBoundingClientRect().top;
-                const elementRect = target.getBoundingClientRect().top;
-                const elementPosition = elementRect - bodyRect;
-                window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+            const href = this.getAttribute('href');
+            if (href && href !== '#') {
+                scrollToSection(href);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-scroll-to]').forEach(element => {
+        element.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('data-scroll-to');
+            if (targetId) {
+                e.preventDefault();
+                scrollToSection(`#${targetId}`);
             }
         });
     });
@@ -192,9 +214,168 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', revealOnScroll);
     revealOnScroll(); 
 
-    // --- 7. SISTEMA DE CADASTRO (PÁGINA DEDICADA) ---
+    // --- 7. SISTEMA DE AUTENTICAÇÃO E CADASTRO ---
     const btnOpenCadastro = document.getElementById('btnOpenCadastro');
+    const btnStartNow = document.getElementById('btnStartNow');
     const formPage = document.getElementById('formCadastroPage');
+    const loginForm = document.getElementById('loginForm');
+    const btnForgotPassword = document.getElementById('btnForgotPassword');
+    const formSettings = document.getElementById('formSettings');
+    const settingsName = document.getElementById('settingsName');
+    const settingsEmail = document.getElementById('settingsEmail');
+    const settingsPhoto = document.getElementById('settingsPhoto');
+    const settingsCV = document.getElementById('settingsCV');
+    const settingsPassword = document.getElementById('settingsPassword');
+    const settingsPasswordConfirm = document.getElementById('settingsPasswordConfirm');
+    const profileCvLink = document.getElementById('profileCvLink');
+    const companiesSection = document.getElementById('companiesSection');
+    const jobListContainer = document.getElementById('jobListContainer');
+    const jobDetailContainer = document.getElementById('jobDetailContainer');
+    const myAppsContainer = document.getElementById('myAppsContainer');
+
+    function normalizeText(value) {
+        return (value || '').toString().trim();
+    }
+
+    function normalizeEmail(value) {
+        return normalizeText(value).toLowerCase();
+    }
+
+    function getStoredUserData() {
+        const directUser = localStorage.getItem('orbis_user');
+        if (!directUser) return null;
+
+        try {
+            const parsed = JSON.parse(directUser);
+            if (parsed && parsed.email) return parsed;
+        } catch (error) {
+            console.warn('Usuário salvo em formato inválido:', error);
+        }
+
+        return null;
+    }
+
+    function saveUserData(userData) {
+        const existingUser = getStoredUserData() || {};
+        const normalizedUser = {
+            nome: normalizeText(userData.nome || existingUser.nome || ''),
+            email: normalizeEmail(userData.email || existingUser.email || ''),
+            senha: normalizeText(userData.senha || existingUser.senha || ''),
+            area: normalizeText(userData.area || existingUser.area || 'Indefinido'),
+            foto: userData.foto != null ? userData.foto : (existingUser.foto || null),
+            cvName: userData.cvName != null ? userData.cvName : (existingUser.cvName || null),
+            cvData: userData.cvData != null ? userData.cvData : (existingUser.cvData || null)
+        };
+
+        localStorage.setItem('orbis_user', JSON.stringify(normalizedUser));
+        localStorage.setItem('orbis_logged_in', 'true');
+
+        const storedUsers = JSON.parse(localStorage.getItem('orbis_users') || '[]');
+        const filteredUsers = storedUsers.filter((user) => normalizeEmail(user.email) !== normalizeEmail(normalizedUser.email));
+        filteredUsers.push(normalizedUser);
+        localStorage.setItem('orbis_users', JSON.stringify(filteredUsers));
+
+        return normalizedUser;
+    }
+
+    function clearSession() {
+        localStorage.removeItem('orbis_user');
+        localStorage.removeItem('orbis_logged_in');
+    }
+
+    window.aceitarTermos = function() {
+        localStorage.setItem('orbis_terms_accepted', 'true');
+        addActionNotification('Termos aceitos', 'Você aceitou os Termos de Serviço.', 'success');
+        window.location.href = 'index.html';
+    };
+
+    const jobListings = [
+        { id: '1', title: 'Social Media Jr.', company: 'Orbis Tech', location: 'São Paulo, SP', modality: 'Presencial', type: 'Marketing', city: 'São Paulo', description: 'Criação de conteúdo, gestão de redes sociais e apoio em campanhas digitais.', status: 'open' },
+        { id: '2', title: 'Consultor de Carreira', company: 'Grupo HR+', location: '100% Remoto', modality: 'Remoto', type: 'Recursos Humanos', city: 'Brasil', description: 'Mentoria profissional, orientação de carreira e análise de perfil para clientes.', status: 'open' },
+        { id: '3', title: 'Estágio em Recursos Humanos', company: 'Talent Co.', location: 'Campinas, SP', modality: 'Híbrido', type: 'Recursos Humanos', city: 'Campinas', description: 'Apoio em recrutamento, triagem de currículos e contato com candidatos.', status: 'open' },
+        { id: '4', title: 'Analista de Marketing Digital', company: 'NovaMídia', location: 'São Paulo, SP', modality: 'Presencial', type: 'Marketing', city: 'São Paulo', description: 'Estratégias de mídias pagas, análise de performance e relatórios de campanhas.', status: 'open' },
+        { id: '5', title: 'Designer UI/UX', company: 'FlowLabs', location: 'Curitiba, PR', modality: 'Remoto', type: 'Design', city: 'Curitiba', description: 'Desenho de interfaces, prototipagem e testes de usabilidade para produtos digitais.', status: 'open' },
+        { id: '6', title: 'Analista de Dados Jr.', company: 'Insight Analytics', location: 'Belo Horizonte, MG', modality: 'Híbrido', type: 'Tecnologia', city: 'Belo Horizonte', description: 'Rotinas de extração de dados, dashboards e suporte às áreas de negócio.', status: 'open' },
+        { id: '7', title: 'Coordenador Comercial', company: 'TradeUp', location: 'Rio de Janeiro, RJ', modality: 'Presencial', type: 'Vendas', city: 'Rio de Janeiro', description: 'Gestão de equipe comercial, metas e relacionamento com clientes.', status: 'open' },
+        { id: '8', title: 'Mentor de Carreira', company: 'Bright Future', location: '100% Remoto', modality: 'Remoto', type: 'Mentoria', city: 'Brasil', description: 'Atendimento individual e grupo, desenvolvimento de trilhas de carreira.', status: 'open' },
+        { id: '9', title: 'Analista Financeiro', company: 'CapitalOne', location: 'Campinas, SP', modality: 'Presencial', type: 'Financeiro', city: 'Campinas', description: 'Controle de fluxo de caixa, conciliação bancária e relatórios gerenciais.', status: 'open' },
+        { id: '10', title: 'Copywriter', company: 'StoryLab', location: 'São Paulo, SP', modality: 'Híbrido', type: 'Marketing', city: 'São Paulo', description: 'Produção de textos para blogs, anúncios e campanhas digitais.', status: 'open' },
+        { id: '11', title: 'Assistente de RH', company: 'Empatia RH', location: 'Porto Alegre, RS', modality: 'Presencial', type: 'Recursos Humanos', city: 'Porto Alegre', description: 'Apoio em admissões, treinamentos e rotina de departamento pessoal.', status: 'open' },
+        { id: '12', title: 'Estágio em Tecnologia', company: 'TechBridge', location: 'São Paulo, SP', modality: 'Remoto', type: 'Tecnologia', city: 'São Paulo', description: 'Desenvolvimento de software, testes e suporte técnico interno.', status: 'open' },
+        { id: '13', title: 'Especialista em Eventos', company: 'Impact Events', location: 'Curitiba, PR', modality: 'Presencial', type: 'Comunicação', city: 'Curitiba', description: 'Planejamento e execução de workshops, palestras e ações de employer branding.', status: 'open' },
+        { id: '14', title: 'Coordenador de Projetos', company: 'Nexus Consulting', location: 'Belo Horizonte, MG', modality: 'Híbrido', type: 'Gestão', city: 'Belo Horizonte', description: 'Gerenciamento de projetos, cronogramas e comunicação com stakeholders.', status: 'open' },
+        { id: '15', title: 'Analista de Recrutamento', company: 'TalentMap', location: 'Brasília, DF', modality: 'Remoto', type: 'Recursos Humanos', city: 'Brasília', description: 'Triagem de perfis, entrevistas iniciais e apoio na seleção de candidatos.', status: 'open' }
+    ];
+
+    function addActionNotification(title, desc, type = 'info') {
+        notifications.unshift({ id: Date.now(), title, desc, time: 'Agora', read: false, type });
+        notifications = notifications.slice(0, 10);
+        saveNotifications();
+        renderNotifications();
+    }
+
+    function getStoredApplications() {
+        try {
+            return JSON.parse(localStorage.getItem('orbis_applications') || '[]');
+        } catch (error) {
+            console.warn('Erro ao ler candidaturas:', error);
+            return [];
+        }
+    }
+
+    function saveApplications(applications) {
+        localStorage.setItem('orbis_applications', JSON.stringify(applications));
+    }
+
+    function createApplication(jobId) {
+        const userData = getStoredUserData();
+        if (!userData) return null;
+        const job = jobListings.find(item => item.id === jobId);
+        if (!job) return null;
+
+        const applications = getStoredApplications();
+        const existing = applications.find(app => app.userEmail === userData.email && app.jobId === jobId);
+        if (existing) return existing;
+
+        const newApp = {
+            id: `app-${Date.now()}`,
+            jobId,
+            userEmail: userData.email,
+            title: job.title,
+            company: job.company,
+            location: job.location,
+            modality: job.modality,
+            date: new Date().toLocaleDateString('pt-BR'),
+            status: 'review'
+        };
+        applications.unshift(newApp);
+        saveApplications(applications);
+        addActionNotification('Candidatura enviada', `Sua inscrição para ${job.title} foi registrada.`, 'success');
+        return newApp;
+    }
+
+    function findUserByCredentials(email, password) {
+        const normalizedEmail = normalizeEmail(email);
+        const normalizedPassword = normalizeText(password);
+
+        const directUser = getStoredUserData();
+        if (directUser && normalizeEmail(directUser.email) === normalizedEmail && normalizeText(directUser.senha) === normalizedPassword) {
+            return directUser;
+        }
+
+        const savedUsers = localStorage.getItem('orbis_users');
+        if (!savedUsers) return null;
+
+        try {
+            const parsedUsers = JSON.parse(savedUsers);
+            if (!Array.isArray(parsedUsers)) return null;
+
+            return parsedUsers.find((user) => normalizeEmail(user.email) === normalizedEmail && normalizeText(user.senha) === normalizedPassword) || null;
+        } catch (error) {
+            console.warn('Não foi possível validar a lista de usuários:', error);
+            return null;
+        }
+    }
     
     // Lógica da Página de Cadastro
     if (formPage) {
@@ -257,13 +438,45 @@ document.addEventListener('DOMContentLoaded', () => {
             const userData = {
                 nome: document.getElementById('cadNome').value,
                 email: document.getElementById('cadEmail').value,
+                senha: document.getElementById('cadSenha').value,
                 area: areaSelect ? areaSelect.value : 'Indefinido',
                 foto: null // Mock
             };
-            localStorage.setItem('orbis_user', JSON.stringify(userData));
+            saveUserData(userData);
             
             document.getElementById('authFormContainer').classList.add('hidden');
             document.getElementById('authSuccessContainer').classList.remove('hidden');
+        });
+    }
+
+    if (loginForm) {
+        const loginEmail = document.getElementById('loginEmail');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginError = document.getElementById('loginError');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const loggedUser = findUserByCredentials(loginEmail.value, loginPassword.value);
+
+            if (loggedUser) {
+                saveUserData(loggedUser);
+                loginError.classList.add('hidden');
+                window.location.href = 'perfil.html';
+            } else {
+                loginError.classList.remove('hidden');
+            }
+        });
+    }
+
+    if (btnForgotPassword) {
+        btnForgotPassword.addEventListener('click', () => {
+            const emailField = document.getElementById('loginEmail');
+            const emailValue = emailField ? normalizeEmail(emailField.value) : '';
+            if (emailValue) {
+                alert(`Seus dados de recuperação de senha foram enviados para ${emailValue}.`);
+            } else {
+                alert('Informe seu e-mail para receber instruções de recuperação.');
+            }
         });
     }
 
@@ -274,22 +487,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const avatarTrigger = document.getElementById('avatarTrigger');
     const profileDropdown = document.getElementById('profileDropdown');
     const btnLogout = document.getElementById('btnLogout');
+    const btnDashboardLogout = document.getElementById('btnDashboardLogout');
 
     function updateProfileUI() {
-        const userDataStr = localStorage.getItem('orbis_user');
-        if (userDataStr) {
-            const userData = JSON.parse(userDataStr);
+        const userData = getStoredUserData();
+        if (userData) {
             if (btnOpenCadastro) btnOpenCadastro.classList.add('hidden');
             if (userProfileMenu) userProfileMenu.classList.remove('hidden');
             
-            const firstName = userData.nome.split(' ')[0]; // Pega só o primeiro nome
+            const firstName = normalizeText(userData.nome).split(' ')[0] || 'Usuário';
             if (userNameDisplay) userNameDisplay.textContent = firstName;
             
-            if (userData.foto) {
-                userAvatar.innerHTML = `<img src="${userData.foto}" alt="${firstName}">`;
-            } else {
-                const initial = userData.nome.charAt(0).toUpperCase();
-                userAvatar.innerHTML = `<span>${initial}</span>`;
+            if (userAvatar) {
+                if (userData.foto) {
+                    userAvatar.innerHTML = `<img src="${userData.foto}" alt="${firstName}">`;
+                } else {
+                    const initial = normalizeText(userData.nome).charAt(0).toUpperCase() || 'U';
+                    userAvatar.innerHTML = `<span>${initial}</span>`;
+                }
             }
         } else {
             // Restaura estado deslogado
@@ -311,18 +526,236 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function handleLogout(redirect = true) {
+        clearSession();
+        updateProfileUI();
+        if (profileDropdown) profileDropdown.classList.remove('active');
+        if (redirect) window.location.assign('index.html');
+    }
+
     // Fazer Logout
     if (btnLogout) {
         btnLogout.addEventListener('click', (e) => {
             e.preventDefault();
-            localStorage.removeItem('orbis_user');
-            updateProfileUI();
-            profileDropdown.classList.remove('active');
+            handleLogout(true);
+        });
+    }
+
+    if (btnDashboardLogout) {
+        btnDashboardLogout.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleLogout(true);
         });
     }
 
     // Checar estado ao carregar a página
     updateProfileUI();
+    setupPageRenderers();
+
+    function setupPageRenderers() {
+        const storedUser = getStoredUserData();
+
+        if (btnStartNow) {
+            btnStartNow.addEventListener('click', (e) => {
+                e.preventDefault();
+                const currentUser = getStoredUserData();
+                if (!currentUser || !currentUser.email) {
+                    window.location.href = 'cadastro.html';
+                    return;
+                }
+                window.location.href = 'empresas.html';
+            });
+        }
+
+        if (formSettings && storedUser) {
+            if (settingsName) settingsName.value = storedUser.nome || '';
+            if (settingsEmail) settingsEmail.value = storedUser.email || '';
+
+            formSettings.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (settingsPassword && settingsPasswordConfirm && settingsPassword.value !== settingsPasswordConfirm.value) {
+                    showAccessToast('As senhas não coincidem.');
+                    return;
+                }
+
+                const updatedData = {
+                    nome: settingsName ? settingsName.value : storedUser.nome,
+                    email: settingsEmail ? settingsEmail.value : storedUser.email,
+                    area: storedUser.area || 'Indefinido',
+                    senha: settingsPassword && settingsPassword.value ? settingsPassword.value : storedUser.senha,
+                    foto: storedUser.foto || null,
+                    cvName: storedUser.cvName || null,
+                    cvData: storedUser.cvData || null
+                };
+
+                const loadFile = (input, callback) => {
+                    if (!input || !input.files || input.files.length === 0) {
+                        callback(null);
+                        return;
+                    }
+                    const file = input.files[0];
+                    const reader = new FileReader();
+                    reader.onload = () => callback(reader.result);
+                    reader.readAsDataURL(file);
+                };
+
+                loadFile(settingsPhoto, (photoData) => {
+                    if (photoData) updatedData.foto = photoData;
+                    loadFile(settingsCV, (cvData) => {
+                        if (cvData) {
+                            updatedData.cvData = cvData;
+                            updatedData.cvName = settingsCV.files[0].name;
+                        }
+                        saveUserData(updatedData);
+                        showAccessToast('Configurações salvas com sucesso.');
+                        addActionNotification('Configurações salvas', 'Seus dados foram atualizados.', 'success');
+                        updateProfileUI();
+                        populateProfileExtras();
+                    });
+                });
+            });
+        }
+
+        if (companiesSection || jobListContainer) {
+            renderCompanies();
+        }
+
+        if (jobDetailContainer) {
+            renderJobDetail();
+        }
+
+        if (myAppsContainer) {
+            renderMyApplications();
+        }
+
+        populateProfileExtras();
+    }
+
+    function renderCompanies() {
+        const listWrapper = jobListContainer || document.querySelector('#jobListContainer');
+        if (!listWrapper) return;
+        listWrapper.innerHTML = '';
+        jobListings.forEach(job => {
+            const item = document.createElement('article');
+            item.className = 'vaga-card';
+            item.innerHTML = `
+                <div class="vaga-header">
+                    <div class="vaga-logo">${job.company.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()}</div>
+                    <span class="vaga-time">${job.location}</span>
+                </div>
+                <h3>${job.title}</h3>
+                <p class="vaga-empresa">${job.company}</p>
+                <p class="vaga-desc">${job.description}</p>
+                <div class="vaga-tags">
+                    <span class="vaga-tag">${job.modality}</span>
+                    <span class="vaga-tag">${job.city}</span>
+                </div>
+                <a href="vaga-detalhe.html?id=${job.id}" class="btn btn-outline-alt w-100 mt-auto">Ver Detalhes</a>
+            `;
+            listWrapper.appendChild(item);
+        });
+    }
+
+    function renderJobDetail() {
+        const params = new URLSearchParams(window.location.search);
+        const jobId = params.get('id');
+        const job = jobListings.find(item => item.id === jobId);
+        if (!job || !jobDetailContainer) {
+            if (jobDetailContainer) jobDetailContainer.innerHTML = '<p>Vaga não encontrada.</p>';
+            return;
+        }
+        jobDetailContainer.innerHTML = `
+            <div class="dash-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                    <div>
+                        <h1>${job.title}</h1>
+                        <p class="text-muted">${job.company} • ${job.city} • ${job.modality}</p>
+                    </div>
+                    <button id="btnApplyJob" class="btn btn-primary">Candidatar-se</button>
+                </div>
+                <div style="margin-top:1.5rem; display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
+                    <div>
+                        <h3>Sobre a vaga</h3>
+                        <p>${job.description}</p>
+                    </div>
+                    <div>
+                        <h3>Detalhes</h3>
+                        <ul style="display:grid; gap:0.5rem; list-style:none; padding:0; margin:0;">
+                            <li><strong>Empresa:</strong> ${job.company}</li>
+                            <li><strong>Local:</strong> ${job.location}</li>
+                            <li><strong>Modalidade:</strong> ${job.modality}</li>
+                            <li><strong>Cidade:</strong> ${job.city}</li>
+                            <li><strong>Área:</strong> ${job.type}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `;
+        const btnApply = document.getElementById('btnApplyJob');
+        if (btnApply) {
+            btnApply.addEventListener('click', () => {
+                const app = createApplication(job.id);
+                if (app) {
+                    btnApply.textContent = 'Candidatura enviada';
+                    btnApply.disabled = true;
+                    setTimeout(() => window.location.href = 'candidaturas.html', 900);
+                } else {
+                    showAccessToast('Faça login para candidatar-se.');
+                    window.location.href = 'login.html';
+                }
+            });
+        }
+    }
+
+    function renderMyApplications() {
+        const container = myAppsContainer || document.querySelector('#myAppsContainer');
+        if (!container) return;
+        const apps = getStoredApplications().filter(app => {
+            const user = getStoredUserData();
+            return user && app.userEmail === user.email;
+        });
+        if (!apps.length) {
+            container.innerHTML = '<div class="dash-card"><p>Você ainda não possui candidaturas. Explore vagas em <a href="empresas.html">Empresas</a>.</p></div>';
+            return;
+        }
+        container.innerHTML = '';
+        apps.forEach(app => {
+            const card = document.createElement('article');
+            card.className = 'app-card';
+            card.dataset.status = app.status;
+            card.innerHTML = `
+                <div class="app-info">
+                    <h4>${app.title}</h4>
+                    <div class="app-meta">
+                        <span>${app.company}</span>
+                        <span>📍 ${app.location}</span>
+                        <span>📅 Inscrito em ${app.date}</span>
+                    </div>
+                </div>
+                <div class="app-status ${app.status === 'review' ? 'status-review' : app.status === 'interview' ? 'status-interview' : app.status === 'approved' ? 'status-approved' : 'status-rejected'}">${app.status === 'review' ? 'Em Análise' : app.status === 'interview' ? 'Entrevista' : app.status === 'approved' ? 'Aprovado' : 'Finalizada'}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function populateProfileExtras() {
+        const userData = getStoredUserData();
+        if (!userData) return;
+        if (profileCvLink) {
+            if (userData.cvData && userData.cvName) {
+                profileCvLink.href = userData.cvData;
+                profileCvLink.download = userData.cvName;
+                profileCvLink.textContent = `Baixar CV (${userData.cvName})`;
+                profileCvLink.classList.remove('hidden');
+            } else {
+                profileCvLink.classList.add('hidden');
+            }
+        }
+    }
+
+    if (btnStartNow && !btnStartNow.dataset.bound) {
+        btnStartNow.dataset.bound = 'true';
+    }
 
     // --- 7.2 SIMULADOR DE ENTREVISTA (EMBEDDED NA PÁGINA) ---
     const simQuestionText = document.getElementById('simQuestionText');
@@ -607,14 +1040,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const notificationList = document.getElementById('notificationList');
     const btnMarkAllRead = document.getElementById('btnMarkAllRead');
 
-    // Notificações fictícias base
-    const initialNotifications = [
-        { id: 1, title: 'Nova vaga disponível', desc: 'Vaga para Consultor de Carreira. Candidate-se agora!', time: 'Há 10 min', read: false },
-        { id: 2, title: 'Perfil atualizado', desc: 'Seu perfil foi atualizado com sucesso.', time: 'Há 1 hora', read: false },
-        { id: 3, title: 'Nova mentoria', desc: 'Nova sessão de mentoria disponível com especialistas.', time: 'Há 2 horas', read: false },
-        { id: 4, title: 'Visualização de perfil', desc: 'Uma empresa de tecnologia visualizou seu perfil.', time: 'Ontem', read: false },
-        { id: 5, title: 'Conteúdo na Comunidade', desc: 'Novo artigo sobre "O futuro do trabalho" publicado.', time: 'Ontem', read: false }
-    ];
+    // Notificações iniciais só a partir de ações do usuário
+    const initialNotifications = [];
 
     // Carregar do Local Storage ou usar iniciais
     let notifications = JSON.parse(localStorage.getItem('orbis_notifications')) || initialNotifications;
@@ -666,7 +1093,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btnNotification.addEventListener('click', (e) => {
             e.stopPropagation();
             notificationMenu.classList.toggle('active');
-            // Fecha outros menus se estiverem abertos
             const profileDropdown = document.getElementById('profileDropdown');
             const accessMenu = document.getElementById('accessibilityMenu');
             if(profileDropdown) profileDropdown.classList.remove('active');
@@ -695,14 +1121,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 12. LÓGICA DO PAINEL DO USUÁRIO (DASHBOARD) ---
     const dashWrapper = document.querySelector('.dashboard-wrapper');
     if (dashWrapper) {
-        const userDataStr = localStorage.getItem('orbis_user');
+        const userData = getStoredUserData();
         
         // Proteção: Redireciona para cadastro se não estiver logado
-        if (!userDataStr) {
-            window.location.href = 'cadastro.html';
+        if (!userData) {
+            window.location.href = 'login.html';
         } else {
-            const userData = JSON.parse(userDataStr);
-            
             // Preencher dados na página Perfil
             const pName = document.getElementById('dashProfileName');
             const pEmail = document.getElementById('dashProfileEmail');
@@ -711,8 +1135,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (pName) pName.textContent = userData.nome;
             if (pEmail) pEmail.textContent = userData.email;
-            if (pInitials) pInitials.textContent = userData.nome.charAt(0).toUpperCase();
-            if (pArea) pArea.textContent = (userData.area.charAt(0).toUpperCase() + userData.area.slice(1)) || 'Não informado';
+            if (pInitials) pInitials.textContent = normalizeText(userData.nome).charAt(0).toUpperCase() || 'U';
+            if (pArea) pArea.textContent = (normalizeText(userData.area).charAt(0).toUpperCase() + normalizeText(userData.area).slice(1)) || 'Não informado';
         }
 
         // Toggle do Menu Mobile do Dashboard
@@ -739,14 +1163,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Lógica de Filtros das Candidaturas
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const appCards = document.querySelectorAll('.app-card');
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const filter = btn.getAttribute('data-filter');
-                
-                appCards.forEach(card => { card.style.display = (filter === 'all' || card.getAttribute('data-status') === filter) ? 'flex' : 'none'; });
+                const appCards = document.querySelectorAll('.app-card');
+                appCards.forEach(card => { card.style.display = (filter === 'all' || card.dataset.status === filter) ? 'flex' : 'none'; });
             });
         });
     }

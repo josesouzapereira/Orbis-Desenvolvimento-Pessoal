@@ -45,11 +45,21 @@
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
                         <div class="auth-input-group">
                             <span style="font-size:0.85rem; font-weight:600; color:var(--text-regular);">Nome Completo</span>
-                            <input type="text" placeholder="Seu nome" value="Usuário" style="margin-top:0.5rem; padding-left:1rem;">
+                            <input id="settingsName" type="text" placeholder="Seu nome" value="" style="margin-top:0.5rem; padding-left:1rem;">
                         </div>
                         <div class="auth-input-group">
                             <span style="font-size:0.85rem; font-weight:600; color:var(--text-regular);">E-mail Principal</span>
-                            <input type="email" placeholder="email@exemplo.com" value="usuario@email.com" style="margin-top:0.5rem; padding-left:1rem;">
+                            <input id="settingsEmail" type="email" placeholder="email@exemplo.com" value="" style="margin-top:0.5rem; padding-left:1rem;">
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-top:1.5rem;">
+                        <div class="auth-input-group">
+                            <span style="font-size:0.85rem; font-weight:600; color:var(--text-regular);">Foto de Perfil</span>
+                            <input id="settingsPhoto" type="file" accept="image/*" style="margin-top:0.5rem; padding-left:1rem;" />
+                        </div>
+                        <div class="auth-input-group">
+                            <span style="font-size:0.85rem; font-weight:600; color:var(--text-regular);">Currículo (PDF)</span>
+                            <input id="settingsCV" type="file" accept="application/pdf" style="margin-top:0.5rem; padding-left:1rem;" />
                         </div>
                     </div>
                 </section>
@@ -60,11 +70,11 @@
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
                         <div class="auth-input-group">
                             <span style="font-size:0.85rem; font-weight:600; color:var(--text-regular);">Nova Senha</span>
-                            <input type="password" placeholder="Nova senha" style="margin-top:0.5rem; padding-left:1rem;">
+                            <input id="settingsPassword" type="password" placeholder="Nova senha" style="margin-top:0.5rem; padding-left:1rem;">
                         </div>
                         <div class="auth-input-group">
                             <span style="font-size:0.85rem; font-weight:600; color:var(--text-regular);">Confirmar Nova Senha</span>
-                            <input type="password" placeholder="Confirmar" style="margin-top:0.5rem; padding-left:1rem;">
+                            <input id="settingsPasswordConfirm" type="password" placeholder="Confirmar" style="margin-top:0.5rem; padding-left:1rem;">
                         </div>
                     </div>
                 </section>
