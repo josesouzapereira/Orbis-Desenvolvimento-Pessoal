@@ -11,8 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
-    <!-- CSS do Swiper para o Carrossel -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- Carrossel premium implementado com JS vanilla -->
 </head>
 <body>
     <!-- Tela de Carregamento (Loading Screen) -->
@@ -21,9 +20,7 @@
         <div class="loading-content">
             <div class="loading-logo-wrapper">
                 <div class="loading-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                    </svg>
+                    <img src="orbis-jellyfish.png" alt="Orbis Logo" class="loading-logo-img">
                 </div>
                 <h2 class="loading-brand">ORBIS</h2>
             </div>
@@ -42,7 +39,7 @@
     <!-- Cabeçalho -->
     <header class="header">
         <div class="logo">
-            <!--<img src="agua_azul.png" alt="Ícone Logo" class="logo-icon" id="logo-evolutiva">-->
+            <img src="orbis-jellyfish.png" alt="Orbis Logo" class="logo-icon" id="logo-evolutiva">
             <span class="logo-text">ORBIS DESENVOLVIMENTO PROFISSIONAL</span>
             
             <!-- Controles do Cabeçalho -->
@@ -154,72 +151,284 @@
             </div>
         </section>
 
-        <!-- Nova Seção: Vagas em Destaque (Card Flutuante Centralizado) -->
+        <!-- Nova Seção: Vagas em Destaque (Carrossel Orbis) -->
         <section class="vagas-section reveal" id="vagas">
             <div class="vagas-floating-card">
-                <h2 class="section-title">VAGAS EM DESTAQUE</h2>
-                <p class="section-subtitle-text">Confira oportunidades selecionadas para impulsionar sua carreira.</p>
-                
-                <!-- Wrapper do Carrossel para conter as setas fora -->
-                <div class="carousel-wrapper">
-                    <!-- Carrossel Swiper -->
-                    <div class="swiper mySwiper">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="vaga-card">
-                                    <div class="vaga-header">
-                                        <div class="vaga-logo">SM</div>
-                                        <span class="vaga-time">Há 2 dias</span>
-                                    </div>
-                                    <h3>Social Media Jr.</h3>
-                                    <p class="vaga-empresa">Orbis Tech</p>
-                                    <p class="vaga-desc">Responsável pela criação de conteúdos dinâmicos e estratégias virais para nossa comunidade em crescimento.</p>
-                                    <div class="vaga-tags">
-                                        <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5zm1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 1.552 0zM1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5z"/></svg> Presencial</span>
-                                        <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> São Paulo, SP</span>
-                                    </div>
-                                    <button class="btn btn-outline-alt w-100 mt-auto">Ver Detalhes</button>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="vaga-card vaga-destaque">
-                                    <span class="badge-destaque">🔥 Destaque da Semana</span>
-                                    <div class="vaga-header">
-                                        <div class="vaga-logo">CC</div>
-                                        <span class="vaga-time">Novo</span>
-                                    </div>
-                                    <h3>Consultor de Carreira</h3>
-                                    <p class="vaga-empresa">Grupo HR+</p>
-                                    <p class="vaga-desc">Vaga exclusiva para profissionais com ampla experiência em mentoria, recolocação e orientação profissional avançada.</p>
-                                    <div class="vaga-tags">
-                                        <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5zm1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 1.552 0zM1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5z"/></svg> 100% Remoto</span>
-                                        <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> Brasil</span>
-                                    </div>
-                                    <button class="btn w-100 mt-auto btn-destaque">Candidatar-se</button>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="vaga-card">
-                                    <div class="vaga-header">
-                                        <div class="vaga-logo">RH</div>
-                                        <span class="vaga-time">Há 1 semana</span>
-                                    </div>
-                                    <h3>Estágio em RH</h3>
-                                    <p class="vaga-empresa">Talent Co.</p>
-                                    <p class="vaga-desc">Busca ativa por estudantes de psicologia ou gestão de RH focados em desenvolvimento humano e triagem de talentos.</p>
-                                    <div class="vaga-tags">
-                                        <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5zm1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 1.552 0zM1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5z"/></svg> Híbrido</span>
-                                        <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> Campinas, SP</span>
-                                    </div>
-                                    <button class="btn btn-outline-alt w-100 mt-auto">Ver Detalhes</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-pagination"></div>
-                    </div>
-                    <div class="swiper-button-next"></div>
-                    <div class="swiper-button-prev"></div>
+                <div class="vagas-card-header">
+                    <h2 class="section-title">VAGAS EM DESTAQUE</h2>
+                    <p class="section-subtitle-text">Oportunidades selecionadas nas principais empresas de Catanduva e região.</p>
                 </div>
+
+                <!-- Carrossel com setas alinhadas ao centro vertical -->
+                <div class="orbis-carousel-wrapper">
+                    <!-- Botão Voltar -->
+                    <button type="button" class="orbis-arrow orbis-arrow-prev" id="orbisPrev" aria-label="Vaga anterior" title="Vaga anterior">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+
+                    <!-- Área do carrossel -->
+                    <div class="orbis-carousel" id="orbisCarousel">
+                        <div class="orbis-carousel-track" id="orbisTrack">
+
+                            <!-- Slide 1 — Usina São Domingos -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="usd.png" alt="Usina São Domingos">
+                                        </div>
+                                        <span class="company-name">Usina São Domingos</span>
+                                    </div>
+                                    <span class="slide-badge novo">Novo</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Técnico Agrícola de Campo</h3>
+                                    <p class="slide-desc">Acompanhamento técnico de lavouras de cana, controle fitossanitário e produtividade.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="usd-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 2 — Animativa -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="animativa.jpg" alt="Animativa">
+                                        </div>
+                                        <span class="company-name">Animativa</span>
+                                    </div>
+                                    <span class="slide-badge destaque">Destaque</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Supervisor de Produção</h3>
+                                    <p class="slide-desc">Gestão de linhas de produção de papelaria, controle de qualidade e equipes fabris.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="animativa-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 3 — Matilat -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="matilat.jpg" alt="Matilat">
+                                        </div>
+                                        <span class="company-name">Matilat</span>
+                                    </div>
+                                    <span class="slide-badge novo">Novo</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Analista de Qualidade</h3>
+                                    <p class="slide-desc">Testes laboratoriais microbiológicos em laticínios e conformidade com normas sanitárias.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="matilat-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 4 — Frucamp -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="frucamp.png" alt="Frucamp">
+                                        </div>
+                                        <span class="company-name">Frucamp</span>
+                                    </div>
+                                    <span class="slide-badge quente">Urgente</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Operador de Câmara Fria</h3>
+                                    <p class="slide-desc">Controle térmico de frutas selecionadas, organização de estoque e rotinas de expedição.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="frucamp-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 5 — Cofevar -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="cofevar.png" alt="Cofevar">
+                                        </div>
+                                        <span class="company-name">Cofevar</span>
+                                    </div>
+                                    <span class="slide-badge novo">Novo</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Assistente Administrativo</h3>
+                                    <p class="slide-desc">Suporte a rotinas financeiras, conciliação documental e atendimento a cooperados.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="cofevar-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 6 — InfoEng -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="infoeng.png" alt="InfoEng">
+                                        </div>
+                                        <span class="company-name">InfoEng</span>
+                                    </div>
+                                    <span class="slide-badge destaque">Destaque</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Desenvolvedor Full Stack Jr</h3>
+                                    <p class="slide-desc">Desenvolvimento de soluções web e mobile para o agronegócio com React e Node.js.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5h11zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2h-11zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5z"/></svg>
+                                            Híbrido
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="infoeng-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 7 — COFCO -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="cofco.png" alt="COFCO International">
+                                        </div>
+                                        <span class="company-name">COFCO International</span>
+                                    </div>
+                                    <span class="slide-badge quente">Urgente</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Analista de Comércio Exterior</h3>
+                                    <p class="slide-desc">Gestão de fluxos de exportação de grãos, conferência aduaneira e logística.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="cofco-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Slide 8 — Qualycon -->
+                            <div class="orbis-slide">
+                                <div class="card-top">
+                                    <div class="company-brand">
+                                        <div class="company-logo-badge">
+                                            <img src="qualyconalimentos_logo.jpg" alt="Qualycon Alimentos">
+                                        </div>
+                                        <span class="company-name">Qualycon Alimentos</span>
+                                    </div>
+                                    <span class="slide-badge novo">Novo</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="slide-job-title">Engenheiro de Produção</h3>
+                                    <p class="slide-desc">Otimização de processos produtivos de alimentos e gestão de indicadores operacionais.</p>
+                                    <div class="slide-tags">
+                                        <span class="stag stag-green">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                                            Presencial
+                                        </span>
+                                        <span class="stag stag-blue">
+                                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                                            Catanduva, SP
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-cta-btn btn-open-job-modal" data-job-id="qualycon-1">
+                                    <span>Candidatar-se</span>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                                </button>
+                            </div>
+
+                        </div><!-- /.orbis-carousel-track -->
+                    </div><!-- /.orbis-carousel -->
+
+                    <!-- Botão Avançar -->
+                    <button type="button" class="orbis-arrow orbis-arrow-next" id="orbisNext" aria-label="Próxima vaga" title="Próxima vaga">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div><!-- /.orbis-carousel-wrapper -->
+
+                <!-- Dots de navegação -->
+                <div class="orbis-dots" id="orbisDots"></div>
             </div>
         </section>
 
@@ -354,7 +563,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
     <script src="script.js"></script>

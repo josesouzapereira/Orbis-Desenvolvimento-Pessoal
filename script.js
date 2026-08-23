@@ -290,6 +290,211 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const jobListings = [
+        {
+            id: 'usd-1',
+            title: 'Técnico Agrícola de Campo',
+            company: 'Usina São Domingos',
+            logo: 'usd.png',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Agronegócio',
+            city: 'Catanduva',
+            badge: 'Novo',
+            description: 'Acompanhamento técnico de lavouras de cana-de-açúcar, controle fitossanitário, monitoramento de pragas e avaliação de produtividade agrícola no campo.',
+            requirements: [
+                'Formação técnica em Agronomia, Agrícola ou área correlata',
+                'CNH Categoria B ativa e disponibilidade para deslocamentos na região',
+                'Conhecimento em pragas, doenças e manejo de lavoura de cana',
+                'Facilidade com relatórios de campo e uso de sistemas móveis'
+            ],
+            benefits: [
+                'Plano de Saúde e Odontológico Bradesco',
+                'Vale Alimentação R$ 750,00/mês',
+                'Refeitório no local com refeições preparadas por nutricionistas',
+                'Transporte fretado da empresa para Catanduva e região',
+                'Seguro de Vida em Grupo'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'animativa-1',
+            title: 'Supervisor de Produção',
+            company: 'Animativa',
+            logo: 'animativa.jpg',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Produção',
+            city: 'Catanduva',
+            badge: 'Destaque',
+            description: 'Gestão direta das linhas de produção de cadernos e produtos de papelaria, controle de qualidade dos insumos, liderança de equipes fabris e garantia das metas diárias de produtividade.',
+            requirements: [
+                'Ensino Superior em Engenharia de Produção, Administração ou Gestão Industrial',
+                'Experiência prévia em liderança de equipes na indústria gráfica ou de embalagens',
+                'Domínio de ferramentas de qualidade e melhoria contínua (5S, Lean, Kanban)',
+                'Perfil dinâmico com excelente comunicação e foco em eficiência'
+            ],
+            benefits: [
+                'PLR semestral',
+                'Convênio Médico e Odontológico',
+                'Cesta Básica ou Vale Alimentação',
+                'Refeitório na empresa',
+                'Desconto exclusivo em produtos do grupo'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'matilat-1',
+            title: 'Analista de Qualidade',
+            company: 'Matilat',
+            logo: 'matilat.jpg',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Qualidade',
+            city: 'Catanduva',
+            badge: 'Novo',
+            description: 'Realização de testes laboratoriais microbiológicos e físico-químicos em produtos lácteos, inspeção de matérias-primas e garantia de conformidade com normas sanitárias do MAPA.',
+            requirements: [
+                'Graduação em Química, Biologia, Engenharia de Alimentos ou Veterinária',
+                'Experiência prévia em laboratório de análises na indústria alimentícia/laticínios',
+                'Conhecimento consolidado em BPF (Boas Práticas de Fabricação) e APPCC/HACCP',
+                'Disponibilidade para turnos fabris se necessário'
+            ],
+            benefits: [
+                'Plano de Saúde Unimed',
+                'Vale Alimentação R$ 600,00',
+                'Seguro de Vida em Grupo',
+                'Desconto especial na loja de fábrica de laticínios Matilat'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'frucamp-1',
+            title: 'Operador de Câmara Fria',
+            company: 'Frucamp',
+            logo: 'frucamp.png',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Logística',
+            city: 'Catanduva',
+            badge: 'Urgente',
+            description: 'Controle térmico e armazenamento de frutas selecionadas, organização de pallets no estoque refrigerado, expedição de mercadorias e manuseio de equipamentos de movimentação.',
+            requirements: [
+                'Ensino Médio completo',
+                'Disponibilidade para atuar em ambiente climatizado (câmara fria com EPIs adequados)',
+                'Curso de operador de empilhadeira será um forte diferencial',
+                'Atenção às normas de segurança do trabalho e higienização'
+            ],
+            benefits: [
+                'Adicional de Insalubridade/Frio conforme legislação',
+                'Vale Alimentação R$ 550,00',
+                'EPIs e vestuário térmico completo de alta qualidade',
+                'Seguro de Vida e Vale Transporte'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'cofevar-1',
+            title: 'Assistente Administrativo',
+            company: 'Cofevar',
+            logo: 'cofevar.png',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Administrativo',
+            city: 'Catanduva',
+            badge: 'Novo',
+            description: 'Suporte abrangente às rotinas financeiras, emissão e conferência de notas fiscais, conciliação documental e atendimento direto a produtores e cooperados.',
+            requirements: [
+                'Ensino Médio completo ou Superior cursando em Administração/Contabilidade',
+                'Excel intermediário (tabelas dinâmicas, PROCV)',
+                'Boa comunicação verbal e escrita',
+                'Organização para gestão de documentos e prazos'
+            ],
+            benefits: [
+                'Vale Transporte e Vale Refeição R$ 32/dia',
+                'Plano Odontológico',
+                'Auxílio Educação para cursos de aperfeiçoamento',
+                'Desconto em farmácias conveniadas'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'infoeng-1',
+            title: 'Desenvolvedor Full Stack Jr',
+            company: 'InfoEng',
+            logo: 'infoeng.png',
+            location: 'Catanduva, SP',
+            modality: 'Híbrido',
+            type: 'Tecnologia',
+            city: 'Catanduva',
+            badge: 'Destaque',
+            description: 'Desenvolvimento e manutenção de aplicações web e mobile focadas na automação do agronegócio, utilizando React, Node.js e banco de dados PostgreSQL.',
+            requirements: [
+                'Conhecimentos sólidos em JavaScript / TypeScript, React.js e Node.js',
+                'Noções de modelagem de dados e APIs RESTful',
+                'Vontade de aprender e evoluir em ambiente com metodologias ágeis',
+                'Residir na região de Catanduva para modelo híbrido'
+            ],
+            benefits: [
+                'Modelo Híbrido flexível',
+                'Ajuda de Custo para Home Office',
+                'Plano de Saúde e Odontológico Bradesco',
+                'Gympass / TotalPass',
+                'Verba anual para certificações e cursos online'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'cofco-1',
+            title: 'Analista de Comércio Exterior',
+            company: 'COFCO International',
+            logo: 'cofco.png',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Comércio Exterior',
+            city: 'Catanduva',
+            badge: 'Urgente',
+            description: 'Gestão dos fluxos de exportação de grãos e açúcar, conferência de documentação aduaneira, contato com armadores, portos e órgãos fiscalizadores internacionais.',
+            requirements: [
+                'Ensino Superior em Comércio Exterior, Relações Internacionais ou Administração',
+                'Inglês avançado a fluente para negociação e relatórios',
+                'Experiência prévia em despacho de exportação no agronegócio',
+                'Domínio do sistema SISCOMEX e DU-E'
+            ],
+            benefits: [
+                'Pacote de benefícios completo de multinacional',
+                'PLR anual expressivo',
+                'Assistência Médica e Odontológica SulAmérica',
+                'Previdência Privada com aporte da empresa',
+                'Vale Alimentação R$ 900,00'
+            ],
+            status: 'open'
+        },
+        {
+            id: 'qualycon-1',
+            title: 'Engenheiro de Produção',
+            company: 'Qualycon Alimentos',
+            logo: 'qualyconalimentos_logo.jpg',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Engenharia',
+            city: 'Catanduva',
+            badge: 'Novo',
+            description: 'Mapeamento e otimização dos processos produtivos de alimentos, gestão dos indicadores operacionais (OEE), controle de refugos e implementação de projetos de automação.',
+            requirements: [
+                'Graduação completa em Engenharia de Produção ou Engenharia Química',
+                'Registro ativo no CREA',
+                'Conhecimento avançado em Lean Manufacturing e Six Sigma',
+                'Habilidade no desenvolvimento de relatórios analíticos e KPIs'
+            ],
+            benefits: [
+                'Plano de Carreira e crescimento profissional',
+                'Plano de Saúde Unimed com cobertura nacional',
+                'Vale Refeição / Alimentação',
+                'Auxílio Combustível ou Fretado',
+                'Seguro de Vida em Grupo'
+            ],
+            status: 'open'
+        },
         { id: '1', title: 'Social Media Jr.', company: 'Orbis Tech', location: 'São Paulo, SP', modality: 'Presencial', type: 'Marketing', city: 'São Paulo', description: 'Criação de conteúdo, gestão de redes sociais e apoio em campanhas digitais.', status: 'open' },
         { id: '2', title: 'Consultor de Carreira', company: 'Grupo HR+', location: '100% Remoto', modality: 'Remoto', type: 'Recursos Humanos', city: 'Brasil', description: 'Mentoria profissional, orientação de carreira e análise de perfil para clientes.', status: 'open' },
         { id: '3', title: 'Estágio em Recursos Humanos', company: 'Talent Co.', location: 'Campinas, SP', modality: 'Híbrido', type: 'Recursos Humanos', city: 'Campinas', description: 'Apoio em recrutamento, triagem de currículos e contato com candidatos.', status: 'open' },
@@ -631,6 +836,228 @@ document.addEventListener('DOMContentLoaded', () => {
         populateProfileExtras();
     }
 
+    function createJobModalDOM() {
+        if (document.getElementById('jobModalOverlay')) return;
+
+        const overlay = document.createElement('div');
+        overlay.id = 'jobModalOverlay';
+        overlay.className = 'job-modal-overlay hidden';
+        overlay.innerHTML = `
+            <div class="job-modal-card">
+                <button type="button" class="job-modal-close" id="jobModalCloseBtn" aria-label="Fechar modal">&times;</button>
+                <div class="job-modal-header">
+                    <div class="job-modal-brand">
+                        <img id="jobModalLogo" src="orbis-jellyfish.png" alt="Empresa Logo" class="job-modal-logo">
+                        <div class="job-modal-title-group">
+                            <h2 id="jobModalTitle" class="job-modal-title">Título da Vaga</h2>
+                            <span id="jobModalCompany" class="job-modal-company">Empresa</span>
+                        </div>
+                    </div>
+                    <span id="jobModalBadge" class="slide-badge novo">Novo</span>
+                </div>
+                <div class="job-modal-meta" id="jobModalMeta">
+                    <span class="job-meta-chip" id="jobModalLocation"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> Local</span>
+                    <span class="job-meta-chip" id="jobModalModality"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zM6 3v-.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V3H6zM3.5 4h9a.5.5 0 0 1 .5.5V6h-10V4.5a.5.5 0 0 1 .5-.5zM3 7h10v5.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7z"/></svg> Modalidade</span>
+                    <span class="job-meta-chip" id="jobModalType"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM4 11.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><path d="M8 1a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 13 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4H6V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v1h2V3a1 1 0 0 0-1-1zM4.5 5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5h-7z"/></svg> Área</span>
+                </div>
+                <div class="job-modal-body">
+                    <div class="job-modal-section">
+                        <h4><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a.5.5 0 0 1-.757.429L8 10.93l-5.243 2.999A.5.5 0 0 1 2 13.5v-11zM3.5 2a.5.5 0 0 0-.5.5v10.14l4.752-2.716a.5.5 0 0 1 .496 0L13 12.64V2.5a.5.5 0 0 0-.5-.5h-9z"/></svg> Sobre a Vaga</h4>
+                        <p id="jobModalDesc" class="job-modal-desc"></p>
+                    </div>
+                    <div class="job-modal-section" id="jobModalReqSection">
+                        <h4><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 0 .906L3 7.803v2.196c0 .63.37 1.22.951 1.487l3.5 1.615a1.25 1.25 0 0 0 1.098 0l3.5-1.615A1.64 1.64 0 0 0 13 9.999V7.803l1.5-.7V11a.5.5 0 0 0 1 0V6a.5.5 0 0 0-.289-.453l-7-3.5zM12 8.27v1.73c0 .237-.14.457-.358.558l-3.5 1.615a.25.25 0 0 1-.284 0l-3.5-1.615A.64.64 0 0 1 4 10V8.27l3.789 1.769a.5.5 0 0 0 .422 0L12 8.27z"/></svg> Requisitos e Qualificações</h4>
+                        <ul id="jobModalReqs" class="job-modal-list"></ul>
+                    </div>
+                    <div class="job-modal-section" id="jobModalBenSection">
+                        <h4><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v10H2V4zm1 1v8h10V5H3z"/><path d="M8 4c-1.5 0-4-.32-4-2 0-1.1.9-2 2-2 1.313 0 2 1.344 2 3.5C8 1.344 8.687 0 10 0c1.1 0 2 .9 2 2 0 1.68-2.5 2-4 2zm-2-3a1 1 0 0 0-1 1c0 .46.75 1 2.5 1C7.5 1.25 6.75 1 6 1zm4 0c-.75 0-1.5.25-1.5 2C10.25 3 11 2.46 11 2a1 1 0 0 0-1-1zM1 4h14v1H1V4z"/></svg> Benefícios Oferecidos</h4>
+                        <ul id="jobModalBens" class="job-modal-list"></ul>
+                    </div>
+                </div>
+                <div class="job-modal-footer">
+                    <div class="job-modal-confirm-box" id="jobModalConfirmBox"></div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeJobModal();
+        });
+
+        const closeBtn = document.getElementById('jobModalCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', closeJobModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !overlay.classList.contains('hidden')) {
+                closeJobModal();
+            }
+        });
+    }
+
+    function closeJobModal() {
+        const overlay = document.getElementById('jobModalOverlay');
+        if (overlay) {
+            overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+
+    function openJobModal(jobId) {
+        createJobModalDOM();
+        const job = jobListings.find(item => item.id === jobId) || jobListings.find(item => item.id === String(jobId)) || {
+            id: jobId,
+            title: 'Vaga de Oportunidade',
+            company: 'Empresa Parceira',
+            location: 'Catanduva, SP',
+            modality: 'Presencial',
+            type: 'Geral',
+            description: 'Excelente oportunidade de crescimento profissional com foco em desenvolvimento e resultados.',
+            requirements: ['Formação na área correspondente', 'Disponibilidade imediata', 'Proatividade e bom trabalho em equipe'],
+            benefits: ['Plano de Saúde', 'Vale Alimentação', 'Seguro de Vida', 'Vale Transporte']
+        };
+
+        const overlay = document.getElementById('jobModalOverlay');
+        const modalLogo = document.getElementById('jobModalLogo');
+        const modalTitle = document.getElementById('jobModalTitle');
+        const modalCompany = document.getElementById('jobModalCompany');
+        const modalBadge = document.getElementById('jobModalBadge');
+        const modalLoc = document.getElementById('jobModalLocation');
+        const modalMod = document.getElementById('jobModalModality');
+        const modalType = document.getElementById('jobModalType');
+        const modalDesc = document.getElementById('jobModalDesc');
+        const modalReqs = document.getElementById('jobModalReqs');
+        const modalBens = document.getElementById('jobModalBens');
+        const confirmBox = document.getElementById('jobModalConfirmBox');
+
+        if (job.logo) {
+            modalLogo.src = job.logo;
+            modalLogo.style.display = 'block';
+        } else {
+            modalLogo.src = 'orbis-jellyfish.png';
+            modalLogo.style.display = 'block';
+        }
+
+        modalTitle.textContent = job.title;
+        modalCompany.textContent = job.company;
+
+        if (job.badge) {
+            modalBadge.textContent = job.badge;
+            modalBadge.className = `slide-badge ${job.badge.toLowerCase() === 'urgente' ? 'quente' : job.badge.toLowerCase() === 'destaque' ? 'destaque' : 'novo'}`;
+            modalBadge.style.display = 'inline-block';
+        } else {
+            modalBadge.style.display = 'none';
+        }
+
+        modalLoc.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> ${job.location || job.city || 'Catanduva, SP'}`;
+        modalMod.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zM6 3v-.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V3H6zM3.5 4h9a.5.5 0 0 1 .5.5V6h-10V4.5a.5.5 0 0 1 .5-.5zM3 7h10v5.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7z"/></svg> ${job.modality || 'Presencial'}`;
+        modalType.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM4 11.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><path d="M8 1a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 13 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4H6V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v1h2V3a1 1 0 0 0-1-1zM4.5 5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5h-7z"/></svg> ${job.type || 'Oportunidade'}`;
+
+        modalDesc.textContent = job.description || 'Confira os detalhes desta oportunidade e envie seu currículo diretamente para nossa equipe.';
+
+        const reqList = job.requirements || [
+            'Ensino Médio ou Superior na área correspondente',
+            'Experiência prévia ou forte vontade de aprender',
+            'Organização e boa comunicação interpessoal'
+        ];
+        modalReqs.innerHTML = reqList.map(req => `<li>${req}</li>`).join('');
+
+        const benList = job.benefits || [
+            'Plano de Saúde e Odontológico',
+            'Vale Alimentação / Refeição',
+            'Seguro de Vida em Grupo',
+            'Oportunidade de crescimento interno'
+        ];
+        modalBens.innerHTML = benList.map(ben => `<li>${ben}</li>`).join('');
+
+        const userData = getStoredUserData();
+        const applications = getStoredApplications();
+        const existingApp = userData ? applications.find(app => app.userEmail === userData.email && app.jobId === job.id) : null;
+
+        if (existingApp) {
+            confirmBox.innerHTML = `
+                <div class="confirm-question-wrapper">
+                    <div class="confirm-icon-badge" style="background:#166534;">✓</div>
+                    <div class="confirm-question-text">
+                        <strong>Candidatura Registrada!</strong>
+                        <p>Você já se candidatou a esta vaga em ${existingApp.date}. Acompanhe o status do processo seletivo em seu painel.</p>
+                    </div>
+                </div>
+                <div class="job-modal-actions">
+                    <a href="candidaturas.html" class="btn btn-primary">Ver Minhas Candidaturas</a>
+                    <button type="button" class="btn btn-outline" onclick="window.closeJobModal()">Fechar</button>
+                </div>
+            `;
+        } else if (userData) {
+            confirmBox.innerHTML = `
+                <div class="confirm-question-wrapper">
+                    <div class="confirm-icon-badge"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.354 1.146a.5.5 0 0 1 .292.625l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .656-.309zM3.5 3.5a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5zM1.146 6.354a.5.5 0 0 1 .625-.292l1.5.5a.5.5 0 1 1-.316.948l-1.5-.5a.5.5 0 0 1-.309-.656zM8 3c2.5 0 4.5 2 4.5 4.5 0 1.5-.75 2.75-1.75 3.75L8 14l-2.75-2.75C4.25 10.25 3.5 9 3.5 7.5 3.5 5 5.5 3 8 3zm0 1C6.052 4 4.5 5.552 4.5 7.5c0 1.167.583 2.167 1.457 3.043L8 12.586l2.043-2.043C10.917 9.667 11.5 8.667 11.5 7.5 11.5 5.552 9.948 4 8 4z"/></svg></div>
+                    <div class="confirm-question-text">
+                        <strong>Deseja se candidatar a esta vaga?</strong>
+                        <p>Sua candidatura será enviada diretamente para a equipe de seleção de <strong>${job.company}</strong> usando os dados do seu perfil (<strong>${userData.nome || userData.email}</strong>).</p>
+                    </div>
+                </div>
+                <div class="job-modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.closeJobModal()">Cancelar</button>
+                    <button type="button" id="btnModalConfirmApply" class="btn btn-primary">Confirmar Candidatura</button>
+                </div>
+            `;
+            setTimeout(() => {
+                const btnConfirm = document.getElementById('btnModalConfirmApply');
+                if (btnConfirm) {
+                    btnConfirm.addEventListener('click', () => {
+                        const app = createApplication(job.id);
+                        if (app) {
+                            confirmBox.innerHTML = `
+                                <div class="job-modal-success-box">
+                                    <div class="success-icon-check">✓</div>
+                                    <h3 style="margin:0; font-size:1.15rem; color:var(--primary-dark);">Candidatura Enviada com Sucesso!</h3>
+                                    <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Sua inscrição para <strong>${job.title}</strong> na empresa <strong>${job.company}</strong> foi registrada.</p>
+                                    <div style="display:flex; gap:0.75rem; margin-top:0.85rem; flex-wrap:wrap; justify-content:center;">
+                                        <a href="candidaturas.html" class="btn btn-primary">Ir para Minhas Candidaturas</a>
+                                        <button type="button" class="btn btn-outline" onclick="window.closeJobModal()">Fechar</button>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    });
+                }
+            }, 50);
+        } else {
+            confirmBox.innerHTML = `
+                <div class="confirm-question-wrapper">
+                    <div class="confirm-icon-badge" style="background:#0284c7;"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-2.29.287-.082.381.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533l1.001-4.706zM8 5.5A1 1 0 1 1 8 3.5a1 1 0 0 1 0 2z"/></svg></div>
+                    <div class="confirm-question-text">
+                        <strong>Deseja se candidatar a esta vaga?</strong>
+                        <p>Para confirmar sua candidatura a esta oportunidade, faça login ou cadastre-se em nossa plataforma.</p>
+                    </div>
+                </div>
+                <div class="job-modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.closeJobModal()">Cancelar</button>
+                    <a href="cadastro.html" class="btn btn-outline-alt">Cadastrar-se</a>
+                    <a href="login.html" class="btn btn-primary">Fazer Login</a>
+                </div>
+            `;
+        }
+
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    window.openJobModal = openJobModal;
+    window.closeJobModal = closeJobModal;
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.slide-cta-btn, .btn-open-job-modal, [data-job-id]');
+        if (trigger) {
+            const jobId = trigger.getAttribute('data-job-id') || trigger.dataset.jobId;
+            if (jobId) {
+                e.preventDefault();
+                openJobModal(jobId);
+            }
+        }
+    });
+
     function renderCompanies() {
         const listWrapper = jobListContainer || document.querySelector('#jobListContainer');
         if (!listWrapper) return;
@@ -638,9 +1065,12 @@ document.addEventListener('DOMContentLoaded', () => {
         jobListings.forEach(job => {
             const item = document.createElement('article');
             item.className = 'vaga-card';
+            const logoHtml = job.logo
+                ? `<img src="${job.logo}" alt="${job.company}" style="width:38px; height:38px; object-fit:contain; border-radius:8px; border:1px solid #e2e8f0; background:#fff; padding:3px;">`
+                : `<div class="vaga-logo">${job.company.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()}</div>`;
             item.innerHTML = `
                 <div class="vaga-header">
-                    <div class="vaga-logo">${job.company.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()}</div>
+                    ${logoHtml}
                     <span class="vaga-time">${job.location}</span>
                 </div>
                 <h3>${job.title}</h3>
@@ -650,7 +1080,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="vaga-tag">${job.modality}</span>
                     <span class="vaga-tag">${job.city}</span>
                 </div>
-                <a href="vaga-detalhe.html?id=${job.id}" class="btn btn-outline-alt w-100 mt-auto">Ver Detalhes</a>
+                <div style="display:flex; gap:0.5rem; margin-top:auto; padding-top:0.75rem;">
+                    <button type="button" class="btn btn-primary w-100 btn-open-job-modal" data-job-id="${job.id}">Candidatar-se</button>
+                    <a href="vaga-detalhe.html?id=${job.id}" class="btn btn-outline-alt">Detalhes</a>
+                </div>
             `;
             listWrapper.appendChild(item);
         });
@@ -671,7 +1104,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h1>${job.title}</h1>
                         <p class="text-muted">${job.company} • ${job.city} • ${job.modality}</p>
                     </div>
-                    <button id="btnApplyJob" class="btn btn-primary">Candidatar-se</button>
+                    <button id="btnApplyJob" class="btn btn-primary" data-job-id="${job.id}">Candidatar-se</button>
                 </div>
                 <div style="margin-top:1.5rem; display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
                     <div>
@@ -693,16 +1126,9 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         const btnApply = document.getElementById('btnApplyJob');
         if (btnApply) {
-            btnApply.addEventListener('click', () => {
-                const app = createApplication(job.id);
-                if (app) {
-                    btnApply.textContent = 'Candidatura enviada';
-                    btnApply.disabled = true;
-                    setTimeout(() => window.location.href = 'candidaturas.html', 900);
-                } else {
-                    showAccessToast('Faça login para candidatar-se.');
-                    window.location.href = 'login.html';
-                }
+            btnApply.addEventListener('click', (e) => {
+                e.preventDefault();
+                openJobModal(job.id);
             });
         }
     }
@@ -728,8 +1154,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h4>${app.title}</h4>
                     <div class="app-meta">
                         <span>${app.company}</span>
-                        <span>📍 ${app.location}</span>
-                        <span>📅 Inscrito em ${app.date}</span>
+                        <span><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> ${app.location}</span>
+                        <span><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h.5A1.5 1.5 0 0 1 15 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5v-12A1.5 1.5 0 0 1 2.5 1H3V.5a.5.5 0 0 1 .5-.5zM2 4v10.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V4H2z"/></svg> Inscrito em ${app.date}</span>
                     </div>
                 </div>
                 <div class="app-status ${app.status === 'review' ? 'status-review' : app.status === 'interview' ? 'status-interview' : app.status === 'approved' ? 'status-approved' : 'status-rejected'}">${app.status === 'review' ? 'Em Análise' : app.status === 'interview' ? 'Entrevista' : app.status === 'approved' ? 'Aprovado' : 'Finalizada'}</div>
@@ -1173,4 +1599,183 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // ── ORBIS CAROUSEL (CLEAN & SQUARE DESIGN) ──────────────────
+    const carousel     = document.getElementById('orbisCarousel');
+    const track        = document.getElementById('orbisTrack');
+    const prevBtn      = document.getElementById('orbisPrev');
+    const nextBtn      = document.getElementById('orbisNext');
+    const dotsWrapper  = document.getElementById('orbisDots');
+    const vagasCard    = document.querySelector('.vagas-floating-card');
+
+    if (carousel && track && prevBtn && nextBtn && dotsWrapper) {
+        const slides       = Array.from(track.querySelectorAll('.orbis-slide'));
+        const totalSlides  = slides.length;
+        let currentIndex   = 0;
+        let autoPlayTimer  = null;
+        let isHovered      = false;
+
+        /* ---- Slides visíveis de acordo com a largura da tela ---- */
+        function getSlidesPerView() {
+            const w = window.innerWidth;
+            if (w <= 680)  return 1;
+            if (w <= 1024) return 2;
+            return 3;
+        }
+
+        /* ---- Máximo índice possível ---- */
+        function maxIndex() {
+            return Math.max(0, totalSlides - getSlidesPerView());
+        }
+
+        /* ---- Cálculo robusto da posição de deslocamento do slide ---- */
+        function getSlideOffset(targetIndex) {
+            if (!slides[targetIndex] || !slides[0]) return 0;
+            const rawOffset = slides[targetIndex].offsetLeft - slides[0].offsetLeft;
+            if (rawOffset > 0 || targetIndex === 0) {
+                return rawOffset;
+            }
+            // Fallback robusto baseado no tamanho dos cards
+            const firstRect = slides[0].getBoundingClientRect();
+            const trackStyle = window.getComputedStyle(track);
+            const gap = parseFloat(trackStyle.gap || trackStyle.gridGap || '20') || 20;
+            return targetIndex * (firstRect.width + gap);
+        }
+
+        /* ---- Mover para índice com suporte a loop circular infinito ---- */
+        function goTo(idx) {
+            const max = maxIndex();
+            if (idx < 0) {
+                currentIndex = max;
+            } else if (idx > max) {
+                currentIndex = 0;
+            } else {
+                currentIndex = idx;
+            }
+
+            const offset = getSlideOffset(currentIndex);
+            track.style.transform = `translateX(-${offset}px)`;
+            updateDots();
+        }
+
+        /* ---- Criar dots dinamicamente ---- */
+        function buildDots() {
+            dotsWrapper.innerHTML = '';
+            const count = maxIndex() + 1;
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'orbis-dot' + (i === currentIndex ? ' active' : '');
+                dot.setAttribute('aria-label', `Ir para página ${i + 1} de vagas`);
+                dot.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    goTo(i);
+                    if (!isHovered) restartAutoPlay();
+                });
+                dotsWrapper.appendChild(dot);
+            }
+        }
+
+        /* ---- Atualizar estado ativo dos dots ---- */
+        function updateDots() {
+            const dots = dotsWrapper.querySelectorAll('.orbis-dot');
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        }
+
+        /* ---- Auto-play estritamente pausado com mouse em cima ---- */
+        function startAutoPlay() {
+            if (autoPlayTimer) clearInterval(autoPlayTimer);
+            if (isHovered) return;
+            autoPlayTimer = setInterval(() => {
+                if (!isHovered) {
+                    goTo(currentIndex + 1);
+                }
+            }, 4500);
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+        }
+
+        function restartAutoPlay() {
+            stopAutoPlay();
+            if (!isHovered) startAutoPlay();
+        }
+
+        /* ---- Botão Anterior (Esquerda) com Loop Circular Incondicional ---- */
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            goTo(currentIndex - 1);
+            if (!isHovered) restartAutoPlay();
+        });
+
+        /* ---- Botão Próximo (Direita) com Loop Circular Incondicional ---- */
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            goTo(currentIndex + 1);
+            if (!isHovered) restartAutoPlay();
+        });
+
+        /* ---- Teclado (acessibilidade) ---- */
+        carousel.setAttribute('tabindex', '0');
+        carousel.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(currentIndex - 1); if (!isHovered) restartAutoPlay(); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentIndex + 1); if (!isHovered) restartAutoPlay(); }
+        });
+
+        /* ---- Pausa no hover garantida em toda a seção de vagas ---- */
+        const hoverTarget = vagasCard || carousel;
+        hoverTarget.addEventListener('mouseenter', () => {
+            isHovered = true;
+            stopAutoPlay();
+        });
+
+        hoverTarget.addEventListener('mouseleave', () => {
+            isHovered = false;
+            startAutoPlay();
+        });
+
+        /* ---- Touch / Swipe para Mobile ---- */
+        let touchStartX = 0;
+        let touchDeltaX = 0;
+
+        carousel.addEventListener('touchstart', e => {
+            touchStartX = e.touches[0].clientX;
+            stopAutoPlay();
+        }, { passive: true });
+
+        carousel.addEventListener('touchmove', e => {
+            touchDeltaX = e.touches[0].clientX - touchStartX;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', () => {
+            if (Math.abs(touchDeltaX) > 40) {
+                goTo(currentIndex + (touchDeltaX < 0 ? 1 : -1));
+            }
+            touchDeltaX = 0;
+            if (!isHovered) startAutoPlay();
+        });
+
+        /* ---- Responsividade ao redimensionar tela ---- */
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                buildDots();
+                goTo(Math.min(currentIndex, maxIndex()));
+            }, 80);
+        });
+
+        /* ---- Inicialização ---- */
+        buildDots();
+        goTo(0);
+        startAutoPlay();
+    }
+    // ── FIM ORBIS CAROUSEL ──────────────────────────────────────
 });
+
