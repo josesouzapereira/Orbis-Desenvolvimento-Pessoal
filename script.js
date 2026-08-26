@@ -1,3 +1,9 @@
+// ============================================================
+// REDES SOCIAIS DO RODAPÉ — preencha com os links oficiais da Orbis
+// ============================================================
+const INSTAGRAM_URL = "https://www.instagram.com/orbis.profissional/"; // já configurado
+const TIKTOK_URL = "COLOCAR_LINK_AQUI"; // substitua pelo link oficial do TikTok da Orbis
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- 0. TELA DE CARREGAMENTO (LOADING SCREEN) ---
@@ -229,7 +235,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const settingsPasswordConfirm = document.getElementById('settingsPasswordConfirm');
     const profileCvLink = document.getElementById('profileCvLink');
     const companiesSection = document.getElementById('companiesSection');
+    const supabaseClient = window.orbisSupabase || null;
     const jobListContainer = document.getElementById('jobListContainer');
+    const jobFilters = document.getElementById('jobFilters');
+    const jobSearch = document.getElementById('jobSearch');
+    const jobAreaFilter = document.getElementById('jobAreaFilter');
+    const jobCompanyFilter = document.getElementById('jobCompanyFilter');
+    const jobTitleFilter = document.getElementById('jobTitleFilter');
+    const jobModalityFilter = document.getElementById('jobModalityFilter');
+    const jobLevelFilter = document.getElementById('jobLevelFilter');
+    const jobLocationFilter = document.getElementById('jobLocationFilter');
+    const jobSort = document.getElementById('jobSort');
+    const clearJobFilters = document.getElementById('clearJobFilters');
+    const jobResultsCount = document.getElementById('jobResultsCount');
     const jobDetailContainer = document.getElementById('jobDetailContainer');
     const myAppsContainer = document.getElementById('myAppsContainer');
 
@@ -290,227 +308,190 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const jobListings = [
-        {
-            id: 'usd-1',
-            title: 'Técnico Agrícola de Campo',
-            company: 'Usina São Domingos',
-            logo: 'usd.png',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Agronegócio',
-            city: 'Catanduva',
-            badge: 'Novo',
-            description: 'Acompanhamento técnico de lavouras de cana-de-açúcar, controle fitossanitário, monitoramento de pragas e avaliação de produtividade agrícola no campo.',
-            requirements: [
-                'Formação técnica em Agronomia, Agrícola ou área correlata',
-                'CNH Categoria B ativa e disponibilidade para deslocamentos na região',
-                'Conhecimento em pragas, doenças e manejo de lavoura de cana',
-                'Facilidade com relatórios de campo e uso de sistemas móveis'
-            ],
-            benefits: [
-                'Plano de Saúde e Odontológico Bradesco',
-                'Vale Alimentação R$ 750,00/mês',
-                'Refeitório no local com refeições preparadas por nutricionistas',
-                'Transporte fretado da empresa para Catanduva e região',
-                'Seguro de Vida em Grupo'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'animativa-1',
-            title: 'Supervisor de Produção',
-            company: 'Animativa',
-            logo: 'animativa.jpg',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Produção',
-            city: 'Catanduva',
-            badge: 'Destaque',
-            description: 'Gestão direta das linhas de produção de cadernos e produtos de papelaria, controle de qualidade dos insumos, liderança de equipes fabris e garantia das metas diárias de produtividade.',
-            requirements: [
-                'Ensino Superior em Engenharia de Produção, Administração ou Gestão Industrial',
-                'Experiência prévia em liderança de equipes na indústria gráfica ou de embalagens',
-                'Domínio de ferramentas de qualidade e melhoria contínua (5S, Lean, Kanban)',
-                'Perfil dinâmico com excelente comunicação e foco em eficiência'
-            ],
-            benefits: [
-                'PLR semestral',
-                'Convênio Médico e Odontológico',
-                'Cesta Básica ou Vale Alimentação',
-                'Refeitório na empresa',
-                'Desconto exclusivo em produtos do grupo'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'matilat-1',
-            title: 'Analista de Qualidade',
-            company: 'Matilat',
-            logo: 'matilat.jpg',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Qualidade',
-            city: 'Catanduva',
-            badge: 'Novo',
-            description: 'Realização de testes laboratoriais microbiológicos e físico-químicos em produtos lácteos, inspeção de matérias-primas e garantia de conformidade com normas sanitárias do MAPA.',
-            requirements: [
-                'Graduação em Química, Biologia, Engenharia de Alimentos ou Veterinária',
-                'Experiência prévia em laboratório de análises na indústria alimentícia/laticínios',
-                'Conhecimento consolidado em BPF (Boas Práticas de Fabricação) e APPCC/HACCP',
-                'Disponibilidade para turnos fabris se necessário'
-            ],
-            benefits: [
-                'Plano de Saúde Unimed',
-                'Vale Alimentação R$ 600,00',
-                'Seguro de Vida em Grupo',
-                'Desconto especial na loja de fábrica de laticínios Matilat'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'frucamp-1',
-            title: 'Operador de Câmara Fria',
-            company: 'Frucamp',
-            logo: 'frucamp.png',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Logística',
-            city: 'Catanduva',
-            badge: 'Urgente',
-            description: 'Controle térmico e armazenamento de frutas selecionadas, organização de pallets no estoque refrigerado, expedição de mercadorias e manuseio de equipamentos de movimentação.',
-            requirements: [
-                'Ensino Médio completo',
-                'Disponibilidade para atuar em ambiente climatizado (câmara fria com EPIs adequados)',
-                'Curso de operador de empilhadeira será um forte diferencial',
-                'Atenção às normas de segurança do trabalho e higienização'
-            ],
-            benefits: [
-                'Adicional de Insalubridade/Frio conforme legislação',
-                'Vale Alimentação R$ 550,00',
-                'EPIs e vestuário térmico completo de alta qualidade',
-                'Seguro de Vida e Vale Transporte'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'cofevar-1',
-            title: 'Assistente Administrativo',
-            company: 'Cofevar',
-            logo: 'cofevar.png',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Administrativo',
-            city: 'Catanduva',
-            badge: 'Novo',
-            description: 'Suporte abrangente às rotinas financeiras, emissão e conferência de notas fiscais, conciliação documental e atendimento direto a produtores e cooperados.',
-            requirements: [
-                'Ensino Médio completo ou Superior cursando em Administração/Contabilidade',
-                'Excel intermediário (tabelas dinâmicas, PROCV)',
-                'Boa comunicação verbal e escrita',
-                'Organização para gestão de documentos e prazos'
-            ],
-            benefits: [
-                'Vale Transporte e Vale Refeição R$ 32/dia',
-                'Plano Odontológico',
-                'Auxílio Educação para cursos de aperfeiçoamento',
-                'Desconto em farmácias conveniadas'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'infoeng-1',
-            title: 'Desenvolvedor Full Stack Jr',
-            company: 'InfoEng',
-            logo: 'infoeng.png',
-            location: 'Catanduva, SP',
-            modality: 'Híbrido',
-            type: 'Tecnologia',
-            city: 'Catanduva',
-            badge: 'Destaque',
-            description: 'Desenvolvimento e manutenção de aplicações web e mobile focadas na automação do agronegócio, utilizando React, Node.js e banco de dados PostgreSQL.',
-            requirements: [
-                'Conhecimentos sólidos em JavaScript / TypeScript, React.js e Node.js',
-                'Noções de modelagem de dados e APIs RESTful',
-                'Vontade de aprender e evoluir em ambiente com metodologias ágeis',
-                'Residir na região de Catanduva para modelo híbrido'
-            ],
-            benefits: [
-                'Modelo Híbrido flexível',
-                'Ajuda de Custo para Home Office',
-                'Plano de Saúde e Odontológico Bradesco',
-                'Gympass / TotalPass',
-                'Verba anual para certificações e cursos online'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'cofco-1',
-            title: 'Analista de Comércio Exterior',
-            company: 'COFCO International',
-            logo: 'cofco.png',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Comércio Exterior',
-            city: 'Catanduva',
-            badge: 'Urgente',
-            description: 'Gestão dos fluxos de exportação de grãos e açúcar, conferência de documentação aduaneira, contato com armadores, portos e órgãos fiscalizadores internacionais.',
-            requirements: [
-                'Ensino Superior em Comércio Exterior, Relações Internacionais ou Administração',
-                'Inglês avançado a fluente para negociação e relatórios',
-                'Experiência prévia em despacho de exportação no agronegócio',
-                'Domínio do sistema SISCOMEX e DU-E'
-            ],
-            benefits: [
-                'Pacote de benefícios completo de multinacional',
-                'PLR anual expressivo',
-                'Assistência Médica e Odontológica SulAmérica',
-                'Previdência Privada com aporte da empresa',
-                'Vale Alimentação R$ 900,00'
-            ],
-            status: 'open'
-        },
-        {
-            id: 'qualycon-1',
-            title: 'Engenheiro de Produção',
-            company: 'Qualycon Alimentos',
-            logo: 'qualyconalimentos_logo.jpg',
-            location: 'Catanduva, SP',
-            modality: 'Presencial',
-            type: 'Engenharia',
-            city: 'Catanduva',
-            badge: 'Novo',
-            description: 'Mapeamento e otimização dos processos produtivos de alimentos, gestão dos indicadores operacionais (OEE), controle de refugos e implementação de projetos de automação.',
-            requirements: [
-                'Graduação completa em Engenharia de Produção ou Engenharia Química',
-                'Registro ativo no CREA',
-                'Conhecimento avançado em Lean Manufacturing e Six Sigma',
-                'Habilidade no desenvolvimento de relatórios analíticos e KPIs'
-            ],
-            benefits: [
-                'Plano de Carreira e crescimento profissional',
-                'Plano de Saúde Unimed com cobertura nacional',
-                'Vale Refeição / Alimentação',
-                'Auxílio Combustível ou Fretado',
-                'Seguro de Vida em Grupo'
-            ],
-            status: 'open'
-        },
-        { id: '1', title: 'Social Media Jr.', company: 'Orbis Tech', location: 'São Paulo, SP', modality: 'Presencial', type: 'Marketing', city: 'São Paulo', description: 'Criação de conteúdo, gestão de redes sociais e apoio em campanhas digitais.', status: 'open' },
-        { id: '2', title: 'Consultor de Carreira', company: 'Grupo HR+', location: '100% Remoto', modality: 'Remoto', type: 'Recursos Humanos', city: 'Brasil', description: 'Mentoria profissional, orientação de carreira e análise de perfil para clientes.', status: 'open' },
-        { id: '3', title: 'Estágio em Recursos Humanos', company: 'Talent Co.', location: 'Campinas, SP', modality: 'Híbrido', type: 'Recursos Humanos', city: 'Campinas', description: 'Apoio em recrutamento, triagem de currículos e contato com candidatos.', status: 'open' },
-        { id: '4', title: 'Analista de Marketing Digital', company: 'NovaMídia', location: 'São Paulo, SP', modality: 'Presencial', type: 'Marketing', city: 'São Paulo', description: 'Estratégias de mídias pagas, análise de performance e relatórios de campanhas.', status: 'open' },
-        { id: '5', title: 'Designer UI/UX', company: 'FlowLabs', location: 'Curitiba, PR', modality: 'Remoto', type: 'Design', city: 'Curitiba', description: 'Desenho de interfaces, prototipagem e testes de usabilidade para produtos digitais.', status: 'open' },
-        { id: '6', title: 'Analista de Dados Jr.', company: 'Insight Analytics', location: 'Belo Horizonte, MG', modality: 'Híbrido', type: 'Tecnologia', city: 'Belo Horizonte', description: 'Rotinas de extração de dados, dashboards e suporte às áreas de negócio.', status: 'open' },
-        { id: '7', title: 'Coordenador Comercial', company: 'TradeUp', location: 'Rio de Janeiro, RJ', modality: 'Presencial', type: 'Vendas', city: 'Rio de Janeiro', description: 'Gestão de equipe comercial, metas e relacionamento com clientes.', status: 'open' },
-        { id: '8', title: 'Mentor de Carreira', company: 'Bright Future', location: '100% Remoto', modality: 'Remoto', type: 'Mentoria', city: 'Brasil', description: 'Atendimento individual e grupo, desenvolvimento de trilhas de carreira.', status: 'open' },
-        { id: '9', title: 'Analista Financeiro', company: 'CapitalOne', location: 'Campinas, SP', modality: 'Presencial', type: 'Financeiro', city: 'Campinas', description: 'Controle de fluxo de caixa, conciliação bancária e relatórios gerenciais.', status: 'open' },
-        { id: '10', title: 'Copywriter', company: 'StoryLab', location: 'São Paulo, SP', modality: 'Híbrido', type: 'Marketing', city: 'São Paulo', description: 'Produção de textos para blogs, anúncios e campanhas digitais.', status: 'open' },
-        { id: '11', title: 'Assistente de RH', company: 'Empatia RH', location: 'Porto Alegre, RS', modality: 'Presencial', type: 'Recursos Humanos', city: 'Porto Alegre', description: 'Apoio em admissões, treinamentos e rotina de departamento pessoal.', status: 'open' },
-        { id: '12', title: 'Estágio em Tecnologia', company: 'TechBridge', location: 'São Paulo, SP', modality: 'Remoto', type: 'Tecnologia', city: 'São Paulo', description: 'Desenvolvimento de software, testes e suporte técnico interno.', status: 'open' },
-        { id: '13', title: 'Especialista em Eventos', company: 'Impact Events', location: 'Curitiba, PR', modality: 'Presencial', type: 'Comunicação', city: 'Curitiba', description: 'Planejamento e execução de workshops, palestras e ações de employer branding.', status: 'open' },
-        { id: '14', title: 'Coordenador de Projetos', company: 'Nexus Consulting', location: 'Belo Horizonte, MG', modality: 'Híbrido', type: 'Gestão', city: 'Belo Horizonte', description: 'Gerenciamento de projetos, cronogramas e comunicação com stakeholders.', status: 'open' },
-        { id: '15', title: 'Analista de Recrutamento', company: 'TalentMap', location: 'Brasília, DF', modality: 'Remoto', type: 'Recursos Humanos', city: 'Brasília', description: 'Triagem de perfis, entrevistas iniciais e apoio na seleção de candidatos.', status: 'open' }
+        { id: "cofco-1", title: "Analista de Comércio Exterior", company: "COFCO International", logo: "cofco.png", location: "Catanduva, SP", modality: "Presencial", type: "Comércio Exterior", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-06-02", description: "Gestão de exportações de grãos, documentação aduaneira e operações logísticas internacionais.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Comércio Exterior", "Excel", "Inglês intermediário"], demo: true },
+        { id: "usd-1", title: "Técnico Agrícola de Campo", company: "Usina São Domingos", logo: "usd.png", location: "Catanduva, SP", modality: "Presencial", type: "Agronegócio", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-06-09", description: "Acompanhamento de lavouras de cana-de-açúcar, manejo agrícola e controle de produtividade.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Agronegócio", "Manejo agrícola", "Organização"], demo: true },
+        { id: "tereos-1", title: "Analista de Planejamento Industrial", company: "Tereos Açúcar e Energia", logo: "tereos.png", location: "Bebedouro, SP", modality: "Presencial", type: "Engenharia e Produção", city: "Bebedouro", level: "Pleno", contractType: "CLT", publishedDate: "2026-06-16", description: "Planejamento da produção, análise de indicadores e melhoria contínua em operações sucroenergéticas.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Planejamento industrial", "Excel", "Indicadores"], demo: true },
+        { id: "santa-isabel-1", title: "Supervisor de Operações Agrícolas", company: "Usina Santa Isabel", logo: "usina-santa-isabel.png", location: "Novo Horizonte, SP", modality: "Presencial", type: "Agronegócio", city: "Novo Horizonte", level: "Sênior", contractType: "CLT", publishedDate: "2026-06-23", description: "Supervisão de equipes, máquinas e atividades do ciclo agrícola da cana-de-açúcar.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Liderança", "Agronegócio", "Gestão de equipes"], demo: true },
+        { id: "citrosuco-1", title: "Analista de Qualidade Industrial", company: "Citrosuco", logo: "citrosuco.png", location: "Catanduva, SP", modality: "Presencial", type: "Qualidade", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-06-30", description: "Controle de qualidade de sucos, análises de processo e atendimento a padrões de segurança de alimentos.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Controle de qualidade", "Segurança de alimentos", "Análises laboratoriais"], demo: true },
+        { id: "ventidelta-1", title: "Projetista Mecânico", company: "Venti-Delta", logo: "venti-delta.png", location: "Catanduva, SP", modality: "Presencial", type: "Engenharia", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-07-07", description: "Desenvolvimento de projetos e detalhamentos técnicos para sistemas de ventilação industrial.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["AutoCAD", "Projetos mecânicos", "Detalhamento técnico"], demo: true },
+        { id: "lorensid-1", title: "Assistente de Produção", company: "Loren Sid", logo: "loren-sid.png", location: "Catanduva, SP", modality: "Presencial", type: "Produção", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-14", description: "Apoio às linhas de produção, organização de materiais e conferência de padrões operacionais.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Organização", "Trabalho em equipe"], demo: true },
+        { id: "tron-1", title: "Técnico de Manutenção Industrial", company: "TRON Ventilação", logo: "tron-ventilacao.png", location: "Catanduva, SP", modality: "Presencial", type: "Manutenção", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-21", description: "Manutenção preventiva e corretiva de equipamentos e sistemas de ventilação industrial.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Manutenção industrial", "Leitura de manuais técnicos"], demo: true },
+        { id: "solaster-1", title: "Desenhista de Projetos", company: "Solaster Ventilação", logo: "solaster-ventilacao.png", location: "Catanduva, SP", modality: "Híbrido", type: "Engenharia", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-28", description: "Elaboração de desenhos técnicos, especificações e apoio à engenharia de ventilação.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["AutoCAD", "Desenho técnico"], demo: true },
+        { id: "matilat-1", title: "Analista de Qualidade", company: "Matilat Laticínios", logo: "matilat.jpg", location: "Catanduva, SP", modality: "Presencial", type: "Qualidade", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-08-04", description: "Análises laboratoriais e controle de conformidade em produtos lácteos e processos fabris.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Controle de qualidade", "Análises laboratoriais"], demo: true },
+        { id: "frucamp-1", title: "Operador de Câmara Fria", company: "Frucamp", logo: "frucamp.png", location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-11", description: "Armazenamento refrigerado, organização de estoque e expedição de frutas.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Organização", "Logística"], demo: true },
+        { id: "poty-1", title: "Analista de Processos Industriais", company: "Bebidas Poty", logo: "bebidas-poty.png", location: "São José do Rio Preto, SP", modality: "Presencial", type: "Engenharia e Produção", city: "São José do Rio Preto", level: "Pleno", contractType: "CLT", publishedDate: "2026-08-18", description: "Acompanhamento de indicadores, padronização e melhoria dos processos de fabricação de bebidas.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Processos industriais", "Indicadores", "Excel"], demo: true },
+        { id: "qualycon-1", title: "Engenheiro de Produção", company: "Qualycon Alimentos", logo: "qualyconalimentos_logo.jpg", location: "Catanduva, SP", modality: "Presencial", type: "Engenharia", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-06-02", description: "Otimização de processos produtivos, gestão de indicadores e projetos de melhoria em alimentos.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Engenharia de produção", "Melhoria contínua", "Indicadores"], demo: true },
+        { id: "animativa-1", title: "Supervisor de Produção", company: "Animativa (Grupo SD)", logo: "animativa.jpg", location: "Catanduva, SP", modality: "Presencial", type: "Produção", city: "Catanduva", level: "Sênior", contractType: "CLT", publishedDate: "2026-06-09", description: "Liderança de equipes, acompanhamento de metas e controle de qualidade na produção de papelaria.", requirements: ["Ensino médio ou técnico na área correspondente", "Experiência prévia é um diferencial", "Disponibilidade para trabalho presencial"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Liderança", "Gestão de equipes", "Controle de qualidade"], demo: true },
+        { id: "padre-albino-1", title: "Assistente de Projetos Sociais", company: "Fundação Padre Albino", logo: "fundacao-padre-albino.png", location: "Catanduva, SP", modality: "Presencial", type: "Projetos Sociais", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-06-16", description: "Apoio no planejamento, execução e prestação de contas de projetos sociais e institucionais.", requirements: ["Ensino médio ou superior na área correspondente", "Boa comunicação", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Assistência médica"], skills: ["Organização", "Projetos sociais", "Excel"], demo: true },
+        { id: "unimed-1", title: "Analista de Atendimento em Saúde", company: "Unimed Catanduva", logo: "unimed-catanduva.png", location: "Catanduva, SP", modality: "Presencial", type: "Saúde", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-06-23", description: "Atendimento a clientes, orientação sobre serviços e suporte às rotinas administrativas da operadora.", requirements: ["Ensino médio ou superior na área correspondente", "Boa comunicação", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Assistência médica"], skills: ["Atendimento", "Comunicação", "Organização"], demo: true },
+        { id: "porecatu-1", title: "Encarregado de Loja", company: "Supermercados Porecatu", logo: "supermercados-porecatu.png", location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-06-30", description: "Organização da operação da loja, liderança de equipe e acompanhamento de atendimento e vendas.", requirements: ["Ensino médio completo", "Boa comunicação e atendimento ao público", "Disponibilidade de horários"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Liderança", "Gestão de loja", "Atendimento"], demo: true },
+        { id: "proenca-1", title: "Assistente de Prevenção de Perdas", company: "Supermercados Proença", logo: "supermercados-proenca.png", location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-07", description: "Acompanhamento de inventário, controles internos e prevenção de perdas nas operações de loja.", requirements: ["Ensino médio completo", "Boa comunicação e atendimento ao público", "Disponibilidade de horários"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Controles internos", "Organização"], demo: true },
+        { id: "tonin-1", title: "Analista de Compras", company: "Supermercados Tonin", logo: "supermercados-tonin.png", location: "Catanduva, SP", modality: "Presencial", type: "Compras", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-07-14", description: "Cotações, negociação com fornecedores e acompanhamento de pedidos para as lojas da rede.", requirements: ["Ensino médio completo", "Boa comunicação e atendimento ao público", "Disponibilidade de horários"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Negociação", "Excel", "Gestão de fornecedores"], demo: true },
+        { id: "infoeng-1", title: "Desenvolvedor Full Stack Jr", company: "InfoEng Soluções", logo: "infoeng.png", location: "Catanduva, SP", modality: "Híbrido", type: "Tecnologia", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-21", description: "Desenvolvimento e manutenção de soluções digitais para automação de operações e negócios.", requirements: ["Formação ou cursando na área de Tecnologia", "Conhecimentos básicos de programação", "Vontade de aprender"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["JavaScript", "HTML/CSS", "Lógica de programação"], demo: true },
+        { id: "usd-2", title: "Auxiliar Administrativo", company: "Usina São Domingos", logo: "usd.png", location: "Catanduva, SP", modality: "Presencial", type: "Administrativo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-28", description: "Apoio às rotinas administrativas, organização de documentos, atendimento interno e suporte aos processos do setor.", requirements: ["Ensino médio completo", "Conhecimentos básicos em pacote Office", "Organização e atenção a detalhes"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Excel", "Organização", "Atendimento"], demo: true },
+        { id: "usd-3", title: "Assistente de Recursos Humanos", company: "Usina São Domingos", logo: "usd.png", location: "Catanduva, SP", modality: "Presencial", type: "Recursos Humanos", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-08-04", description: "Apoio em rotinas de recrutamento, admissão e controle de documentação de colaboradores.", requirements: ["Ensino médio ou superior em andamento", "Conhecimentos básicos em rotinas de RH", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Recrutamento", "Excel", "Comunicação"], demo: true },
+        { id: "usd-4", title: "Operador de Produção", company: "Usina São Domingos", logo: "usd.png", location: "Catanduva, SP", modality: "Presencial", type: "Produção", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-11", description: "Atuação nas linhas de produção, seguindo procedimentos operacionais e normas de segurança do trabalho.", requirements: ["Ensino médio completo", "Disponibilidade para trabalho em turnos", "Atenção às normas de segurança"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Trabalho em equipe", "Atenção a detalhes"], demo: true },
+        { id: "cofco-2", title: "Auxiliar Administrativo", company: "COFCO International", logo: "cofco.png", location: "Catanduva, SP", modality: "Presencial", type: "Administrativo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-18", description: "Apoio às rotinas administrativas, organização de documentos, atendimento interno e suporte aos processos do setor.", requirements: ["Ensino médio completo", "Conhecimentos básicos em pacote Office", "Organização e atenção a detalhes"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Excel", "Organização", "Atendimento"], demo: true },
+        { id: "cofco-3", title: "Assistente de Logística", company: "COFCO International", logo: "cofco.png", location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-06-02", description: "Apoio ao controle de estoque, recebimento de mercadorias e organização de rotinas logísticas.", requirements: ["Ensino médio completo", "Conhecimentos básicos em logística", "Organização"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Logística", "Excel", "Organização"], demo: true },
+        { id: "cofco-4", title: "Analista de Processos", company: "COFCO International", logo: "cofco.png", location: "Catanduva, SP", modality: "Presencial", type: "Processos e Melhoria Contínua", city: "Catanduva", level: "Pleno", contractType: "CLT", publishedDate: "2026-06-09", description: "Análise e mapeamento de processos internos, identificação de melhorias e acompanhamento de indicadores.", requirements: ["Superior completo ou cursando em Administração/Engenharia", "Raciocínio analítico", "Excel intermediário"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Análise de processos", "Excel", "Melhoria contínua"], demo: true },
+        { id: "padre-albino-2", title: "Auxiliar Administrativo", company: "Fundação Padre Albino", logo: "fundacao-padre-albino.png", location: "Catanduva, SP", modality: "Presencial", type: "Administrativo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-16", description: "Apoio às rotinas administrativas, organização de documentos, atendimento interno e suporte aos processos do setor.", requirements: ["Ensino médio completo", "Conhecimentos básicos em pacote Office", "Organização e atenção a detalhes"], benefits: ["Vale-transporte", "Vale-alimentação", "Assistência médica"], skills: ["Excel", "Organização", "Atendimento"], demo: true },
+        { id: "padre-albino-3", title: "Recepcionista", company: "Fundação Padre Albino", logo: "fundacao-padre-albino.png", location: "Catanduva, SP", modality: "Presencial", type: "Atendimento", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-23", description: "Recepção e atendimento ao público, controle de agenda e apoio administrativo à unidade.", requirements: ["Ensino médio completo", "Boa comunicação", "Postura profissional"], benefits: ["Vale-transporte", "Vale-alimentação", "Assistência médica"], skills: ["Atendimento", "Comunicação", "Organização"], demo: true },
+        { id: "padre-albino-4", title: "Assistente de Recursos Humanos", company: "Fundação Padre Albino", logo: "fundacao-padre-albino.png", location: "Catanduva, SP", modality: "Presencial", type: "Recursos Humanos", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-06-30", description: "Apoio em rotinas de recrutamento, admissão e controle de documentação de colaboradores.", requirements: ["Ensino médio ou superior em andamento", "Conhecimentos básicos em rotinas de RH", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Assistência médica"], skills: ["Recrutamento", "Excel", "Comunicação"], demo: true },
+        { id: "neomille-1", title: "Auxiliar Administrativo", company: "Neomille", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Administrativo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-07", description: "Apoio às rotinas administrativas, organização de documentos, atendimento interno e suporte aos processos do setor.", requirements: ["Ensino médio completo", "Conhecimentos básicos em pacote Office", "Organização e atenção a detalhes"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Excel", "Organização", "Atendimento"], demo: true },
+        { id: "neomille-2", title: "Assistente de Produção", company: "Neomille", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Produção", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-14", description: "Apoio ao planejamento e acompanhamento das atividades da linha de produção.", requirements: ["Ensino médio completo", "Organização", "Disponibilidade para turnos"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Organização", "Trabalho em equipe"], demo: true },
+        { id: "neomille-3", title: "Auxiliar de Logística", company: "Neomille", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-21", description: "Apoio às rotinas de recebimento, conferência e expedição de mercadorias.", requirements: ["Ensino médio completo", "Organização", "Disposição física"], benefits: ["Vale-transporte", "Vale-refeição ou vale-alimentação", "Assistência médica", "Convênio odontológico"], skills: ["Organização", "Logística"], demo: true },
+        { id: "pacaembu-construtora-1", title: "Assistente Administrativo", company: "Pacaembu Construtora", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Administrativo", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-07-28", description: "Apoio administrativo a obras e escritório, controle de documentos e suporte a equipes de campo.", requirements: ["Ensino médio completo", "Conhecimentos básicos em Excel", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Seguro de vida"], skills: ["Excel", "Organização", "Documentação"], demo: true },
+        { id: "pacaembu-construtora-2", title: "Auxiliar de Obras", company: "Pacaembu Construtora", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Construção Civil", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-04", description: "Apoio às atividades de campo em obras, organização de materiais e cumprimento de normas de segurança.", requirements: ["Disponibilidade para trabalho externo", "Disposição física", "Atenção às normas de segurança do trabalho"], benefits: ["Vale-transporte", "Vale-alimentação", "Seguro de vida"], skills: ["Trabalho em equipe", "Segurança do trabalho"], demo: true },
+        { id: "pacaembu-construtora-3", title: "Assistente Comercial", company: "Pacaembu Construtora", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Comercial", city: "Catanduva", level: "Júnior", contractType: "CLT", publishedDate: "2026-08-11", description: "Apoio à equipe comercial em propostas, contato com clientes e acompanhamento de negociações.", requirements: ["Ensino médio completo", "Boa comunicação", "Interesse em vendas e negociação"], benefits: ["Vale-transporte", "Vale-alimentação", "Seguro de vida"], skills: ["Atendimento", "Vendas", "Comunicação"], demo: true },
+        { id: "magazine-luiza-1", title: "Assistente de Loja", company: "Magazine Luiza", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-18", description: "Apoio ao atendimento ao cliente, organização da loja e reposição de produtos no ponto de venda.", requirements: ["Ensino médio completo", "Boa comunicação", "Gosto por atendimento ao público"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Vendas", "Organização"], demo: true },
+        { id: "magazine-luiza-2", title: "Vendedor(a)", company: "Magazine Luiza", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-02", description: "Atendimento e venda ao cliente, apresentação de produtos e apoio ao fechamento de vendas.", requirements: ["Ensino médio completo", "Experiência com vendas é um diferencial", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Vendas", "Atendimento", "Persuasão"], demo: true },
+        { id: "magazine-luiza-3", title: "Auxiliar de Estoque", company: "Magazine Luiza", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-09", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "americanas-1", title: "Assistente de Loja", company: "Americanas", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-16", description: "Apoio ao atendimento ao cliente, organização da loja e reposição de produtos no ponto de venda.", requirements: ["Ensino médio completo", "Boa comunicação", "Gosto por atendimento ao público"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Vendas", "Organização"], demo: true },
+        { id: "americanas-2", title: "Operador de Caixa", company: "Americanas", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-23", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "americanas-3", title: "Auxiliar de Estoque", company: "Americanas", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-30", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "iquegami-supermercados-1", title: "Operador de Caixa", company: "Iquegami Supermercados", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-07", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "iquegami-supermercados-2", title: "Repositor(a)", company: "Iquegami Supermercados", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-14", description: "Reposição e organização de produtos nas gôndolas, controle de validade e apoio à equipe de loja.", requirements: ["Ensino fundamental ou médio", "Disposição física", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Agilidade"], demo: true },
+        { id: "iquegami-supermercados-3", title: "Auxiliar de Estoque", company: "Iquegami Supermercados", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-21", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "super-muffato-catanduva-1", title: "Operador de Caixa", company: "Super Muffato Catanduva", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-28", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "super-muffato-catanduva-2", title: "Repositor(a)", company: "Super Muffato Catanduva", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-04", description: "Reposição e organização de produtos nas gôndolas, controle de validade e apoio à equipe de loja.", requirements: ["Ensino fundamental ou médio", "Disposição física", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Agilidade"], demo: true },
+        { id: "super-muffato-catanduva-3", title: "Auxiliar de Estoque", company: "Super Muffato Catanduva", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-11", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "grupo-moreschi-supermercados-1", title: "Operador de Caixa", company: "Grupo Moreschi Supermercados", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-18", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "grupo-moreschi-supermercados-2", title: "Repositor(a)", company: "Grupo Moreschi Supermercados", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-02", description: "Reposição e organização de produtos nas gôndolas, controle de validade e apoio à equipe de loja.", requirements: ["Ensino fundamental ou médio", "Disposição física", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Agilidade"], demo: true },
+        { id: "grupo-moreschi-supermercados-3", title: "Auxiliar de Estoque", company: "Grupo Moreschi Supermercados", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-09", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "supermercados-antunes-1", title: "Operador de Caixa", company: "Supermercados Antunes", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-16", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "supermercados-antunes-2", title: "Repositor(a)", company: "Supermercados Antunes", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-23", description: "Reposição e organização de produtos nas gôndolas, controle de validade e apoio à equipe de loja.", requirements: ["Ensino fundamental ou médio", "Disposição física", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Agilidade"], demo: true },
+        { id: "supermercados-antunes-3", title: "Auxiliar de Estoque", company: "Supermercados Antunes", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-30", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "rede-de-supermercados-primo-1", title: "Operador de Caixa", company: "Rede de Supermercados Primo", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-07", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "rede-de-supermercados-primo-2", title: "Repositor(a)", company: "Rede de Supermercados Primo", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-14", description: "Reposição e organização de produtos nas gôndolas, controle de validade e apoio à equipe de loja.", requirements: ["Ensino fundamental ou médio", "Disposição física", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Agilidade"], demo: true },
+        { id: "rede-de-supermercados-primo-3", title: "Auxiliar de Estoque", company: "Rede de Supermercados Primo", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-21", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "rede-super-moreschi-1", title: "Operador de Caixa", company: "Rede Super Moreschi", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-28", description: "Atendimento no caixa, registro de vendas e conferência de valores ao final do turno.", requirements: ["Ensino médio completo", "Atenção e agilidade", "Boa comunicação"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Atendimento", "Agilidade", "Organização"], demo: true },
+        { id: "rede-super-moreschi-2", title: "Repositor(a)", company: "Rede Super Moreschi", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Varejo", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-04", description: "Reposição e organização de produtos nas gôndolas, controle de validade e apoio à equipe de loja.", requirements: ["Ensino fundamental ou médio", "Disposição física", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Agilidade"], demo: true },
+        { id: "rede-super-moreschi-3", title: "Auxiliar de Estoque", company: "Rede Super Moreschi", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Logística", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-11", description: "Organização, conferência e controle de mercadorias no estoque, apoio ao recebimento e expedição.", requirements: ["Ensino médio completo", "Disposição para atividades físicas", "Organização"], benefits: ["Vale-transporte", "Vale-alimentação", "Desconto em produtos da loja"], skills: ["Organização", "Controle de estoque"], demo: true },
+        { id: "ta-no-tacho-1", title: "Atendente", company: "Ta No Tacho", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-18", description: "Atendimento ao cliente no salão e/ou balcão, anotação de pedidos e apoio à operação do estabelecimento.", requirements: ["Ensino médio completo ou cursando", "Boa comunicação", "Simpatia no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Comunicação"], demo: true },
+        { id: "ta-no-tacho-2", title: "Auxiliar de Cozinha", company: "Ta No Tacho", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-02", description: "Apoio ao preparo de pratos, organização da cozinha e cumprimento das normas de higiene alimentar.", requirements: ["Experiência em cozinha é um diferencial", "Noções de higiene alimentar", "Disposição para trabalho em equipe"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Organização", "Higiene alimentar", "Trabalho em equipe"], demo: true },
+        { id: "ta-no-tacho-3", title: "Garçom/Garçonete", company: "Ta No Tacho", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-09", description: "Atendimento às mesas, anotação de pedidos e apoio ao bom funcionamento do salão.", requirements: ["Ensino médio", "Boa comunicação", "Simpatia e agilidade no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Agilidade", "Comunicação"], demo: true },
+        { id: "jeitinho-caseiro-e-marmitex-1", title: "Atendente", company: "Jeitinho Caseiro e Marmitex", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-16", description: "Atendimento ao cliente no salão e/ou balcão, anotação de pedidos e apoio à operação do estabelecimento.", requirements: ["Ensino médio completo ou cursando", "Boa comunicação", "Simpatia no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Comunicação"], demo: true },
+        { id: "jeitinho-caseiro-e-marmitex-2", title: "Auxiliar de Cozinha", company: "Jeitinho Caseiro e Marmitex", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-23", description: "Apoio ao preparo de pratos, organização da cozinha e cumprimento das normas de higiene alimentar.", requirements: ["Experiência em cozinha é um diferencial", "Noções de higiene alimentar", "Disposição para trabalho em equipe"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Organização", "Higiene alimentar", "Trabalho em equipe"], demo: true },
+        { id: "jeitinho-caseiro-e-marmitex-3", title: "Garçom/Garçonete", company: "Jeitinho Caseiro e Marmitex", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-30", description: "Atendimento às mesas, anotação de pedidos e apoio ao bom funcionamento do salão.", requirements: ["Ensino médio", "Boa comunicação", "Simpatia e agilidade no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Agilidade", "Comunicação"], demo: true },
+        { id: "restaurante-la-casa-1", title: "Atendente", company: "Restaurante La Casa", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-07", description: "Atendimento ao cliente no salão e/ou balcão, anotação de pedidos e apoio à operação do estabelecimento.", requirements: ["Ensino médio completo ou cursando", "Boa comunicação", "Simpatia no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Comunicação"], demo: true },
+        { id: "restaurante-la-casa-2", title: "Auxiliar de Cozinha", company: "Restaurante La Casa", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-14", description: "Apoio ao preparo de pratos, organização da cozinha e cumprimento das normas de higiene alimentar.", requirements: ["Experiência em cozinha é um diferencial", "Noções de higiene alimentar", "Disposição para trabalho em equipe"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Organização", "Higiene alimentar", "Trabalho em equipe"], demo: true },
+        { id: "restaurante-la-casa-3", title: "Garçom/Garçonete", company: "Restaurante La Casa", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-21", description: "Atendimento às mesas, anotação de pedidos e apoio ao bom funcionamento do salão.", requirements: ["Ensino médio", "Boa comunicação", "Simpatia e agilidade no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Agilidade", "Comunicação"], demo: true },
+        { id: "tio-pepe-restaurante-e-chopperia-1", title: "Atendente", company: "Tio Pepe Restaurante e Chopperia", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-07-28", description: "Atendimento ao cliente no salão e/ou balcão, anotação de pedidos e apoio à operação do estabelecimento.", requirements: ["Ensino médio completo ou cursando", "Boa comunicação", "Simpatia no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Comunicação"], demo: true },
+        { id: "tio-pepe-restaurante-e-chopperia-2", title: "Auxiliar de Cozinha", company: "Tio Pepe Restaurante e Chopperia", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-04", description: "Apoio ao preparo de pratos, organização da cozinha e cumprimento das normas de higiene alimentar.", requirements: ["Experiência em cozinha é um diferencial", "Noções de higiene alimentar", "Disposição para trabalho em equipe"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Organização", "Higiene alimentar", "Trabalho em equipe"], demo: true },
+        { id: "tio-pepe-restaurante-e-chopperia-3", title: "Garçom/Garçonete", company: "Tio Pepe Restaurante e Chopperia", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-11", description: "Atendimento às mesas, anotação de pedidos e apoio ao bom funcionamento do salão.", requirements: ["Ensino médio", "Boa comunicação", "Simpatia e agilidade no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Agilidade", "Comunicação"], demo: true },
+        { id: "terraco-da-minas-1", title: "Atendente", company: "Terraço da Minas", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-08-18", description: "Atendimento ao cliente no salão e/ou balcão, anotação de pedidos e apoio à operação do estabelecimento.", requirements: ["Ensino médio completo ou cursando", "Boa comunicação", "Simpatia no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Comunicação"], demo: true },
+        { id: "terraco-da-minas-2", title: "Auxiliar de Cozinha", company: "Terraço da Minas", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-02", description: "Apoio ao preparo de pratos, organização da cozinha e cumprimento das normas de higiene alimentar.", requirements: ["Experiência em cozinha é um diferencial", "Noções de higiene alimentar", "Disposição para trabalho em equipe"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Organização", "Higiene alimentar", "Trabalho em equipe"], demo: true },
+        { id: "terraco-da-minas-3", title: "Garçom/Garçonete", company: "Terraço da Minas", logo: null, location: "Catanduva, SP", modality: "Presencial", type: "Alimentação", city: "Catanduva", level: "Iniciante", contractType: "CLT", publishedDate: "2026-06-09", description: "Atendimento às mesas, anotação de pedidos e apoio ao bom funcionamento do salão.", requirements: ["Ensino médio", "Boa comunicação", "Simpatia e agilidade no atendimento"], benefits: ["Vale-transporte", "Refeição no local", "Ambiente de trabalho colaborativo"], skills: ["Atendimento", "Agilidade", "Comunicação"], demo: true },
     ];
+
+    // ============================================================
+    // ROTAÇÃO DE "VAGAS EM DESTAQUE"
+    // As vagas demonstrativas são divididas em grupos e o grupo
+    // exibido no carrossel da Home troca automaticamente a cada
+    // FEATURED_ROTATION_DAYS dias. A troca é calculada comparando
+    // a data/hora atual com o timestamp salvo no localStorage da
+    // última rotação — não depende de a página ficar aberta nem
+    // de setInterval de longo prazo, então funciona corretamente
+    // mesmo se o usuário fechar e reabrir o navegador depois.
+    // ============================================================
+    const FEATURED_GROUP_SIZE = 8;
+    const FEATURED_ROTATION_DAYS = 4;
+    const FEATURED_ROTATION_PERIOD_MS = FEATURED_ROTATION_DAYS * 24 * 60 * 60 * 1000;
+    const FEATURED_ROTATION_KEY = 'orbis_vagas_rotation';
+
+    function getFeaturedRotationState() {
+        const totalGroups = Math.max(1, Math.ceil(jobListings.length / FEATURED_GROUP_SIZE));
+        const now = Date.now();
+
+        let state = null;
+        try {
+            state = JSON.parse(localStorage.getItem(FEATURED_ROTATION_KEY) || 'null');
+        } catch (error) {
+            state = null;
+        }
+
+        if (!state || typeof state.startTimestamp !== 'number' || typeof state.groupIndex !== 'number') {
+            state = { startTimestamp: now, groupIndex: 0 };
+            localStorage.setItem(FEATURED_ROTATION_KEY, JSON.stringify(state));
+            return state;
+        }
+
+        // Quantos períodos completos de N dias já se passaram desde a última rotação salva.
+        const elapsed = now - state.startTimestamp;
+        const periodsElapsed = Math.floor(elapsed / FEATURED_ROTATION_PERIOD_MS);
+
+        if (periodsElapsed > 0) {
+            state = {
+                // Avança a âncora em blocos inteiros de N dias (não usa "now" diretamente,
+                // para não acumular desvio de horário a cada checagem).
+                startTimestamp: state.startTimestamp + (periodsElapsed * FEATURED_ROTATION_PERIOD_MS),
+                groupIndex: (state.groupIndex + periodsElapsed) % totalGroups
+            };
+            localStorage.setItem(FEATURED_ROTATION_KEY, JSON.stringify(state));
+        }
+
+        return state;
+    }
+
+    function getFeaturedJobsGroup() {
+        const totalGroups = Math.max(1, Math.ceil(jobListings.length / FEATURED_GROUP_SIZE));
+        const state = getFeaturedRotationState();
+        const groupIndex = ((state.groupIndex % totalGroups) + totalGroups) % totalGroups;
+        const start = groupIndex * FEATURED_GROUP_SIZE;
+        const group = jobListings.slice(start, start + FEATURED_GROUP_SIZE);
+        return group.length ? group : jobListings.slice(0, FEATURED_GROUP_SIZE);
+    }
+
+    function buildFeaturedSlideHTML(job) {
+        const initials = job.company.split(' ').map(word => word[0]).join('').slice(0, 2).toUpperCase();
+        const logoHtml = job.logo
+            ? `<img src="${job.logo}" alt="${job.company}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="company-logo-fallback" style="display:none;">${initials}</span>`
+            : `<span class="company-logo-fallback">${initials}</span>`;
+
+        return `
+            <div class="orbis-slide">
+                <div class="card-top">
+                    <div class="company-brand">
+                        <div class="company-logo-badge">${logoHtml}</div>
+                        <span class="company-name">${job.company}</span>
+                    </div>
+                </div>
+                <span class="slide-badge demo slide-demo-flag" title="Vaga criada para demonstrar o funcionamento da plataforma">
+                    <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+                    Vaga demonstrativa
+                </span>
+                <div class="card-content">
+                    <h3 class="slide-job-title">${job.title}</h3>
+                    <p class="slide-desc">${job.description}</p>
+                    <div class="slide-tags">
+                        <span class="stag stag-green">
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-11Zm1 .5v10h6V3H5Z"/><path d="M6 4.5h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Zm-2 2h1v1H6v-1Zm2 0h1v1H8v-1Z"/></svg>
+                            ${job.modality}
+                        </span>
+                        <span class="stag stag-blue">
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                            ${job.location}
+                        </span>
+                        <span class="stag stag-neutral">
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 7a2 2 0 1 1 4 0 2 2 0 0 1-4 0m2 3c-4 0-6 3-6 4s2 1 6 1 6 0 6-1-2-4-6-4"/></svg>
+                            ${job.level}
+                        </span>
+                    </div>
+                </div>
+                <a href="vaga-detalhe.html?id=${job.id}" class="slide-cta-btn">
+                    <span>Ver oportunidade</span>
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
+                </a>
+            </div>
+        `;
+    }
+
+    function renderFeaturedCarousel() {
+        const track = document.getElementById('orbisTrack');
+        if (!track) return;
+        const group = getFeaturedJobsGroup();
+        track.innerHTML = group.map(buildFeaturedSlideHTML).join('');
+    }
 
     function addActionNotification(title, desc, type = 'info') {
         notifications.unshift({ id: Date.now(), title, desc, time: 'Agora', read: false, type });
@@ -582,19 +563,262 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
-    // Lógica da Página de Cadastro
+    // Validador de e-mail compartilhado (usado no Cadastro, Login e recuperação de senha)
+    function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((val || '').trim());
+    }
+
+    // --- Lógica Avançada da Página de Cadastro ---
     if (formPage) {
+        const cadNome = document.getElementById('cadNome');
+        const cadEmail = document.getElementById('cadEmail');
+        const cadTelefone = document.getElementById('cadTelefone');
         const cadSenha = document.getElementById('cadSenha');
         const cadConfirma = document.getElementById('cadConfirmaSenha');
-        const pwdMatchError = document.getElementById('pwdMatchError');
-        
-        // Mostrar/Ocultar Senha
+        const cadTermos = document.getElementById('cadTermos');
+        const btnSubmitCadastro = document.getElementById('btnSubmitCadastro');
+
+        const groupNome = document.getElementById('groupCadNome');
+        const groupEmail = document.getElementById('groupCadEmail');
+        const groupTelefone = document.getElementById('groupCadTelefone');
+        const groupSenha = document.getElementById('groupCadSenha');
+        const groupConfirma = document.getElementById('groupCadConfirmaSenha');
+        const groupTermos = document.getElementById('groupCadTermos');
+
+        const reqLength = document.getElementById('reqLength');
+        const reqUpper = document.getElementById('reqUpper');
+        const reqNumber = document.getElementById('reqNumber');
+
+        const seg1 = document.getElementById('seg1');
+        const seg2 = document.getElementById('seg2');
+        const seg3 = document.getElementById('seg3');
+        const pwdStrengthText = document.getElementById('pwdStrengthText');
+
+        // Estado de "tocado" para validação mais amigável
+        const dirtyState = {
+            nome: false,
+            email: false,
+            telefone: false,
+            senha: false,
+            confirma: false,
+            termos: false
+        };
+
+        // Máscara inteligente para Telefone Brasileiro: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
+        function formatBRPhone(value) {
+            const digits = (value || '').replace(/\D/g, '').slice(0, 11);
+            if (!digits.length) return '';
+            if (digits.length <= 2) return `(${digits}`;
+            if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+            if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+            return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
+        }
+
+        if (cadTelefone) {
+            cadTelefone.addEventListener('input', (e) => {
+                const cursorPosition = e.target.selectionStart;
+                const prevLength = e.target.value.length;
+                e.target.value = formatBRPhone(e.target.value);
+                dirtyState.telefone = true;
+                validateField('telefone');
+                checkFormValidity();
+            });
+        }
+
+        // Funções de Validação de Campos
+        function isValidNome(val) {
+            return (val || '').trim().length >= 3;
+        }
+
+        function isValidTelefone(val) {
+            const digits = (val || '').replace(/\D/g, '');
+            return digits.length >= 10 && digits.length <= 11;
+        }
+
+        function checkPasswordRules(val) {
+            const str = val || '';
+            const hasLength = str.length >= 8;
+            const hasUpper = /[A-Z]/.test(str);
+            const hasNumber = /[0-9]/.test(str);
+
+            return {
+                hasLength,
+                hasUpper,
+                hasNumber,
+                isValid: hasLength && hasUpper && hasNumber
+            };
+        }
+
+        function isValidConfirma(val, passwordVal) {
+            return Boolean(val) && val === passwordVal;
+        }
+
+        function updateFieldUI(groupElement, isValid, isDirty) {
+            if (!groupElement) return;
+            if (!isDirty) {
+                groupElement.classList.remove('is-valid', 'is-invalid');
+                return;
+            }
+            if (isValid) {
+                groupElement.classList.remove('is-invalid');
+                groupElement.classList.add('is-valid');
+            } else {
+                groupElement.classList.remove('is-valid');
+                groupElement.classList.add('is-invalid');
+            }
+        }
+
+        function updatePasswordUI(val) {
+            const rules = checkPasswordRules(val);
+
+            // Atualiza o checklist de requisitos (o ícone é resolvido via CSS a partir da classe "met")
+            if (reqLength) reqLength.classList.toggle('met', rules.hasLength);
+            if (reqUpper) reqUpper.classList.toggle('met', rules.hasUpper);
+            if (reqNumber) reqNumber.classList.toggle('met', rules.hasNumber);
+
+            // Calcula a força da senha
+            let score = 0;
+            if (rules.hasLength) score++;
+            if (rules.hasUpper) score++;
+            if (rules.hasNumber) score++;
+            if (val && /[^a-zA-Z0-9]/.test(val)) score++;
+
+            if (seg1 && seg2 && seg3 && pwdStrengthText) {
+                seg1.className = 'cadastro-strength-seg';
+                seg2.className = 'cadastro-strength-seg';
+                seg3.className = 'cadastro-strength-seg';
+
+                if (!val || val.length === 0) {
+                    pwdStrengthText.textContent = 'Não informada';
+                    pwdStrengthText.style.color = '#94a3b8';
+                } else if (score <= 1) {
+                    seg1.classList.add('weak');
+                    pwdStrengthText.textContent = 'Fraca';
+                    pwdStrengthText.style.color = '#ef4444';
+                } else if (score === 2) {
+                    seg1.classList.add('medium');
+                    seg2.classList.add('medium');
+                    pwdStrengthText.textContent = 'Média';
+                    pwdStrengthText.style.color = '#f59e0b';
+                } else {
+                    seg1.classList.add('strong');
+                    seg2.classList.add('strong');
+                    seg3.classList.add('strong');
+                    pwdStrengthText.textContent = 'Forte';
+                    pwdStrengthText.style.color = '#10b981';
+                }
+            }
+
+            return rules.isValid;
+        }
+
+        function validateField(fieldName) {
+            switch (fieldName) {
+                case 'nome':
+                    if (cadNome) {
+                        const valid = isValidNome(cadNome.value);
+                        updateFieldUI(groupNome, valid, dirtyState.nome);
+                        return valid;
+                    }
+                    return true;
+                case 'email':
+                    if (cadEmail) {
+                        const valid = isValidEmail(cadEmail.value);
+                        updateFieldUI(groupEmail, valid, dirtyState.email);
+                        return valid;
+                    }
+                    return true;
+                case 'telefone':
+                    if (cadTelefone) {
+                        const valid = isValidTelefone(cadTelefone.value);
+                        updateFieldUI(groupTelefone, valid, dirtyState.telefone);
+                        return valid;
+                    }
+                    return true;
+                case 'senha':
+                    if (cadSenha) {
+                        const valid = updatePasswordUI(cadSenha.value);
+                        updateFieldUI(groupSenha, valid, dirtyState.senha);
+                        if (cadConfirma && dirtyState.confirma) {
+                            validateField('confirma');
+                        }
+                        return valid;
+                    }
+                    return true;
+                case 'confirma':
+                    if (cadConfirma && cadSenha) {
+                        const valid = isValidConfirma(cadConfirma.value, cadSenha.value);
+                        updateFieldUI(groupConfirma, valid, dirtyState.confirma);
+                        return valid;
+                    }
+                    return true;
+                case 'termos':
+                    if (cadTermos) {
+                        const valid = cadTermos.checked;
+                        if (groupTermos) {
+                            if (dirtyState.termos && !valid) {
+                                groupTermos.classList.add('is-invalid');
+                            } else {
+                                groupTermos.classList.remove('is-invalid');
+                            }
+                        }
+                        return valid;
+                    }
+                    return true;
+            }
+            return true;
+        }
+
+        function checkFormValidity() {
+            const vNome = cadNome ? isValidNome(cadNome.value) : true;
+            const vEmail = cadEmail ? isValidEmail(cadEmail.value) : true;
+            const vTelefone = cadTelefone ? isValidTelefone(cadTelefone.value) : true;
+            const vSenha = cadSenha ? checkPasswordRules(cadSenha.value).isValid : true;
+            const vConfirma = (cadConfirma && cadSenha) ? isValidConfirma(cadConfirma.value, cadSenha.value) : true;
+            const vTermos = cadTermos ? cadTermos.checked : true;
+
+            const allValid = vNome && vEmail && vTelefone && vSenha && vConfirma && vTermos;
+
+            if (btnSubmitCadastro) {
+                btnSubmitCadastro.disabled = !allValid;
+            }
+
+            return allValid;
+        }
+
+        // Listeners de Input e Blur
+        if (cadNome) {
+            cadNome.addEventListener('input', () => { dirtyState.nome = true; validateField('nome'); checkFormValidity(); });
+            cadNome.addEventListener('blur', () => { dirtyState.nome = true; validateField('nome'); checkFormValidity(); });
+        }
+        if (cadEmail) {
+            cadEmail.addEventListener('input', () => { dirtyState.email = true; validateField('email'); checkFormValidity(); });
+            cadEmail.addEventListener('blur', () => { dirtyState.email = true; validateField('email'); checkFormValidity(); });
+        }
+        if (cadTelefone) {
+            cadTelefone.addEventListener('blur', () => { dirtyState.telefone = true; validateField('telefone'); checkFormValidity(); });
+        }
+        if (cadSenha) {
+            cadSenha.addEventListener('input', () => { dirtyState.senha = true; validateField('senha'); checkFormValidity(); });
+            cadSenha.addEventListener('blur', () => { dirtyState.senha = true; validateField('senha'); checkFormValidity(); });
+        }
+        if (cadConfirma) {
+            cadConfirma.addEventListener('input', () => { dirtyState.confirma = true; validateField('confirma'); checkFormValidity(); });
+            cadConfirma.addEventListener('blur', () => { dirtyState.confirma = true; validateField('confirma'); checkFormValidity(); });
+        }
+        if (cadTermos) {
+            cadTermos.addEventListener('change', () => { dirtyState.termos = true; validateField('termos'); checkFormValidity(); });
+        }
+
+        // Mostrar / Ocultar Senha (com ícone dinâmico)
         document.querySelectorAll('.btn-toggle-pwd').forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
                 const targetId = this.getAttribute('data-target');
                 const input = document.getElementById(targetId);
-                if(input.type === 'password') {
+                if (!input) return;
+
+                if (input.type === 'password') {
                     input.type = 'text';
                     this.innerHTML = '<svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M10.79 12.912l-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/><path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708l-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6l-12-12 .708-.708 12 12-.708.708z"/></svg>';
                 } else {
@@ -604,86 +828,692 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Indicador de Força da Senha
-        const seg1 = document.getElementById('seg1'), seg2 = document.getElementById('seg2'), seg3 = document.getElementById('seg3');
-        const pwdStrengthText = document.getElementById('pwdStrengthText');
-        
-        cadSenha.addEventListener('input', (e) => {
-            const val = e.target.value;
-            let strength = 0;
-            if (val.length >= 6) strength++;
-            if (val.length >= 8 && /[0-9]/.test(val) && /[a-zA-Z]/.test(val)) strength++;
-            if (val.length >= 8 && /[^a-zA-Z0-9]/.test(val)) strength++;
-            
-            seg1.className = 'pwd-segment'; seg2.className = 'pwd-segment'; seg3.className = 'pwd-segment';
-            if (val.length === 0) { pwdStrengthText.textContent = ''; } 
-            else if (strength === 1) { seg1.classList.add('weak'); pwdStrengthText.textContent = 'Fraca'; pwdStrengthText.style.color = '#ef4444'; } 
-            else if (strength === 2) { seg1.classList.add('medium'); seg2.classList.add('medium'); pwdStrengthText.textContent = 'Média'; pwdStrengthText.style.color = '#f59e0b'; } 
-            else { seg1.classList.add('strong'); seg2.classList.add('strong'); seg3.classList.add('strong'); pwdStrengthText.textContent = 'Forte'; pwdStrengthText.style.color = '#10b981'; }
-        });
-
-        // Validação em Tempo Real (Confirmação)
-        cadConfirma.addEventListener('input', () => {
-            if(cadConfirma.value !== cadSenha.value && cadConfirma.value.length > 0) {
-                pwdMatchError.classList.remove('hidden');
-            } else {
-                pwdMatchError.classList.add('hidden');
-            }
-        });
-
-        // Submissão do Formulário
+        // Submissão do Formulário de Cadastro
         formPage.addEventListener('submit', (e) => {
             e.preventDefault();
-            if (cadSenha.value !== cadConfirma.value) {
-                pwdMatchError.classList.remove('hidden');
+
+            // Marca todos como "dirty" para exibir eventuais erros
+            Object.keys(dirtyState).forEach(k => { dirtyState[k] = true; });
+            validateField('nome');
+            validateField('email');
+            validateField('telefone');
+            validateField('senha');
+            validateField('confirma');
+            validateField('termos');
+
+            if (!checkFormValidity()) {
                 return;
             }
 
-            const areaSelect = document.getElementById('cadArea');
-            const userData = {
-                nome: document.getElementById('cadNome').value,
-                email: document.getElementById('cadEmail').value,
-                senha: document.getElementById('cadSenha').value,
-                area: areaSelect ? areaSelect.value : 'Indefinido',
-                foto: null // Mock
-            };
-            saveUserData(userData);
-            
-            document.getElementById('authFormContainer').classList.add('hidden');
-            document.getElementById('authSuccessContainer').classList.remove('hidden');
+            const nomeVal = cadNome ? cadNome.value.trim() : '';
+            const emailVal = cadEmail ? cadEmail.value.trim() : '';
+            const telefoneVal = cadTelefone ? cadTelefone.value.trim() : '';
+            const senhaVal = cadSenha ? cadSenha.value : '';
+
+            // Estado de Carregamento no Botão
+            if (btnSubmitCadastro) {
+                btnSubmitCadastro.disabled = true;
+                const btnText = btnSubmitCadastro.querySelector('.cadastro-btn-text');
+                const spinner = btnSubmitCadastro.querySelector('.cadastro-spinner');
+                if (btnText) btnText.textContent = 'Criando sua conta...';
+                if (spinner) spinner.classList.remove('hidden');
+            }
+
+            // Cria a conta no Supabase quando a integração estiver configurada.
+            setTimeout(async () => {
+                const userData = {
+                    nome: nomeVal,
+                    email: emailVal,
+                    telefone: telefoneVal,
+                    senha: senhaVal,
+                    area: 'Desenvolvimento Profissional',
+                    foto: null
+                };
+
+                if (supabaseClient) {
+                    const { error } = await supabaseClient.auth.signUp({
+                        email: emailVal,
+                        password: senhaVal,
+                        options: {
+                            data: { nome: nomeVal, telefone: telefoneVal, area: userData.area }
+                        }
+                    });
+
+                    if (error) {
+                        if (btnSubmitCadastro) {
+                            btnSubmitCadastro.disabled = false;
+                            const btnText = btnSubmitCadastro.querySelector('.cadastro-btn-text');
+                            const spinner = btnSubmitCadastro.querySelector('.cadastro-spinner');
+                            if (btnText) btnText.textContent = 'CRIAR MINHA CONTA';
+                            if (spinner) spinner.classList.add('hidden');
+                        }
+                        window.alert(error.message);
+                        return;
+                    }
+
+                    // A senha é enviada apenas ao Supabase e nunca é salva localmente.
+                    userData.senha = '';
+                }
+
+                saveUserData(userData);
+                updateProfileUI();
+
+                // Preencher dados na tela de sucesso
+                const successName = document.getElementById('successUserName');
+                const successEmail = document.getElementById('successUserEmail');
+                const successAvatar = document.getElementById('successUserAvatar');
+
+                if (successName) successName.textContent = userData.nome;
+                if (successEmail) successEmail.textContent = userData.email;
+                if (successAvatar) successAvatar.textContent = userData.nome.charAt(0).toUpperCase() || 'U';
+
+                // Transição suave para a tela de sucesso
+                const authFormContainer = document.getElementById('authFormContainer');
+                const authSuccessContainer = document.getElementById('authSuccessContainer');
+
+                if (authFormContainer) authFormContainer.classList.add('hidden');
+                if (authSuccessContainer) {
+                    authSuccessContainer.classList.remove('hidden');
+                    authSuccessContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                addActionNotification('Conta criada', `Bem-vindo à Orbis, ${userData.nome}!`, 'success');
+            }, 600);
         });
     }
 
     if (loginForm) {
         const loginEmail = document.getElementById('loginEmail');
         const loginPassword = document.getElementById('loginPassword');
-        const loginError = document.getElementById('loginError');
+        const groupEmail = document.getElementById('groupLoginEmail');
+        const groupPassword = document.getElementById('groupLoginPassword');
+        const errorEmail = document.getElementById('errorLoginEmail');
+        const errorPassword = document.getElementById('errorLoginPassword');
+        const loginErrorAlert = document.getElementById('loginErrorAlert');
+        const loginErrorText = document.getElementById('loginErrorText');
+        const btnSubmitLogin = document.getElementById('btnSubmitLogin');
+
+        let isSubmitting = false;
+
+        function validateEmailField() {
+            if (!loginEmail || !groupEmail) return false;
+            const val = loginEmail.value.trim();
+            const valid = isValidEmail(val);
+
+            if (!val) {
+                groupEmail.classList.remove('is-valid', 'is-invalid');
+                if (errorEmail) errorEmail.style.display = 'none';
+                return false;
+            }
+
+            if (valid) {
+                groupEmail.classList.remove('is-invalid');
+                groupEmail.classList.add('is-valid');
+                if (errorEmail) errorEmail.style.display = 'none';
+                return true;
+            } else {
+                groupEmail.classList.remove('is-valid');
+                groupEmail.classList.add('is-invalid');
+                if (errorEmail) errorEmail.style.display = 'block';
+                return false;
+            }
+        }
+
+        function validatePasswordField() {
+            if (!loginPassword || !groupPassword) return false;
+            const val = loginPassword.value;
+
+            if (!val) {
+                groupPassword.classList.remove('is-valid', 'is-invalid');
+                if (errorPassword) errorPassword.style.display = 'none';
+                return false;
+            }
+
+            if (val.length > 0) {
+                groupPassword.classList.remove('is-invalid');
+                groupPassword.classList.add('is-valid');
+                if (errorPassword) errorPassword.style.display = 'none';
+                return true;
+            } else {
+                groupPassword.classList.remove('is-valid');
+                groupPassword.classList.add('is-invalid');
+                if (errorPassword) errorPassword.style.display = 'block';
+                return false;
+            }
+        }
+
+        function checkFormState() {
+            const hasEmail = loginEmail && isValidEmail(loginEmail.value.trim());
+            const hasPassword = loginPassword && loginPassword.value.length > 0;
+            if (btnSubmitLogin && !isSubmitting) {
+                btnSubmitLogin.disabled = !(hasEmail && hasPassword);
+            }
+        }
+
+        if (loginEmail) {
+            loginEmail.addEventListener('input', () => {
+                validateEmailField();
+                checkFormState();
+                if (loginErrorAlert) loginErrorAlert.classList.add('hidden');
+            });
+            loginEmail.addEventListener('blur', () => {
+                validateEmailField();
+                checkFormState();
+            });
+        }
+
+        if (loginPassword) {
+            loginPassword.addEventListener('input', () => {
+                validatePasswordField();
+                checkFormState();
+                if (loginErrorAlert) loginErrorAlert.classList.add('hidden');
+            });
+            loginPassword.addEventListener('blur', () => {
+                validatePasswordField();
+                checkFormState();
+            });
+        }
+
+        // Estado inicial do botão
+        checkFormState();
 
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const loggedUser = findUserByCredentials(loginEmail.value, loginPassword.value);
+            if (isSubmitting) return;
 
-            if (loggedUser) {
-                saveUserData(loggedUser);
-                loginError.classList.add('hidden');
-                window.location.href = 'perfil.html';
-            } else {
-                loginError.classList.remove('hidden');
+            const isEmailValid = validateEmailField();
+            const isPasswordValid = validatePasswordField();
+
+            if (!isEmailValid || !isPasswordValid) {
+                if (loginErrorAlert && loginErrorText) {
+                    loginErrorText.textContent = 'Por favor, preencha seu e-mail e senha corretamente.';
+                    loginErrorAlert.classList.remove('hidden');
+                }
+                return;
             }
+
+            const emailVal = normalizeEmail(loginEmail.value);
+            const passwordVal = normalizeText(loginPassword.value);
+
+            // Inicia feedback visual de carregamento
+            isSubmitting = true;
+            if (btnSubmitLogin) {
+                btnSubmitLogin.disabled = true;
+                const btnText = btnSubmitLogin.querySelector('.cadastro-btn-text');
+                const btnSpinner = btnSubmitLogin.querySelector('.cadastro-spinner');
+                if (btnText) btnText.textContent = 'ENTRANDO...';
+                if (btnSpinner) btnSpinner.classList.remove('hidden');
+            }
+
+            setTimeout(async () => {
+                let loggedUser = null;
+
+                if (supabaseClient) {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({
+                        email: emailVal,
+                        password: passwordVal
+                    });
+
+                    if (!error && data.user) {
+                        const metadata = data.user.user_metadata || {};
+                        loggedUser = {
+                            nome: metadata.nome || data.user.email?.split('@')[0] || 'Usuário',
+                            email: data.user.email || emailVal,
+                            telefone: metadata.telefone || '',
+                            area: metadata.area || 'Desenvolvimento Profissional',
+                            foto: metadata.foto || null,
+                            senha: ''
+                        };
+                    }
+                } else {
+                    loggedUser = findUserByCredentials(emailVal, passwordVal);
+                }
+
+                if (loggedUser) {
+                    if (loginErrorAlert) loginErrorAlert.classList.add('hidden');
+
+                    // Preencher dados na tela de sucesso
+                    const successAvatar = document.getElementById('loginSuccessAvatar');
+                    const successName = document.getElementById('loginSuccessName');
+                    const successEmail = document.getElementById('loginSuccessEmail');
+
+                    if (successName) successName.textContent = loggedUser.nome || 'Usuário';
+                    if (successEmail) successEmail.textContent = loggedUser.email || emailVal;
+                    if (successAvatar) {
+                        if (loggedUser.foto) {
+                            successAvatar.innerHTML = `<img src="${loggedUser.foto}" alt="${loggedUser.nome}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+                        } else {
+                            successAvatar.textContent = normalizeText(loggedUser.nome).charAt(0).toUpperCase() || 'U';
+                        }
+                    }
+
+                    // Transição para tela de sucesso
+                    const formContainer = document.getElementById('loginFormContainer');
+                    const successContainer = document.getElementById('loginSuccessContainer');
+
+                    if (formContainer) formContainer.classList.add('hidden');
+                    if (successContainer) {
+                        successContainer.classList.remove('hidden');
+                        successContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+
+                    saveUserData(loggedUser);
+                    addActionNotification('Login realizado', `Bem-vindo de volta, ${loggedUser.nome}!`, 'success');
+
+                    setTimeout(() => {
+                        window.location.href = 'perfil.html';
+                    }, 800);
+
+                } else {
+                    // Restaura estado do botão
+                    isSubmitting = false;
+                    if (btnSubmitLogin) {
+                        btnSubmitLogin.disabled = false;
+                        const btnText = btnSubmitLogin.querySelector('.cadastro-btn-text');
+                        const btnSpinner = btnSubmitLogin.querySelector('.cadastro-spinner');
+                        if (btnText) btnText.textContent = 'ENTRAR';
+                        if (btnSpinner) btnSpinner.classList.add('hidden');
+                    }
+
+                    // Verifica se é uma conta criada via login social
+                    const storedUsers = JSON.parse(localStorage.getItem('orbis_users') || '[]');
+                    const socialUser = storedUsers.find(u => normalizeEmail(u.email) === emailVal && (u.provider === 'google' || u.provider === 'microsoft'));
+
+                    if (loginErrorAlert && loginErrorText) {
+                        if (socialUser && !socialUser.senha) {
+                            loginErrorText.textContent = `Esta conta foi criada via ${socialUser.provider === 'google' ? 'Google' : 'Microsoft'}. Utilize o botão correspondente acima.`;
+                        } else {
+                            loginErrorText.textContent = 'E-mail ou senha incorretos. Verifique suas credenciais.';
+                        }
+                        loginErrorAlert.classList.remove('hidden');
+                    }
+                }
+            }, 500);
         });
     }
 
-    if (btnForgotPassword) {
-        btnForgotPassword.addEventListener('click', () => {
+    // Modal de Recuperação de Senha
+    const forgotModal = document.getElementById('forgotPasswordModal');
+    const closeForgotModal = document.getElementById('closeForgotModal');
+    const btnCancelForgot = document.getElementById('btnCancelForgot');
+    const formForgotPassword = document.getElementById('formForgotPassword');
+    const forgotEmail = document.getElementById('forgotEmail');
+    const forgotSuccessAlert = document.getElementById('forgotSuccessAlert');
+
+    if (btnForgotPassword && forgotModal) {
+        btnForgotPassword.addEventListener('click', (e) => {
+            e.preventDefault();
             const emailField = document.getElementById('loginEmail');
-            const emailValue = emailField ? normalizeEmail(emailField.value) : '';
-            if (emailValue) {
-                alert(`Seus dados de recuperação de senha foram enviados para ${emailValue}.`);
-            } else {
-                alert('Informe seu e-mail para receber instruções de recuperação.');
+            if (forgotEmail && emailField && emailField.value) {
+                forgotEmail.value = emailField.value;
             }
+            if (forgotSuccessAlert) forgotSuccessAlert.classList.add('hidden');
+            forgotModal.classList.remove('hidden');
+            if (forgotEmail) forgotEmail.focus();
         });
     }
+
+    function hideForgotModal() {
+        if (forgotModal) forgotModal.classList.add('hidden');
+    }
+
+    if (closeForgotModal) closeForgotModal.addEventListener('click', hideForgotModal);
+    if (btnCancelForgot) btnCancelForgot.addEventListener('click', hideForgotModal);
+
+    if (forgotModal) {
+        forgotModal.addEventListener('click', (e) => {
+            if (e.target === forgotModal) hideForgotModal();
+        });
+    }
+
+    if (formForgotPassword) {
+        formForgotPassword.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = forgotEmail ? forgotEmail.value.trim() : '';
+            if (!isValidEmail(email)) {
+                alert('Informe um endereço de e-mail válido.');
+                return;
+            }
+
+            if (supabaseClient) {
+                const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+                    redirectTo: `${window.location.origin}${window.location.pathname}`
+                });
+                if (error) {
+                    alert(error.message);
+                    return;
+                }
+            }
+
+            if (forgotSuccessAlert) forgotSuccessAlert.classList.remove('hidden');
+            addActionNotification('Recuperação de Senha', `Instruções enviadas para ${email}.`, 'info');
+
+            setTimeout(() => {
+                hideForgotModal();
+            }, 1800);
+        });
+    }
+
+    // --- 7.2 AUTENTICAÇÃO SOCIAL (GOOGLE & MICROSOFT OAUTH 2.0 / OPENID CONNECT) ---
+    function initSocialAuth() {
+        const btnGoogleAuth = document.getElementById('btnGoogleAuth');
+        const btnMicrosoftAuth = document.getElementById('btnMicrosoftAuth');
+        const socialAuthStatus = document.getElementById('socialAuthStatus');
+        const socialAuthStatusText = document.getElementById('socialAuthStatusText');
+
+        function showSocialStatus(message, isError = false) {
+            if (!socialAuthStatus || !socialAuthStatusText) return;
+            socialAuthStatusText.textContent = message;
+            socialAuthStatus.classList.remove('hidden');
+            if (isError) {
+                socialAuthStatus.style.background = 'rgba(239, 68, 68, 0.08)';
+                socialAuthStatus.style.color = '#ef4444';
+                socialAuthStatus.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+            } else {
+                socialAuthStatus.style.background = '';
+                socialAuthStatus.style.color = '';
+                socialAuthStatus.style.borderColor = '';
+            }
+        }
+
+        function hideSocialStatus(delay = 4000) {
+            if (!socialAuthStatus) return;
+            setTimeout(() => {
+                socialAuthStatus.classList.add('hidden');
+            }, delay);
+        }
+
+        // Função de decodificação segura de JWT (ID Token do Google)
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(
+                    atob(base64)
+                        .split('')
+                        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                        .join('')
+                );
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                console.error('Erro ao decodificar token JWT:', e);
+                return null;
+            }
+        }
+
+        // Processamento Centralizado de Usuário Social (Criação e Prevenção de Duplicidade)
+        function processSocialUser(socialData) {
+            const normalizedEmail = normalizeEmail(socialData.email);
+            if (!normalizedEmail) {
+                showSocialStatus("Não foi possível obter o e-mail da sua conta social.", true);
+                hideSocialStatus(4000);
+                return;
+            }
+
+            showSocialStatus("Login realizado com sucesso. Redirecionando...");
+
+            // 1. Verifica se já existe um usuário com este e-mail
+            const storedUsers = JSON.parse(localStorage.getItem('orbis_users') || '[]');
+            let existingUser = storedUsers.find(u => normalizeEmail(u.email) === normalizedEmail);
+
+            if (!existingUser) {
+                const directUser = getStoredUserData();
+                if (directUser && normalizeEmail(directUser.email) === normalizedEmail) {
+                    existingUser = directUser;
+                }
+            }
+
+            let finalUser;
+
+            if (existingUser) {
+                // Usuário já cadastrado previamente -> Vincula os dados do provedor e atualiza a foto se não possuir
+                finalUser = {
+                    ...existingUser,
+                    nome: existingUser.nome || socialData.nome,
+                    foto: existingUser.foto || socialData.foto || null,
+                    provider: socialData.provider,
+                    socialId: socialData.providerId || existingUser.socialId
+                };
+                saveUserData(finalUser);
+                addActionNotification("Login social", `Bem-vindo de volta, ${finalUser.nome}!`, "success");
+            } else {
+                // Novo usuário -> Cria cadastro automático com os dados do provedor
+                finalUser = {
+                    nome: socialData.nome || 'Usuário Orbis',
+                    email: normalizedEmail,
+                    telefone: '',
+                    senha: '', // Usuário de login social não armazena senha local
+                    area: 'Desenvolvimento Profissional',
+                    foto: socialData.foto || null,
+                    provider: socialData.provider,
+                    socialId: socialData.providerId,
+                    cvName: null,
+                    cvData: null
+                };
+                saveUserData(finalUser);
+                addActionNotification("Conta criada", `Sua conta Orbis foi criada com sucesso via ${socialData.provider === 'google' ? 'Google' : 'Microsoft'}!`, "success");
+            }
+
+            updateProfileUI();
+
+            // Redireciona para o Perfil
+            setTimeout(() => {
+                window.location.href = 'perfil.html';
+            }, 800);
+        }
+
+        // --- 1. Integração Oficial Google Identity Services (GIS) ---
+        function handleGoogleAuth() {
+            const googleConfig = (window.ORBIS_AUTH_CONFIG && window.ORBIS_AUTH_CONFIG.google) || {};
+            const clientId = googleConfig.clientId;
+
+            if (!clientId || clientId.includes("SEU_GOOGLE_CLIENT_ID")) {
+                showSocialStatus("Configuração necessária: Insira seu Google Client ID no arquivo auth-config.js.", true);
+                hideSocialStatus(6000);
+                return;
+            }
+
+            showSocialStatus("Conectando ao Google...");
+
+            try {
+                if (typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
+                    // Fluxo via Token Client com Popup oficial do Google
+                    const tokenClient = google.accounts.oauth2.initTokenClient({
+                        client_id: clientId,
+                        scope: 'openid profile email',
+                        callback: async (tokenResponse) => {
+                            if (tokenResponse && tokenResponse.access_token) {
+                                try {
+                                    // Busca os dados do usuário autenticado no endpoint UserInfo do Google
+                                    const userInfoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                                    });
+                                    if (userInfoRes.ok) {
+                                        const userInfo = await userInfoRes.json();
+                                        processSocialUser({
+                                            nome: userInfo.name || `${userInfo.given_name || ''} ${userInfo.family_name || ''}`.trim(),
+                                            email: userInfo.email,
+                                            foto: userInfo.picture,
+                                            provider: 'google',
+                                            providerId: userInfo.sub
+                                        });
+                                    } else {
+                                        throw new Error('Falha ao obter informações do Google');
+                                    }
+                                } catch (err) {
+                                    console.error('Erro ao buscar dados do Google:', err);
+                                    showSocialStatus("Não foi possível concluir o login. Tente novamente.", true);
+                                    hideSocialStatus();
+                                }
+                            } else {
+                                showSocialStatus("Não foi possível concluir o login. Tente novamente.", true);
+                                hideSocialStatus();
+                            }
+                        },
+                        error_callback: (error) => {
+                            console.error('Google OAuth Error:', error);
+                            showSocialStatus("Não foi possível concluir o login com o Google. Tente novamente.", true);
+                            hideSocialStatus();
+                        }
+                    });
+
+                    tokenClient.requestAccessToken();
+                } else if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+                    // Fallback para Google One Tap / Credential prompt
+                    google.accounts.id.initialize({
+                        client_id: clientId,
+                        callback: (response) => {
+                            if (response.credential) {
+                                const payload = parseJwt(response.credential);
+                                if (payload) {
+                                    processSocialUser({
+                                        nome: payload.name,
+                                        email: payload.email,
+                                        foto: payload.picture,
+                                        provider: 'google',
+                                        providerId: payload.sub
+                                    });
+                                }
+                            }
+                        }
+                    });
+                    google.accounts.id.prompt();
+                } else {
+                    showSocialStatus("Biblioteca do Google ainda está carregando. Tente novamente em instantes.", true);
+                    hideSocialStatus();
+                }
+            } catch (err) {
+                console.error("Erro ao inicializar Google Auth:", err);
+                showSocialStatus("Não foi possível concluir o login. Tente novamente.", true);
+                hideSocialStatus();
+            }
+        }
+
+        // --- 2. Integração Oficial Microsoft Identity Platform (MSAL.js) ---
+        let msalInstance = null;
+
+        async function getMsalInstance() {
+            if (msalInstance) return msalInstance;
+            const msConfig = (window.ORBIS_AUTH_CONFIG && window.ORBIS_AUTH_CONFIG.microsoft) || {};
+            const clientId = msConfig.clientId;
+
+            if (!clientId || clientId.includes("SEU_MICROSOFT_CLIENT_ID")) {
+                return null;
+            }
+
+            if (typeof msal === 'undefined') {
+                return null;
+            }
+
+            const msalConfig = {
+                auth: {
+                    clientId: clientId,
+                    authority: `https://login.microsoftonline.com/${msConfig.tenantId || 'common'}`,
+                    redirectUri: msConfig.redirectUri || (window.location.origin + window.location.pathname)
+                },
+                cache: {
+                    cacheLocation: "localStorage",
+                    storeAuthStateInCookie: false
+                }
+            };
+
+            msalInstance = new msal.PublicClientApplication(msalConfig);
+            await msalInstance.initialize?.();
+            return msalInstance;
+        }
+
+        async function handleMicrosoftAuth() {
+            const msConfig = (window.ORBIS_AUTH_CONFIG && window.ORBIS_AUTH_CONFIG.microsoft) || {};
+            const clientId = msConfig.clientId;
+
+            if (!clientId || clientId.includes("SEU_MICROSOFT_CLIENT_ID")) {
+                showSocialStatus("Configuração necessária: Insira seu Microsoft Client ID no arquivo auth-config.js.", true);
+                hideSocialStatus(6000);
+                return;
+            }
+
+            showSocialStatus("Conectando à Microsoft...");
+
+            try {
+                const instance = await getMsalInstance();
+                if (!instance) {
+                    showSocialStatus("Biblioteca da Microsoft não disponível no momento. Tente novamente.", true);
+                    hideSocialStatus();
+                    return;
+                }
+
+                const loginRequest = {
+                    scopes: msConfig.scopes || ["user.read", "openid", "profile", "email"]
+                };
+
+                const response = await instance.loginPopup(loginRequest);
+                if (response && response.account) {
+                    const account = response.account;
+                    const userName = account.name || account.username || 'Usuário Microsoft';
+                    const userEmail = account.username || (account.idTokenClaims && account.idTokenClaims.email) || '';
+                    const providerId = account.localAccountId || account.homeAccountId;
+
+                    let userPhoto = null;
+
+                    // Tenta obter a foto do perfil via Microsoft Graph API usando o accessToken
+                    if (response.accessToken) {
+                        try {
+                            const photoRes = await fetch('https://graph.microsoft.com/v1.0/me/photo/$value', {
+                                headers: { Authorization: `Bearer ${response.accessToken}` }
+                            });
+                            if (photoRes.ok) {
+                                const blob = await photoRes.blob();
+                                userPhoto = await new Promise((resolve) => {
+                                    const reader = new FileReader();
+                                    reader.onloadend = () => resolve(reader.result);
+                                    reader.readAsDataURL(blob);
+                                });
+                            }
+                        } catch (pErr) {
+                            console.warn('Foto de perfil Microsoft não disponível ou sem permissão:', pErr);
+                        }
+                    }
+
+                    processSocialUser({
+                        nome: userName,
+                        email: userEmail,
+                        foto: userPhoto,
+                        provider: 'microsoft',
+                        providerId: providerId
+                    });
+                } else {
+                    showSocialStatus("Não foi possível concluir o login. Tente novamente.", true);
+                    hideSocialStatus();
+                }
+            } catch (err) {
+                console.error("Erro no login Microsoft:", err);
+                if (err.name === 'BrowserAuthError' && err.errorCode === 'user_cancelled') {
+                    showSocialStatus("Autenticação cancelada pelo usuário.", true);
+                } else {
+                    showSocialStatus("Não foi possível concluir o login com a Microsoft. Tente novamente.", true);
+                }
+                hideSocialStatus();
+            }
+        }
+
+        // Conectar eventos dos botões sociais
+        if (btnGoogleAuth) {
+            btnGoogleAuth.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleGoogleAuth();
+            });
+        }
+
+        if (btnMicrosoftAuth) {
+            btnMicrosoftAuth.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleMicrosoftAuth();
+            });
+        }
+    }
+
+    // Inicializa a autenticação social
+    initSocialAuth();
 
     // --- 7.1 LÓGICA DE PERFIL E DROPDOWN ---
     const userProfileMenu = document.getElementById('userProfileMenu');
@@ -732,6 +1562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function handleLogout(redirect = true) {
+        if (supabaseClient) supabaseClient.auth.signOut();
         clearSession();
         updateProfileUI();
         if (profileDropdown) profileDropdown.classList.remove('active');
@@ -822,6 +1653,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (companiesSection || jobListContainer) {
+            setupJobFilters();
             renderCompanies();
         }
 
@@ -853,13 +1685,18 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span id="jobModalCompany" class="job-modal-company">Empresa</span>
                         </div>
                     </div>
-                    <span id="jobModalBadge" class="slide-badge novo">Novo</span>
+                    <span id="jobModalBadge" class="slide-badge demo">
+                        <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+                        Vaga demonstrativa
+                    </span>
                 </div>
                 <div class="job-modal-meta" id="jobModalMeta">
                     <span class="job-meta-chip" id="jobModalLocation"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> Local</span>
                     <span class="job-meta-chip" id="jobModalModality"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zM6 3v-.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V3H6zM3.5 4h9a.5.5 0 0 1 .5.5V6h-10V4.5a.5.5 0 0 1 .5-.5zM3 7h10v5.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7z"/></svg> Modalidade</span>
                     <span class="job-meta-chip" id="jobModalType"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM4 11.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><path d="M8 1a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 13 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4H6V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v1h2V3a1 1 0 0 0-1-1zM4.5 5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5h-7z"/></svg> Área</span>
+                    <span class="job-meta-chip" id="jobModalLevel"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 7a2 2 0 1 1 4 0 2 2 0 0 1-4 0m2 3c-4 0-6 3-6 4s2 1 6 1 6 0 6-1-2-4-6-4"/></svg> Nível</span>
                 </div>
+                <div class="job-modal-skills" id="jobModalSkills"></div>
                 <div class="job-modal-body">
                     <div class="job-modal-section">
                         <h4><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a.5.5 0 0 1-.757.429L8 10.93l-5.243 2.999A.5.5 0 0 1 2 13.5v-11zM3.5 2a.5.5 0 0 0-.5.5v10.14l4.752-2.716a.5.5 0 0 1 .496 0L13 12.64V2.5a.5.5 0 0 0-.5-.5h-9z"/></svg> Sobre a Vaga</h4>
@@ -912,9 +1749,12 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Catanduva, SP',
             modality: 'Presencial',
             type: 'Geral',
+            level: 'Não informado',
+            skills: [],
             description: 'Excelente oportunidade de crescimento profissional com foco em desenvolvimento e resultados.',
             requirements: ['Formação na área correspondente', 'Disponibilidade imediata', 'Proatividade e bom trabalho em equipe'],
-            benefits: ['Plano de Saúde', 'Vale Alimentação', 'Seguro de Vida', 'Vale Transporte']
+            benefits: ['Plano de Saúde', 'Vale Alimentação', 'Seguro de Vida', 'Vale Transporte'],
+            demo: true
         };
 
         const overlay = document.getElementById('jobModalOverlay');
@@ -925,6 +1765,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const modalLoc = document.getElementById('jobModalLocation');
         const modalMod = document.getElementById('jobModalModality');
         const modalType = document.getElementById('jobModalType');
+        const modalLevel = document.getElementById('jobModalLevel');
+        const modalSkills = document.getElementById('jobModalSkills');
         const modalDesc = document.getElementById('jobModalDesc');
         const modalReqs = document.getElementById('jobModalReqs');
         const modalBens = document.getElementById('jobModalBens');
@@ -941,17 +1783,22 @@ document.addEventListener('DOMContentLoaded', () => {
         modalTitle.textContent = job.title;
         modalCompany.textContent = job.company;
 
-        if (job.badge) {
-            modalBadge.textContent = job.badge;
-            modalBadge.className = `slide-badge ${job.badge.toLowerCase() === 'urgente' ? 'quente' : job.badge.toLowerCase() === 'destaque' ? 'destaque' : 'novo'}`;
-            modalBadge.style.display = 'inline-block';
-        } else {
-            modalBadge.style.display = 'none';
-        }
+        // O selo "Vaga demonstrativa" é sempre exibido: todas as oportunidades da
+        // plataforma são exemplos criados para fins acadêmicos e de demonstração.
+        modalBadge.style.display = 'inline-flex';
 
         modalLoc.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> ${job.location || job.city || 'Catanduva, SP'}`;
         modalMod.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zM6 3v-.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V3H6zM3.5 4h9a.5.5 0 0 1 .5.5V6h-10V4.5a.5.5 0 0 1 .5-.5zM3 7h10v5.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7z"/></svg> ${job.modality || 'Presencial'}`;
         modalType.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 9.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM4 11.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><path d="M8 1a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 13 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4H6V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v1h2V3a1 1 0 0 0-1-1zM4.5 5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5h-7z"/></svg> ${job.type || 'Oportunidade'}`;
+        if (modalLevel) {
+            modalLevel.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 7a2 2 0 1 1 4 0 2 2 0 0 1-4 0m2 3c-4 0-6 3-6 4s2 1 6 1 6 0 6-1-2-4-6-4"/></svg> ${job.level || 'Não informado'}`;
+        }
+
+        if (modalSkills) {
+            const skillList = job.skills || [];
+            modalSkills.innerHTML = skillList.map(skill => `<span class="job-skill-chip">${skill}</span>`).join('');
+            modalSkills.style.display = skillList.length ? 'flex' : 'none';
+        }
 
         modalDesc.textContent = job.description || 'Confira os detalhes desta oportunidade e envie seu currículo diretamente para nossa equipe.';
 
@@ -977,7 +1824,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (existingApp) {
             confirmBox.innerHTML = `
                 <div class="confirm-question-wrapper">
-                    <div class="confirm-icon-badge" style="background:#166534;">✓</div>
+                    <div class="confirm-icon-badge" style="background:#166534;"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg></div>
                     <div class="confirm-question-text">
                         <strong>Candidatura Registrada!</strong>
                         <p>Você já se candidatou a esta vaga em ${existingApp.date}. Acompanhe o status do processo seletivo em seu painel.</p>
@@ -1010,7 +1857,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (app) {
                             confirmBox.innerHTML = `
                                 <div class="job-modal-success-box">
-                                    <div class="success-icon-check">✓</div>
+                                    <div class="success-icon-check"><svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg></div>
                                     <h3 style="margin:0; font-size:1.15rem; color:var(--primary-dark);">Candidatura Enviada com Sucesso!</h3>
                                     <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Sua inscrição para <strong>${job.title}</strong> na empresa <strong>${job.company}</strong> foi registrada.</p>
                                     <div style="display:flex; gap:0.75rem; margin-top:0.85rem; flex-wrap:wrap; justify-content:center;">
@@ -1062,31 +1909,107 @@ document.addEventListener('DOMContentLoaded', () => {
         const listWrapper = jobListContainer || document.querySelector('#jobListContainer');
         if (!listWrapper) return;
         listWrapper.innerHTML = '';
-        jobListings.forEach(job => {
+        const filteredJobs = getFilteredJobs();
+
+        if (jobResultsCount) {
+            jobResultsCount.textContent = `${filteredJobs.length} ${filteredJobs.length === 1 ? 'vaga encontrada' : 'vagas encontradas'}`;
+        }
+
+        if (!filteredJobs.length) {
+            const emptyState = document.createElement('div');
+            emptyState.className = 'job-empty-state';
+            emptyState.innerHTML = '<strong>Nenhuma vaga encontrada.</strong><span>Tente remover ou alterar os filtros selecionados.</span>';
+            listWrapper.appendChild(emptyState);
+            return;
+        }
+
+        filteredJobs.forEach(job => {
             const item = document.createElement('article');
             item.className = 'vaga-card';
+            const initials = job.company.split(' ').map(word => word[0]).join('').slice(0, 2).toUpperCase();
             const logoHtml = job.logo
-                ? `<img src="${job.logo}" alt="${job.company}" style="width:38px; height:38px; object-fit:contain; border-radius:8px; border:1px solid #e2e8f0; background:#fff; padding:3px;">`
-                : `<div class="vaga-logo">${job.company.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()}</div>`;
+                ? `<img src="${job.logo}" alt="Logo da ${job.company}" style="width:38px; height:38px; object-fit:contain; border-radius:8px; border:1px solid #e2e8f0; background:#fff; padding:3px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="vaga-logo" style="display:none;">${initials}</span>`
+                : `<span class="vaga-logo">${initials}</span>`;
             item.innerHTML = `
                 <div class="vaga-header">
                     ${logoHtml}
                     <span class="vaga-time">${job.location}</span>
                 </div>
+                <span class="slide-badge demo vaga-demo-flag" title="Vaga criada para demonstrar o funcionamento da plataforma">
+                    <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+                    Vaga demonstrativa
+                </span>
                 <h3>${job.title}</h3>
                 <p class="vaga-empresa">${job.company}</p>
                 <p class="vaga-desc">${job.description}</p>
                 <div class="vaga-tags">
                     <span class="vaga-tag">${job.modality}</span>
                     <span class="vaga-tag">${job.city}</span>
+                    <span class="vaga-tag">${job.level}</span>
                 </div>
-                <div style="display:flex; gap:0.5rem; margin-top:auto; padding-top:0.75rem;">
-                    <button type="button" class="btn btn-primary w-100 btn-open-job-modal" data-job-id="${job.id}">Candidatar-se</button>
+                <div class="vaga-actions">
+                    <button type="button" class="btn btn-primary btn-open-job-modal" data-job-id="${job.id}">Candidatar-se</button>
                     <a href="vaga-detalhe.html?id=${job.id}" class="btn btn-outline-alt">Detalhes</a>
                 </div>
             `;
             listWrapper.appendChild(item);
         });
+    }
+
+    function setupJobFilters() {
+        if (!jobFilters || jobFilters.dataset.ready === 'true') return;
+
+        const populateSelect = (select, values) => {
+            if (!select) return;
+            [...new Set(values)].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(value => {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = value;
+                select.appendChild(option);
+            });
+        };
+
+        populateSelect(jobAreaFilter, jobListings.map(job => job.type));
+        populateSelect(jobCompanyFilter, jobListings.map(job => job.company));
+        populateSelect(jobTitleFilter, jobListings.map(job => job.title));
+        populateSelect(jobModalityFilter, jobListings.map(job => job.modality));
+        populateSelect(jobLevelFilter, jobListings.map(job => job.level));
+        populateSelect(jobLocationFilter, jobListings.map(job => job.city));
+
+        jobFilters.addEventListener('submit', (event) => event.preventDefault());
+        jobFilters.addEventListener('input', renderCompanies);
+        jobFilters.addEventListener('change', renderCompanies);
+        clearJobFilters?.addEventListener('click', () => {
+            jobFilters.reset();
+            renderCompanies();
+        });
+        jobFilters.dataset.ready = 'true';
+    }
+
+    function getFilteredJobs() {
+        const searchTerm = normalizeText(jobSearch?.value).toLocaleLowerCase('pt-BR');
+        const area = jobAreaFilter?.value || '';
+        const company = jobCompanyFilter?.value || '';
+        const title = jobTitleFilter?.value || '';
+        const modality = jobModalityFilter?.value || '';
+        const level = jobLevelFilter?.value || '';
+        const location = jobLocationFilter?.value || '';
+        const sortBy = jobSort?.value || 'default';
+
+        const matches = jobListings.filter(job => {
+            const searchableText = [job.title, job.company, job.description, job.type, job.city].join(' ').toLocaleLowerCase('pt-BR');
+            return (!searchTerm || searchableText.includes(searchTerm))
+                && (!area || job.type === area)
+                && (!company || job.company === company)
+                && (!title || job.title === title)
+                && (!modality || job.modality === modality)
+                && (!level || job.level === level)
+                && (!location || job.city === location);
+        });
+
+        if (sortBy === 'title') return matches.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
+        if (sortBy === 'company') return matches.sort((a, b) => a.company.localeCompare(b.company, 'pt-BR'));
+        return matches;
     }
 
     function renderJobDetail() {
@@ -1097,12 +2020,23 @@ document.addEventListener('DOMContentLoaded', () => {
             if (jobDetailContainer) jobDetailContainer.innerHTML = '<p>Vaga não encontrada.</p>';
             return;
         }
+        const reqs = job.requirements || [];
+        const bens = job.benefits || [];
+        const skills = job.skills || [];
+        const publishedLabel = job.publishedDate
+            ? new Date(`${job.publishedDate}T00:00:00`).toLocaleDateString('pt-BR')
+            : 'Não informada';
+
         jobDetailContainer.innerHTML = `
             <div class="dash-card">
+                <span class="slide-badge demo" title="Vaga criada para demonstrar o funcionamento da plataforma" style="margin-bottom:0.85rem;">
+                    <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+                    Vaga demonstrativa
+                </span>
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
                     <div>
                         <h1>${job.title}</h1>
-                        <p class="text-muted">${job.company} • ${job.city} • ${job.modality}</p>
+                        <p class="text-muted">${job.company} • ${job.city} • ${job.modality} • ${job.level || 'Não informado'}</p>
                     </div>
                     <button id="btnApplyJob" class="btn btn-primary" data-job-id="${job.id}">Candidatar-se</button>
                 </div>
@@ -1110,6 +2044,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div>
                         <h3>Sobre a vaga</h3>
                         <p>${job.description}</p>
+                        ${reqs.length ? `<h3>Requisitos e qualificações</h3><ul style="padding-left:1.2rem; display:grid; gap:0.35rem;">${reqs.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
+                        ${bens.length ? `<h3>Benefícios demonstrativos</h3><ul style="padding-left:1.2rem; display:grid; gap:0.35rem;">${bens.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+                        ${skills.length ? `<h3>Competências desejadas</h3><div style="display:flex; flex-wrap:wrap; gap:0.4rem;">${skills.map(s => `<span class="job-skill-chip">${s}</span>`).join('')}</div>` : ''}
                     </div>
                     <div>
                         <h3>Detalhes</h3>
@@ -1119,6 +2056,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <li><strong>Modalidade:</strong> ${job.modality}</li>
                             <li><strong>Cidade:</strong> ${job.city}</li>
                             <li><strong>Área:</strong> ${job.type}</li>
+                            <li><strong>Nível:</strong> ${job.level || 'Não informado'}</li>
+                            <li><strong>Tipo de contratação:</strong> ${job.contractType || 'Não informado'}</li>
+                            <li><strong>Publicada em:</strong> ${publishedLabel}</li>
                         </ul>
                     </div>
                 </div>
@@ -1235,7 +2175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (chatbotToggle && chatWindow) {
         chatbotToggle.addEventListener('click', () => chatWindow.classList.toggle('active'));
-        closeChat.addEventListener('click', () => chatWindow.classList.remove('active'));
+        if (closeChat) closeChat.addEventListener('click', () => chatWindow.classList.remove('active'));
 
         const respostasBot = [
             { keys: ['candidatar', 'vaga', 'oportunidade', 'painel'], ans: "Escolha uma vaga no Painel de Oportunidades e clique em 'Candidatar-se'." },
@@ -1257,8 +2197,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }, 700);
         }
-        btnSendChat.addEventListener('click', enviarMensagem);
-        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') enviarMensagem(); });
+        // Algumas páginas usam o chatbot via iframe e não possuem esses campos locais.
+        if (btnSendChat && chatInput && chatMessages) {
+            btnSendChat.addEventListener('click', enviarMensagem);
+            chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') enviarMensagem(); });
+        }
+    }
+
+    // --- 8.5 LINKS SOCIAIS DO RODAPÉ (Instagram / TikTok) ---
+    const footerInstagramLink = document.getElementById('footerInstagramLink');
+    const footerTiktokLink = document.getElementById('footerTiktokLink');
+    if (footerInstagramLink && INSTAGRAM_URL && INSTAGRAM_URL !== 'COLOCAR_LINK_AQUI') {
+        footerInstagramLink.href = INSTAGRAM_URL;
+    }
+    if (footerTiktokLink && TIKTOK_URL && TIKTOK_URL !== 'COLOCAR_LINK_AQUI') {
+        footerTiktokLink.href = TIKTOK_URL;
     }
 
     // --- 9. ACESSIBILIDADE: DALTONISMO ---
@@ -1561,7 +2514,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (pName) pName.textContent = userData.nome;
             if (pEmail) pEmail.textContent = userData.email;
-            if (pInitials) pInitials.textContent = normalizeText(userData.nome).charAt(0).toUpperCase() || 'U';
+            if (pInitials) {
+                if (userData.foto) {
+                    pInitials.innerHTML = `<img src="${userData.foto}" alt="${userData.nome}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+                } else {
+                    pInitials.textContent = normalizeText(userData.nome).charAt(0).toUpperCase() || 'U';
+                }
+            }
             if (pArea) pArea.textContent = (normalizeText(userData.area).charAt(0).toUpperCase() + normalizeText(userData.area).slice(1)) || 'Não informado';
         }
 
@@ -1608,12 +2567,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const dotsWrapper  = document.getElementById('orbisDots');
     const vagasCard    = document.querySelector('.vagas-floating-card');
 
+    // Renderiza o grupo de vagas em destaque do período atual ANTES de o
+    // carrossel ler os slides do DOM (a lógica abaixo só lê `.orbis-slide`
+    // que já existirem em `#orbisTrack` neste momento).
+    renderFeaturedCarousel();
+
     if (carousel && track && prevBtn && nextBtn && dotsWrapper) {
         const slides       = Array.from(track.querySelectorAll('.orbis-slide'));
         const totalSlides  = slides.length;
         let currentIndex   = 0;
         let autoPlayTimer  = null;
         let isHovered      = false;
+        let scrollAnimationFrame = null;
 
         /* ---- Slides visíveis de acordo com a largura da tela ---- */
         function getSlidesPerView() {
@@ -1642,6 +2607,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return targetIndex * (firstRect.width + gap);
         }
 
+        function animateCarouselTo(targetOffset) {
+            if (scrollAnimationFrame) cancelAnimationFrame(scrollAnimationFrame);
+
+            const initialOffset = carousel.scrollLeft;
+            const distance = targetOffset - initialOffset;
+            const duration = 450;
+            const startTime = performance.now();
+            const easeOutCubic = progress => 1 - Math.pow(1 - progress, 3);
+
+            const step = now => {
+                const progress = Math.min((now - startTime) / duration, 1);
+                carousel.scrollLeft = initialOffset + distance * easeOutCubic(progress);
+                if (progress < 1) scrollAnimationFrame = requestAnimationFrame(step);
+                else scrollAnimationFrame = null;
+            };
+
+            scrollAnimationFrame = requestAnimationFrame(step);
+        }
+
         /* ---- Mover para índice com suporte a loop circular infinito ---- */
         function goTo(idx) {
             const max = maxIndex();
@@ -1654,7 +2638,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const offset = getSlideOffset(currentIndex);
-            track.style.transform = `translateX(-${offset}px)`;
+            // Usa a rolagem do próprio contêiner: evita que regras de layout
+            // externas impeçam a transformação visual do trilho.
+            track.style.transform = 'none';
+            animateCarouselTo(offset);
             updateDots();
         }
 
@@ -1776,6 +2763,373 @@ document.addEventListener('DOMContentLoaded', () => {
         goTo(0);
         startAutoPlay();
     }
+
+    // ── DESENVOLVIMENTO DE HABILIDADES ──────────────────────────
+    const skillProgressGrid = document.getElementById('skillProgressGrid');
+    const skillCategoryGrids = document.querySelectorAll('[data-category-grid]');
+
+    if (skillProgressGrid || skillCategoryGrids.length) {
+        const SKILL_CATALOG = [
+            { id: 'comunicacao-profissional', category: 'comunicacao', name: 'Comunicação profissional', level: 'basico', desc: 'Estruture ideias com clareza e adapte sua comunicação a diferentes públicos.', icon: '<path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9 9 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.4 10.4 0 0 1-.524 2.318l-.003.011a11 11 0 0 1-.244.637c-.079.186.074.394.273.362a22 22 0 0 0 .693-.125m.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6-3.004 6-7 6a8 8 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a11 11 0 0 0 .398-2"/>' },
+            { id: 'oratoria', category: 'comunicacao', name: 'Oratória', level: 'intermediario', desc: 'Desenvolva confiança e fluência para se expressar em apresentações e reuniões.', icon: '<path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/><path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3"/>' },
+            { id: 'escrita-profissional', category: 'comunicacao', name: 'Escrita profissional', level: 'basico', desc: 'Escreva e-mails, relatórios e mensagens de forma clara e objetiva.', icon: '<path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>' },
+
+            { id: 'organizacao', category: 'gestao', name: 'Organização', level: 'basico', desc: 'Estruture tarefas e prioridades para manter o controle da sua rotina.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z"/><path d="M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z"/><path fill-rule="evenodd" d="M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z"/>' },
+            { id: 'gestao-do-tempo', category: 'gestao', name: 'Gestão do tempo', level: 'intermediario', desc: 'Planeje seu tempo com foco no que realmente importa.', icon: '<path d="M8.5 5.5a.5.5 0 0 0-1 0v3.362l-1.429 2.38a.5.5 0 1 0 .858.515l1.5-2.5A.5.5 0 0 0 8.5 9z"/><path d="M6.5 0a.5.5 0 0 0 0 1H7v1.07a7.001 7.001 0 0 0-3.273 12.474l-.602.602a.5.5 0 0 0 .707.708l.746-.746A6.97 6.97 0 0 0 8 16a6.97 6.97 0 0 0 3.422-.892l.746.746a.5.5 0 0 0 .707-.708l-.601-.602A7.001 7.001 0 0 0 9 2.07V1h.5a.5.5 0 0 0 0-1zm1.038 3.018a6 6 0 0 1 .924 0 6 6 0 1 1-.924 0M0 3.5c0 .753.333 1.429.86 1.887A8.04 8.04 0 0 1 4.387 1.86 2.5 2.5 0 0 0 0 3.5M13.5 1c-.753 0-1.429.333-1.887.86a8.04 8.04 0 0 1 3.527 3.527A2.5 2.5 0 0 0 13.5 1"/>' },
+            { id: 'produtividade', category: 'gestao', name: 'Produtividade', level: 'intermediario', desc: 'Elimine distrações e aumente sua entrega com métodos práticos.', icon: '<path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A8 8 0 0 1 0 10m8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3"/>' },
+
+            { id: 'trabalho-em-equipe', category: 'relacionamento', name: 'Trabalho em equipe', level: 'basico', desc: 'Colabore de forma efetiva, unindo pessoas em torno de um objetivo comum.', icon: '<path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>' },
+            { id: 'inteligencia-emocional', category: 'relacionamento', name: 'Inteligência emocional', level: 'intermediario', desc: 'Lide com estresse e desafios profissionais de forma mais equilibrada.', icon: '<path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/>' },
+            { id: 'lideranca', category: 'relacionamento', name: 'Liderança', level: 'avancado', desc: 'Inspire e oriente equipes rumo a resultados consistentes.', icon: '<path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z"/><path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>' },
+
+            { id: 'curriculo', category: 'carreira', name: 'Currículo', level: 'basico', desc: 'Construa um currículo claro, objetivo e alinhado ao mercado.', icon: '<path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>' },
+            { id: 'entrevistas', category: 'carreira', name: 'Entrevistas', level: 'intermediario', desc: 'Prepare-se para responder com confiança nos processos seletivos.', icon: '<path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/>' },
+            { id: 'linkedin', category: 'carreira', name: 'LinkedIn', level: 'basico', desc: 'Fortaleça seu perfil e sua presença profissional online.', icon: '<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>' },
+            { id: 'networking', category: 'carreira', name: 'Networking', level: 'intermediario', desc: 'Construa e mantenha relações profissionais relevantes.', icon: '<path fill-rule="evenodd" d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/>' },
+
+            { id: 'ferramentas-digitais', category: 'tecnologia', name: 'Ferramentas digitais', level: 'basico', desc: 'Domine ferramentas essenciais para o dia a dia profissional.', icon: '<path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"/>' },
+            { id: 'organizacao-de-arquivos', category: 'tecnologia', name: 'Organização de arquivos', level: 'basico', desc: 'Mantenha documentos e informações organizados e acessíveis.', icon: '<path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5zM2.5 3a.5.5 0 0 0-.5.5V6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3zM14 7H2v5.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5z"/>' },
+            { id: 'seguranca-digital', category: 'tecnologia', name: 'Segurança digital', level: 'intermediario', desc: 'Proteja seus dados e informações no ambiente digital.', icon: '<path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.914V9.5a.5.5 0 0 1-1 0V7.914A1.5 1.5 0 0 1 8 5"/>' }
+        ];
+
+        const LEVEL_LABELS = { basico: 'Básico', intermediario: 'Intermediário', avancado: 'Avançado' };
+        const SKILLS_STORAGE_KEY = 'orbis_skills_selected';
+        const PROGRESS_STORAGE_KEY = 'orbis_skill_progress';
+        const DEFAULT_SKILL_PROGRESS = [
+            { name: 'Comunicação', value: 75 },
+            { name: 'Trabalho em equipe', value: 60 },
+            { name: 'Organização', value: 85 },
+            { name: 'Inteligência emocional', value: 55 }
+        ];
+
+        function getSelectedSkills() {
+            try {
+                return JSON.parse(localStorage.getItem(SKILLS_STORAGE_KEY) || '[]');
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveSelectedSkills(list) {
+            localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function getSkillProgress() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
+                if (Array.isArray(stored) && stored.length) return stored;
+            } catch (error) { /* usa o padrão abaixo */ }
+            localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(DEFAULT_SKILL_PROGRESS));
+            return DEFAULT_SKILL_PROGRESS;
+        }
+
+        function renderSkillProgress() {
+            if (!skillProgressGrid) return;
+            const progress = getSkillProgress();
+            skillProgressGrid.innerHTML = progress.map(item => `
+                <div class="habilidades-progress-item">
+                    <div class="habilidades-progress-info">
+                        <span>${item.name}</span>
+                        <span class="value">${item.value}%</span>
+                    </div>
+                    <div class="habilidades-progress-track">
+                        <div class="habilidades-progress-fill" style="width: ${item.value}%;"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updatePlanSummary() {
+            const summaryEl = document.getElementById('skillPlanSummary');
+            if (!summaryEl) return;
+            const count = getSelectedSkills().length;
+            summaryEl.innerHTML = count
+                ? `Você tem <strong>${count}</strong> ${count === 1 ? 'competência' : 'competências'} na sua trilha de desenvolvimento.`
+                : 'Clique em "Desenvolver" nas competências que fazem sentido para o seu momento de carreira.';
+        }
+
+        function renderSkillCatalog() {
+            const selected = new Set(getSelectedSkills());
+            skillCategoryGrids.forEach(grid => {
+                const category = grid.getAttribute('data-category-grid');
+                const items = SKILL_CATALOG.filter(skill => skill.category === category);
+                grid.innerHTML = items.map(skill => {
+                    const isAdded = selected.has(skill.id);
+                    return `
+                        <div class="habilidades-card">
+                            <div class="habilidades-card-icon"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">${skill.icon}</svg></div>
+                            <h3>${skill.name}</h3>
+                            <p class="habilidades-card-desc">${skill.desc}</p>
+                            <span class="habilidades-card-level ${skill.level}">${LEVEL_LABELS[skill.level]}</span>
+                            <button type="button" class="habilidades-card-btn${isAdded ? ' added' : ''}" data-skill-id="${skill.id}">
+                                ${isAdded
+                                    ? '<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg> Adicionado'
+                                    : '<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a.5.5 0 0 1 .5.5v7h7a.5.5 0 0 1 0 1h-7v7a.5.5 0 0 1-1 0v-7h-7a.5.5 0 0 1 0-1h7v-7A.5.5 0 0 1 8 0z"/></svg> Desenvolver'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        skillCategoryGrids.forEach(grid => {
+            grid.addEventListener('click', (e) => {
+                const btn = e.target.closest('.habilidades-card-btn');
+                if (!btn) return;
+                const skillId = btn.getAttribute('data-skill-id');
+                const selected = getSelectedSkills();
+                const idx = selected.indexOf(skillId);
+                if (idx >= 0) {
+                    selected.splice(idx, 1);
+                } else {
+                    selected.push(skillId);
+                }
+                saveSelectedSkills(selected);
+                renderSkillCatalog();
+                updatePlanSummary();
+            });
+        });
+
+        renderSkillProgress();
+        renderSkillCatalog();
+        updatePlanSummary();
+    }
+    // ── FIM DESENVOLVIMENTO DE HABILIDADES ──────────────────────
+
+    // ── ORIENTAÇÃO DE CARREIRA ───────────────────────────────────
+    const careerDiagnosisForm = document.getElementById('careerDiagnosisForm');
+    const careerChecklist = document.getElementById('careerChecklist');
+
+    if (careerDiagnosisForm) {
+        const DIAGNOSIS_KEY = 'orbis_career_diagnosis';
+        const diagInterestsWrap = document.getElementById('diagInterests');
+        const diagObjectivesWrap = document.getElementById('diagObjectives');
+        const diagFormHint = document.getElementById('diagFormHint');
+        const btnResetDiagnosis = document.getElementById('btnResetDiagnosis');
+        const profileSummarySection = document.getElementById('profileSummarySection');
+        const profileSummaryGrid = document.getElementById('profileSummaryGrid');
+        const nextStepSection = document.getElementById('nextStepSection');
+        const nextStepText = document.getElementById('nextStepText');
+        const nextStepTags = document.getElementById('nextStepTags');
+
+        function setupChipGroup(wrapper) {
+            if (!wrapper) return;
+            wrapper.addEventListener('click', (e) => {
+                const chip = e.target.closest('.orientacao-chip');
+                if (!chip) return;
+                chip.classList.toggle('selected');
+            });
+        }
+        setupChipGroup(diagInterestsWrap);
+        setupChipGroup(diagObjectivesWrap);
+
+        function getSelectedChips(wrapper) {
+            if (!wrapper) return [];
+            return Array.from(wrapper.querySelectorAll('.orientacao-chip.selected')).map(chip => chip.getAttribute('data-value'));
+        }
+
+        function setSelectedChips(wrapper, values) {
+            if (!wrapper) return;
+            const set = new Set(values || []);
+            wrapper.querySelectorAll('.orientacao-chip').forEach(chip => {
+                chip.classList.toggle('selected', set.has(chip.getAttribute('data-value')));
+            });
+        }
+
+        function buildRecommendation(answers) {
+            const focus = [];
+            const addFocus = (label) => { if (!focus.includes(label)) focus.push(label); };
+
+            if (answers.objectives.includes('Primeiro emprego') || answers.objectives.includes('Estágio') || answers.experience === 'Sem experiência profissional') {
+                addFocus('construção de currículo');
+                addFocus('preparação para entrevistas');
+            }
+            if (answers.objectives.includes('Recolocação') || answers.recolocacao === 'Sim') {
+                addFocus('posicionamento profissional');
+                addFocus('atualização de currículo');
+            }
+            if (answers.objectives.includes('Mudança de carreira') || answers.mudanca === 'Sim') {
+                addFocus('identificação de competências transferíveis');
+                addFocus('posicionamento profissional');
+            }
+            if (answers.objectives.includes('Preparação para entrevistas')) addFocus('preparação para entrevistas');
+            if (answers.objectives.includes('Desenvolvimento de habilidades')) addFocus('desenvolvimento de habilidades');
+            if (answers.objectives.includes('Crescimento profissional')) addFocus('comunicação e liderança');
+
+            if (!focus.length) {
+                addFocus('comunicação');
+                addFocus('preparação para entrevistas');
+                addFocus('posicionamento profissional');
+            }
+
+            const shown = focus.slice(0, 4);
+            const text = `Seu perfil indica que você pode se beneficiar de desenvolvimento em ${shown.join(', ')}.`;
+            return { text, tags: shown };
+        }
+
+        function renderSummary(answers) {
+            if (!profileSummaryGrid) return;
+            const rows = [
+                { label: 'Nível de experiência', value: answers.experience },
+                { label: 'Área de interesse principal', value: answers.area },
+                { label: 'Primeiro emprego', value: answers.firstJob },
+                { label: 'Recolocação', value: answers.recolocacao },
+                { label: 'Mudança de carreira', value: answers.mudanca }
+            ];
+            let html = rows.map(row => `
+                <div class="orientacao-summary-item">
+                    <span class="label">${row.label}</span>
+                    <span class="value">${row.value || 'Não informado'}</span>
+                </div>
+            `).join('');
+
+            if (answers.interests && answers.interests.length) {
+                html += `
+                    <div class="orientacao-summary-item wide">
+                        <span class="label">Áreas de interesse</span>
+                        <div class="value-tags">${answers.interests.map(i => `<span>${i}</span>`).join('')}</div>
+                    </div>
+                `;
+            }
+            if (answers.objectives && answers.objectives.length) {
+                html += `
+                    <div class="orientacao-summary-item wide">
+                        <span class="label">Objetivos profissionais</span>
+                        <div class="value-tags">${answers.objectives.map(o => `<span>${o}</span>`).join('')}</div>
+                    </div>
+                `;
+            }
+            profileSummaryGrid.innerHTML = html;
+        }
+
+        function renderNextStep(answers) {
+            if (!nextStepText || !nextStepTags) return;
+            const rec = buildRecommendation(answers);
+            nextStepText.textContent = rec.text;
+            nextStepTags.innerHTML = rec.tags.map(tag => `<span class="orientacao-tag">${tag}</span>`).join('');
+        }
+
+        function showResults(answers) {
+            renderSummary(answers);
+            renderNextStep(answers);
+            if (profileSummarySection) profileSummarySection.classList.remove('hidden');
+            if (nextStepSection) nextStepSection.classList.remove('hidden');
+            if (btnResetDiagnosis) btnResetDiagnosis.classList.remove('hidden');
+        }
+
+        function readAnswersFromForm() {
+            return {
+                experience: document.getElementById('diagExperience').value,
+                area: document.getElementById('diagArea').value,
+                firstJob: document.getElementById('diagFirstJob').value,
+                recolocacao: document.getElementById('diagRecolocacao').value,
+                mudanca: document.getElementById('diagMudanca').value,
+                interests: getSelectedChips(diagInterestsWrap),
+                objectives: getSelectedChips(diagObjectivesWrap)
+            };
+        }
+
+        function fillFormFromAnswers(answers) {
+            if (!answers) return;
+            document.getElementById('diagExperience').value = answers.experience || '';
+            document.getElementById('diagArea').value = answers.area || '';
+            document.getElementById('diagFirstJob').value = answers.firstJob || '';
+            document.getElementById('diagRecolocacao').value = answers.recolocacao || '';
+            document.getElementById('diagMudanca').value = answers.mudanca || '';
+            setSelectedChips(diagInterestsWrap, answers.interests);
+            setSelectedChips(diagObjectivesWrap, answers.objectives);
+        }
+
+        careerDiagnosisForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const answers = readAnswersFromForm();
+
+            if (!answers.experience || !answers.area || !answers.firstJob || !answers.recolocacao || !answers.mudanca) {
+                if (diagFormHint) diagFormHint.textContent = 'Responda todas as perguntas para gerar o seu diagnóstico.';
+                return;
+            }
+            if (!answers.interests.length) {
+                if (diagFormHint) diagFormHint.textContent = 'Selecione ao menos uma área de interesse.';
+                return;
+            }
+            if (!answers.objectives.length) {
+                if (diagFormHint) diagFormHint.textContent = 'Selecione ao menos um objetivo profissional.';
+                return;
+            }
+
+            if (diagFormHint) diagFormHint.textContent = '';
+            localStorage.setItem(DIAGNOSIS_KEY, JSON.stringify(answers));
+            showResults(answers);
+
+            if (profileSummarySection) profileSummarySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        if (btnResetDiagnosis) {
+            btnResetDiagnosis.addEventListener('click', () => {
+                localStorage.removeItem(DIAGNOSIS_KEY);
+                careerDiagnosisForm.reset();
+                setSelectedChips(diagInterestsWrap, []);
+                setSelectedChips(diagObjectivesWrap, []);
+                if (profileSummarySection) profileSummarySection.classList.add('hidden');
+                if (nextStepSection) nextStepSection.classList.add('hidden');
+                btnResetDiagnosis.classList.add('hidden');
+                if (diagFormHint) diagFormHint.textContent = '';
+                careerDiagnosisForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+
+        // Restaura diagnóstico salvo, se existir
+        try {
+            const saved = JSON.parse(localStorage.getItem(DIAGNOSIS_KEY) || 'null');
+            if (saved) {
+                fillFormFromAnswers(saved);
+                showResults(saved);
+            }
+        } catch (error) {
+            console.warn('Não foi possível restaurar o diagnóstico salvo:', error);
+        }
+    }
+
+    if (careerChecklist) {
+        const CHECKLIST_KEY = 'orbis_career_checklist';
+        const checklistItems = Array.from(careerChecklist.querySelectorAll('input[type="checkbox"]'));
+        const checklistBarFill = document.getElementById('checklistBarFill');
+        const checklistProgressText = document.getElementById('checklistProgressText');
+
+        const getChecklistState = () => {
+            try {
+                return JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
+            } catch (error) {
+                return {};
+            }
+        };
+
+        const updateChecklistProgress = () => {
+            const total = checklistItems.length;
+            const done = checklistItems.filter(item => item.checked).length;
+            if (checklistBarFill) checklistBarFill.style.width = `${total ? (done / total) * 100 : 0}%`;
+            if (checklistProgressText) checklistProgressText.textContent = `${done} de ${total} itens concluídos`;
+        };
+
+        const savedChecklistState = getChecklistState();
+        checklistItems.forEach(item => {
+            const key = item.getAttribute('data-item');
+            item.checked = Boolean(savedChecklistState[key]);
+            item.closest('.orientacao-checklist-item').classList.toggle('checked', item.checked);
+
+            item.addEventListener('change', () => {
+                const state = getChecklistState();
+                state[key] = item.checked;
+                localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state));
+                item.closest('.orientacao-checklist-item').classList.toggle('checked', item.checked);
+                updateChecklistProgress();
+            });
+        });
+
+        updateChecklistProgress();
+    }
+    // ── FIM ORIENTAÇÃO DE CARREIRA ───────────────────────────────
     // ── FIM ORBIS CAROUSEL ──────────────────────────────────────
 });
+
 

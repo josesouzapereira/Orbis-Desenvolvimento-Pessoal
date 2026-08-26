@@ -1,0 +1,2 @@
+# Redireciona erros de página não encontrada para a nossa página customizada
+ErrorDocument 404 /404.html
