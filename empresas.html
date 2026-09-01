@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
     <header class="header">
@@ -45,13 +46,13 @@
 
     <main class="page-main companies-page">
         <section class="dash-card companies-intro" aria-labelledby="companies-title">
-            <h1 id="companies-title">Oportunidades de Trabalho</h1>
-            <p>Encontre vagas abertas e use os filtros para encontrar oportunidades mais relevantes para você.</p>
+            <h1 id="companies-title">Encontre sua próxima oportunidade.</h1>
+            <p>Explore empresas e oportunidades alinhadas ao seu perfil profissional.</p>
 
             <form class="job-filters" id="jobFilters" aria-label="Filtros de vagas">
-                <label class="job-filter-field" for="jobSearch">
-                    <span>Buscar</span>
-                    <input id="jobSearch" type="search" placeholder="Cargo ou empresa">
+                <label class="job-filter-field job-filter-field-search" for="jobSearch">
+                    <span>Pesquisar</span>
+                    <input id="jobSearch" type="search" placeholder="Pesquise por cargo, empresa ou palavra-chave">
                 </label>
                 <label class="job-filter-field" for="jobCompanyFilter">
                     <span>Empresa</span>
@@ -101,6 +102,15 @@
             </form>
             <p id="jobResultsCount" class="job-results-count" aria-live="polite"></p>
         </section>
+
+        <section class="companies-directory-section" aria-labelledby="companies-directory-title">
+            <div class="companies-directory-header">
+                <h2 id="companies-directory-title">Empresas</h2>
+                <p>Conheça as empresas de Catanduva e região com oportunidades demonstrativas na Orbis.</p>
+            </div>
+            <div id="companyDirectoryContainer" class="companies-directory-grid"></div>
+        </section>
+
         <section id="jobListContainer" class="companies-job-list" aria-label="Lista de vagas disponíveis" aria-live="polite"></section>
     </main>
 

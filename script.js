@@ -2,7 +2,7 @@
 // REDES SOCIAIS DO RODAPÉ — preencha com os links oficiais da Orbis
 // ============================================================
 const INSTAGRAM_URL = "https://www.instagram.com/orbis.profissional/"; // já configurado
-const TIKTOK_URL = "COLOCAR_LINK_AQUI"; // substitua pelo link oficial do TikTok da Orbis
+const TIKTOK_URL = "https://www.tiktok.com/@orbis.profissional"; // já configurado
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -251,6 +251,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const jobDetailContainer = document.getElementById('jobDetailContainer');
     const myAppsContainer = document.getElementById('myAppsContainer');
 
+    const APPLICATION_STATUS_LABELS = {
+        sent: 'Enviada',
+        review: 'Em análise',
+        process: 'Em processo seletivo',
+        interview: 'Entrevista',
+        approved: 'Aprovada',
+        closed: 'Encerrada'
+    };
+
     function normalizeText(value) {
         return (value || '').toString().trim();
     }
@@ -443,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function buildFeaturedSlideHTML(job) {
-        const initials = job.company.split(' ').map(word => word[0]).join('').slice(0, 2).toUpperCase();
+        const initials = (job.company.match(/[A-Za-zÀ-ÿ]+/g) || ['?']).map(word => word[0]).join('').slice(0, 2).toUpperCase();
         const logoHtml = job.logo
             ? `<img src="${job.logo}" alt="${job.company}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="company-logo-fallback" style="display:none;">${initials}</span>`
             : `<span class="company-logo-fallback">${initials}</span>`;
@@ -532,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
             location: job.location,
             modality: job.modality,
             date: new Date().toLocaleDateString('pt-BR'),
-            status: 'review'
+            status: 'sent'
         };
         applications.unshift(newApp);
         saveApplications(applications);
@@ -1655,6 +1664,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (companiesSection || jobListContainer) {
             setupJobFilters();
             renderCompanies();
+            renderCompanyDirectory();
         }
 
         if (jobDetailContainer) {
@@ -1855,6 +1865,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     btnConfirm.addEventListener('click', () => {
                         const app = createApplication(job.id);
                         if (app) {
+                            if (typeof renderCompanies === 'function' && jobListContainer) renderCompanies();
+                            if (typeof renderJobDetail === 'function' && jobDetailContainer) renderJobDetail();
                             confirmBox.innerHTML = `
                                 <div class="job-modal-success-box">
                                     <div class="success-icon-check"><svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg></div>
@@ -1905,6 +1917,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    function renderCompanyDirectory() {
+        const container = document.getElementById('companyDirectoryContainer');
+        if (!container) return;
+
+        const companiesMap = new Map();
+        jobListings.forEach(job => {
+            if (!companiesMap.has(job.company)) {
+                companiesMap.set(job.company, { name: job.company, city: job.city, segment: job.type, count: 0 });
+            }
+            companiesMap.get(job.company).count += 1;
+        });
+        const companies = Array.from(companiesMap.values()).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+
+        container.innerHTML = companies.map(company => {
+            const initials = (company.name.match(/[A-Za-zÀ-ÿ]+/g) || ['?']).map(word => word[0]).join('').slice(0, 2).toUpperCase();
+            return `
+                <article class="company-card">
+                    <span class="company-avatar">${initials}</span>
+                    <h3>${company.name}</h3>
+                    <p class="company-meta"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${company.city}</p>
+                    <p class="company-meta"><i class="bi bi-briefcase" aria-hidden="true"></i> ${company.segment}</p>
+                    <span class="company-count">${company.count} ${company.count === 1 ? 'oportunidade demonstrativa' : 'oportunidades demonstrativas'}</span>
+                    <button type="button" class="btn btn-outline-alt btn-view-company" data-company="${company.name}">Ver oportunidades</button>
+                </article>
+            `;
+        }).join('');
+
+        container.querySelectorAll('.btn-view-company').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const companyName = btn.getAttribute('data-company');
+                if (jobCompanyFilter) {
+                    jobCompanyFilter.value = companyName;
+                    renderCompanies();
+                }
+                jobListContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    }
+
     function renderCompanies() {
         const listWrapper = jobListContainer || document.querySelector('#jobListContainer');
         if (!listWrapper) return;
@@ -1923,13 +1974,23 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        const currentUser = getStoredUserData();
+        const myApplications = getStoredApplications();
+        const appliedJobIds = new Set(
+            currentUser ? myApplications.filter(app => app.userEmail === currentUser.email).map(app => app.jobId) : []
+        );
+
         filteredJobs.forEach(job => {
             const item = document.createElement('article');
             item.className = 'vaga-card';
-            const initials = job.company.split(' ').map(word => word[0]).join('').slice(0, 2).toUpperCase();
+            const initials = (job.company.match(/[A-Za-zÀ-ÿ]+/g) || ['?']).map(word => word[0]).join('').slice(0, 2).toUpperCase();
             const logoHtml = job.logo
                 ? `<img src="${job.logo}" alt="Logo da ${job.company}" style="width:38px; height:38px; object-fit:contain; border-radius:8px; border:1px solid #e2e8f0; background:#fff; padding:3px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="vaga-logo" style="display:none;">${initials}</span>`
                 : `<span class="vaga-logo">${initials}</span>`;
+            const alreadyApplied = appliedJobIds.has(job.id);
+            const applyButtonHtml = alreadyApplied
+                ? `<button type="button" class="btn btn-outline-alt" disabled>Candidatura enviada</button>`
+                : `<button type="button" class="btn btn-primary btn-open-job-modal" data-job-id="${job.id}">Candidatar-se</button>`;
             item.innerHTML = `
                 <div class="vaga-header">
                     ${logoHtml}
@@ -1948,8 +2009,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="vaga-tag">${job.level}</span>
                 </div>
                 <div class="vaga-actions">
-                    <button type="button" class="btn btn-primary btn-open-job-modal" data-job-id="${job.id}">Candidatar-se</button>
-                    <a href="vaga-detalhe.html?id=${job.id}" class="btn btn-outline-alt">Detalhes</a>
+                    ${applyButtonHtml}
+                    <a href="vaga-detalhe.html?id=${job.id}" class="btn btn-outline-alt">Ver detalhes</a>
                 </div>
             `;
             listWrapper.appendChild(item);
@@ -2026,6 +2087,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const publishedLabel = job.publishedDate
             ? new Date(`${job.publishedDate}T00:00:00`).toLocaleDateString('pt-BR')
             : 'Não informada';
+        const detailUser = getStoredUserData();
+        const detailAlreadyApplied = detailUser
+            ? getStoredApplications().some(app => app.userEmail === detailUser.email && app.jobId === job.id)
+            : false;
+        const detailApplyButtonHtml = detailAlreadyApplied
+            ? `<button type="button" class="btn btn-outline-alt" disabled>Candidatura enviada</button>`
+            : `<button id="btnApplyJob" class="btn btn-primary" data-job-id="${job.id}">Candidatar-se</button>`;
 
         jobDetailContainer.innerHTML = `
             <div class="dash-card">
@@ -2038,7 +2106,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <h1>${job.title}</h1>
                         <p class="text-muted">${job.company} • ${job.city} • ${job.modality} • ${job.level || 'Não informado'}</p>
                     </div>
-                    <button id="btnApplyJob" class="btn btn-primary" data-job-id="${job.id}">Candidatar-se</button>
+                    ${detailApplyButtonHtml}
                 </div>
                 <div style="margin-top:1.5rem; display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
                     <div>
@@ -2073,6 +2141,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function renderApplicationStats(apps) {
+        const statsContainer = document.getElementById('appStatsGrid');
+        if (!statsContainer) return;
+        const counts = {
+            total: apps.length,
+            sent: apps.filter(a => a.status === 'sent').length,
+            review: apps.filter(a => a.status === 'review').length,
+            interview: apps.filter(a => a.status === 'interview').length,
+            approved: apps.filter(a => a.status === 'approved').length,
+            closed: apps.filter(a => a.status === 'closed').length
+        };
+        const items = [
+            { label: 'Total', value: counts.total },
+            { label: 'Enviadas', value: counts.sent },
+            { label: 'Em análise', value: counts.review },
+            { label: 'Entrevistas', value: counts.interview },
+            { label: 'Aprovadas', value: counts.approved },
+            { label: 'Encerradas', value: counts.closed }
+        ];
+        statsContainer.innerHTML = items.map(item => `
+            <div class="app-stat-card">
+                <span class="app-stat-value">${item.value}</span>
+                <span class="app-stat-label">${item.label}</span>
+            </div>
+        `).join('');
+    }
+
     function renderMyApplications() {
         const container = myAppsContainer || document.querySelector('#myAppsContainer');
         if (!container) return;
@@ -2080,15 +2175,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const user = getStoredUserData();
             return user && app.userEmail === user.email;
         });
+        renderApplicationStats(apps);
         if (!apps.length) {
             container.innerHTML = '<div class="dash-card"><p>Você ainda não possui candidaturas. Explore vagas em <a href="empresas.html">Empresas</a>.</p></div>';
             return;
         }
         container.innerHTML = '';
         apps.forEach(app => {
+            const status = APPLICATION_STATUS_LABELS[app.status] ? app.status : 'sent';
             const card = document.createElement('article');
             card.className = 'app-card';
-            card.dataset.status = app.status;
+            card.dataset.status = status;
             card.innerHTML = `
                 <div class="app-info">
                     <h4>${app.title}</h4>
@@ -2098,7 +2195,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h.5A1.5 1.5 0 0 1 15 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5v-12A1.5 1.5 0 0 1 2.5 1H3V.5a.5.5 0 0 1 .5-.5zM2 4v10.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V4H2z"/></svg> Inscrito em ${app.date}</span>
                     </div>
                 </div>
-                <div class="app-status ${app.status === 'review' ? 'status-review' : app.status === 'interview' ? 'status-interview' : app.status === 'approved' ? 'status-approved' : 'status-rejected'}">${app.status === 'review' ? 'Em Análise' : app.status === 'interview' ? 'Entrevista' : app.status === 'approved' ? 'Aprovado' : 'Finalizada'}</div>
+                <div class="app-card-actions">
+                    <div class="app-status status-${status}">${APPLICATION_STATUS_LABELS[status]}</div>
+                    <a href="vaga-detalhe.html?id=${app.jobId}" class="btn btn-outline-alt">Ver detalhes</a>
+                </div>
             `;
             container.appendChild(card);
         });
@@ -2121,48 +2221,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnStartNow && !btnStartNow.dataset.bound) {
         btnStartNow.dataset.bound = 'true';
-    }
-
-    // --- 7.2 SIMULADOR DE ENTREVISTA (EMBEDDED NA PÁGINA) ---
-    const simQuestionText = document.getElementById('simQuestionText');
-    if (simQuestionText) {
-        const simQuestions = [
-            { q: "Fale sobre você.", tip: "Foque na sua trajetória profissional, experiências relevantes e como elas se conectam com a vaga. Evite se estender demais sobre detalhes muito pessoais." },
-            { q: "Quais são seus pontos fortes?", tip: "Mencione habilidades comportamentais ou técnicas que a vaga exige. Seja estratégico: dê sempre um exemplo prático." },
-            { q: "Onde você se vê em cinco anos?", tip: "Mostre ambição saudável e alinhamento com a área de atuação da empresa." },
-            { q: "Por que devemos contratar você?", tip: "Conecte claramente as suas habilidades aos desafios específicos da vaga. Mostre entusiasmo genuíno." }
-        ];
-        let currentSimIndex = 0;
-        const simBadge = document.getElementById('simBadge');
-        const btnShowTip = document.getElementById('btnShowTip');
-        const simTipBox = document.getElementById('simTipBox');
-        const btnSimPrev = document.getElementById('btnSimPrev');
-        const btnSimNext = document.getElementById('btnSimNext');
-
-        function updateSimUI() {
-            const data = simQuestions[currentSimIndex];
-            simQuestionText.textContent = data.q;
-            simBadge.textContent = `Pergunta ${currentSimIndex + 1}/${simQuestions.length}`;
-            simTipBox.classList.add('hidden');
-            simTipBox.innerHTML = `<strong>Dica de Ouro:</strong> ${data.tip}`;
-            btnSimPrev.disabled = currentSimIndex === 0;
-            if (currentSimIndex === simQuestions.length - 1) {
-                btnSimNext.textContent = "Finalizar";
-                btnSimNext.classList.replace('btn-primary', 'btn-dark');
-            } else {
-                btnSimNext.textContent = "Próxima";
-                btnSimNext.classList.replace('btn-dark', 'btn-primary');
-            }
-        }
-
-        btnShowTip.addEventListener('click', () => simTipBox.classList.remove('hidden'));
-        btnSimPrev.addEventListener('click', () => { if (currentSimIndex > 0) { currentSimIndex--; updateSimUI(); }});
-        btnSimNext.addEventListener('click', () => {
-            if (currentSimIndex < simQuestions.length - 1) { currentSimIndex++; updateSimUI(); }
-            else { showAccessToast("Treinamento finalizado! Boa sorte."); currentSimIndex = 0; updateSimUI(); }
-        });
-        
-        updateSimUI();
     }
 
     // --- 8. CHATBOT ORBIS ---
@@ -2210,7 +2268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (footerInstagramLink && INSTAGRAM_URL && INSTAGRAM_URL !== 'COLOCAR_LINK_AQUI') {
         footerInstagramLink.href = INSTAGRAM_URL;
     }
-    if (footerTiktokLink && TIKTOK_URL && TIKTOK_URL !== 'COLOCAR_LINK_AQUI') {
+    if (footerTiktokLink && TIKTOK_URL && TIKTOK_URL !== 'COLOCAR_LINK_DO_TIKTOK_AQUI') {
         footerTiktokLink.href = TIKTOK_URL;
     }
 
@@ -2777,19 +2835,23 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'organizacao', category: 'gestao', name: 'Organização', level: 'basico', desc: 'Estruture tarefas e prioridades para manter o controle da sua rotina.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z"/><path d="M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z"/><path fill-rule="evenodd" d="M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z"/>' },
             { id: 'gestao-do-tempo', category: 'gestao', name: 'Gestão do tempo', level: 'intermediario', desc: 'Planeje seu tempo com foco no que realmente importa.', icon: '<path d="M8.5 5.5a.5.5 0 0 0-1 0v3.362l-1.429 2.38a.5.5 0 1 0 .858.515l1.5-2.5A.5.5 0 0 0 8.5 9z"/><path d="M6.5 0a.5.5 0 0 0 0 1H7v1.07a7.001 7.001 0 0 0-3.273 12.474l-.602.602a.5.5 0 0 0 .707.708l.746-.746A6.97 6.97 0 0 0 8 16a6.97 6.97 0 0 0 3.422-.892l.746.746a.5.5 0 0 0 .707-.708l-.601-.602A7.001 7.001 0 0 0 9 2.07V1h.5a.5.5 0 0 0 0-1zm1.038 3.018a6 6 0 0 1 .924 0 6 6 0 1 1-.924 0M0 3.5c0 .753.333 1.429.86 1.887A8.04 8.04 0 0 1 4.387 1.86 2.5 2.5 0 0 0 0 3.5M13.5 1c-.753 0-1.429.333-1.887.86a8.04 8.04 0 0 1 3.527 3.527A2.5 2.5 0 0 0 13.5 1"/>' },
             { id: 'produtividade', category: 'gestao', name: 'Produtividade', level: 'intermediario', desc: 'Elimine distrações e aumente sua entrega com métodos práticos.', icon: '<path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A8 8 0 0 1 0 10m8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3"/>' },
+            { id: 'planejamento', category: 'gestao', name: 'Planejamento', level: 'basico', desc: 'Defina metas claras e organize os passos para alcançá-las.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1zm5.354.354a.5.5 0 0 0-.708-.708L6.5 4.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0zM2 6.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM3 7H2v1h1zm5.354.354a.5.5 0 1 0-.708-.708L6.5 8.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0zM2 10.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM3 11H2v1h1zm5.5-1a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0-4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0-4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"/>' },
+            { id: 'lideranca', category: 'gestao', name: 'Liderança', level: 'avancado', desc: 'Inspire e oriente equipes rumo a resultados consistentes.', icon: '<path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z"/><path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>' },
 
             { id: 'trabalho-em-equipe', category: 'relacionamento', name: 'Trabalho em equipe', level: 'basico', desc: 'Colabore de forma efetiva, unindo pessoas em torno de um objetivo comum.', icon: '<path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>' },
             { id: 'inteligencia-emocional', category: 'relacionamento', name: 'Inteligência emocional', level: 'intermediario', desc: 'Lide com estresse e desafios profissionais de forma mais equilibrada.', icon: '<path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/>' },
-            { id: 'lideranca', category: 'relacionamento', name: 'Liderança', level: 'avancado', desc: 'Inspire e oriente equipes rumo a resultados consistentes.', icon: '<path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z"/><path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>' },
 
             { id: 'curriculo', category: 'carreira', name: 'Currículo', level: 'basico', desc: 'Construa um currículo claro, objetivo e alinhado ao mercado.', icon: '<path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>' },
             { id: 'entrevistas', category: 'carreira', name: 'Entrevistas', level: 'intermediario', desc: 'Prepare-se para responder com confiança nos processos seletivos.', icon: '<path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/>' },
             { id: 'linkedin', category: 'carreira', name: 'LinkedIn', level: 'basico', desc: 'Fortaleça seu perfil e sua presença profissional online.', icon: '<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>' },
             { id: 'networking', category: 'carreira', name: 'Networking', level: 'intermediario', desc: 'Construa e mantenha relações profissionais relevantes.', icon: '<path fill-rule="evenodd" d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/>' },
+            { id: 'negociacao', category: 'carreira', name: 'Negociação', level: 'avancado', desc: 'Conduza conversas difíceis e chegue a acordos favoráveis para ambas as partes.', icon: '<path fill-rule="evenodd" d="M1 11.5a.5.5 0 0 0 .5.5h11.793l-3.147 3.146a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 11H1.5a.5.5 0 0 0-.5.5m14-7a.5.5 0 0 1-.5.5H2.707l3.147 3.146a.5.5 0 1 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 4H14.5a.5.5 0 0 1 .5.5"/>' },
 
             { id: 'ferramentas-digitais', category: 'tecnologia', name: 'Ferramentas digitais', level: 'basico', desc: 'Domine ferramentas essenciais para o dia a dia profissional.', icon: '<path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"/>' },
             { id: 'organizacao-de-arquivos', category: 'tecnologia', name: 'Organização de arquivos', level: 'basico', desc: 'Mantenha documentos e informações organizados e acessíveis.', icon: '<path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5zM2.5 3a.5.5 0 0 0-.5.5V6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3zM14 7H2v5.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5z"/>' },
-            { id: 'seguranca-digital', category: 'tecnologia', name: 'Segurança digital', level: 'intermediario', desc: 'Proteja seus dados e informações no ambiente digital.', icon: '<path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.914V9.5a.5.5 0 0 1-1 0V7.914A1.5 1.5 0 0 1 8 5"/>' }
+            { id: 'seguranca-digital', category: 'tecnologia', name: 'Segurança digital', level: 'intermediario', desc: 'Proteja seus dados e informações no ambiente digital.', icon: '<path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.914V9.5a.5.5 0 0 1-1 0V7.914A1.5 1.5 0 0 1 8 5"/>' },
+            { id: 'programacao', category: 'tecnologia', name: 'Programação', level: 'avancado', desc: 'Compreenda lógica de programação e ferramentas de desenvolvimento.', icon: '<path fill-rule="evenodd" d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/>' },
+            { id: 'design', category: 'tecnologia', name: 'Design', level: 'intermediario', desc: 'Aplique princípios visuais para comunicar ideias de forma clara e atraente.', icon: '<path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"/>' }
         ];
 
         const LEVEL_LABELS = { basico: 'Básico', intermediario: 'Intermediário', avancado: 'Avançado' };
@@ -3129,6 +3191,240 @@ document.addEventListener('DOMContentLoaded', () => {
         updateChecklistProgress();
     }
     // ── FIM ORIENTAÇÃO DE CARREIRA ───────────────────────────────
+
+    // ── PREPARAÇÃO PARA ENTREVISTAS ───────────────────────────────
+
+    // 1. Checklist interativo (com persistência em localStorage)
+    const interviewChecklist = document.getElementById('interviewChecklist');
+    if (interviewChecklist) {
+        const PREP_CHECKLIST_KEY = 'orbis_interview_checklist';
+        const prepChecklistItems = Array.from(interviewChecklist.querySelectorAll('input[type="checkbox"]'));
+        const prepChecklistBarFill = document.getElementById('prepChecklistBarFill');
+        const prepChecklistProgressText = document.getElementById('prepChecklistProgressText');
+
+        const getPrepChecklistState = () => {
+            try {
+                return JSON.parse(localStorage.getItem(PREP_CHECKLIST_KEY) || '{}');
+            } catch (error) {
+                return {};
+            }
+        };
+
+        const updatePrepChecklistProgress = () => {
+            const total = prepChecklistItems.length;
+            const done = prepChecklistItems.filter(item => item.checked).length;
+            if (prepChecklistBarFill) prepChecklistBarFill.style.width = `${total ? (done / total) * 100 : 0}%`;
+            if (prepChecklistProgressText) prepChecklistProgressText.textContent = `${done} de ${total} etapas concluídas`;
+        };
+
+        const savedPrepChecklistState = getPrepChecklistState();
+        prepChecklistItems.forEach(item => {
+            const key = item.getAttribute('data-item');
+            item.checked = Boolean(savedPrepChecklistState[key]);
+            item.closest('.prep-checklist-item').classList.toggle('checked', item.checked);
+
+            item.addEventListener('change', () => {
+                const state = getPrepChecklistState();
+                state[key] = item.checked;
+                localStorage.setItem(PREP_CHECKLIST_KEY, JSON.stringify(state));
+                item.closest('.prep-checklist-item').classList.toggle('checked', item.checked);
+                updatePrepChecklistProgress();
+            });
+        });
+
+        updatePrepChecklistProgress();
+    }
+
+    // 2. Accordion de perguntas frequentes
+    const prepAccordion = document.getElementById('prepAccordion');
+    if (prepAccordion) {
+        const prepAccordionTriggers = prepAccordion.querySelectorAll('.prep-accordion-trigger');
+        prepAccordionTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.prep-accordion-item');
+                const isOpen = item.classList.toggle('open');
+                trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
+    }
+
+    // 3. Simulador de entrevista com avaliação por regras simples
+    const prepSimQuestionText = document.getElementById('prepSimQuestionText');
+    if (prepSimQuestionText) {
+        const prepSimQuestions = [
+            "Fale um pouco sobre você e sua trajetória profissional.",
+            "Por que você se interessou por esta vaga?",
+            "Conte sobre um desafio profissional que você enfrentou e como lidou com ele.",
+            "Quais são seus principais pontos fortes?",
+            "Como você lida com prazos apertados ou situações de pressão?",
+            "Descreva uma situação em que trabalhou em equipe para atingir um resultado.",
+            "Por que devemos contratar você para esta posição?",
+            "Onde você se vê profissionalmente daqui a alguns anos?"
+        ];
+
+        const prepSimApp = document.getElementById('prepSimApp');
+        const prepSimBadge = document.getElementById('prepSimBadge');
+        const prepSimAnswer = document.getElementById('prepSimAnswer');
+        const prepSimPrev = document.getElementById('prepSimPrev');
+        const prepSimNext = document.getElementById('prepSimNext');
+        const prepSimSummary = document.getElementById('prepSimSummary');
+        const prepSimSummaryIntro = document.getElementById('prepSimSummaryIntro');
+        const prepScoreList = document.getElementById('prepScoreList');
+        const prepSimRestart = document.getElementById('prepSimRestart');
+
+        let prepSimIndex = 0;
+        let prepSimAnswers = new Array(prepSimQuestions.length).fill('');
+
+        function renderPrepSimQuestion() {
+            prepSimBadge.textContent = `Pergunta ${prepSimIndex + 1} de ${prepSimQuestions.length}`;
+            prepSimQuestionText.textContent = prepSimQuestions[prepSimIndex];
+            prepSimAnswer.value = prepSimAnswers[prepSimIndex];
+            prepSimPrev.disabled = prepSimIndex === 0;
+            prepSimNext.textContent = prepSimIndex === prepSimQuestions.length - 1 ? 'Finalizar' : 'Próxima pergunta';
+        }
+
+        function countMatches(text, phrases) {
+            const lower = text.toLowerCase();
+            return phrases.reduce((total, phrase) => {
+                return total + (lower.includes(phrase) ? 1 : 0);
+            }, 0);
+        }
+
+        function evaluatePrepSimulation(answers) {
+            const hedgePhrases = ['acho que', 'não sei', 'talvez', 'meio que', 'tipo assim', 'não tenho certeza', 'sei lá'];
+            const connectorPhrases = ['porque', 'por isso', 'então', 'como resultado', 'dessa forma', 'portanto', 'assim'];
+            const keywordPhrases = ['resultado', 'experiência', 'equipe', 'projeto', 'desafio', 'aprendi', 'solução', 'objetivo', 'cliente', 'meta', 'entreguei', 'melhorei', 'reduzi', 'aumentei', 'organizei', 'liderei'];
+
+            const filledAnswers = answers.filter(answer => answer.trim().length > 0);
+            const filledCount = filledAnswers.length;
+            const wordCounts = filledAnswers.map(answer => answer.trim().split(/\s+/).filter(Boolean).length);
+            const totalWords = wordCounts.reduce((sum, count) => sum + count, 0);
+            const avgWords = filledCount ? totalWords / filledCount : 0;
+
+            let hedgeCount = 0, connectorCount = 0, keywordCount = 0;
+            filledAnswers.forEach(answer => {
+                hedgeCount += countMatches(answer, hedgePhrases);
+                connectorCount += countMatches(answer, connectorPhrases);
+                keywordCount += countMatches(answer, keywordPhrases);
+            });
+
+            const clamp = (value) => Math.max(0, Math.min(100, Math.round(value)));
+            const levelOf = (score) => score >= 70 ? 'Alto' : score >= 40 ? 'Médio' : 'A desenvolver';
+
+            let clarezaScore = 0, objetividadeScore = 0, comunicacaoScore = 0, confiancaScore = 0, adequacaoScore = 0;
+            let objetividadeTip, clarezaTip, comunicacaoTip, confiancaTip, adequacaoTip;
+
+            if (filledCount === 0) {
+                clarezaTip = 'Responda pelo menos uma pergunta para receber sua avaliação.';
+                objetividadeTip = clarezaTip;
+                comunicacaoTip = clarezaTip;
+                confiancaTip = clarezaTip;
+                adequacaoTip = clarezaTip;
+            } else {
+                clarezaScore = clamp(50 + Math.min(connectorCount * 6, 24) + (filledCount >= 6 ? 10 : 0) - (avgWords < 10 ? 20 : 0) - (avgWords > 130 ? 10 : 0));
+                clarezaTip = clarezaScore >= 70
+                    ? 'Suas respostas estão bem encadeadas e fáceis de acompanhar.'
+                    : 'Conecte melhor as ideias com palavras como "porque" e "como resultado" para dar mais clareza à resposta.';
+
+                if (avgWords < 15) {
+                    objetividadeScore = clamp(35);
+                    objetividadeTip = 'Suas respostas foram bem curtas. Inclua mais contexto e o resultado alcançado.';
+                } else if (avgWords <= 90) {
+                    objetividadeScore = clamp(85);
+                    objetividadeTip = 'Bom equilíbrio entre detalhe e objetividade nas respostas.';
+                } else if (avgWords <= 140) {
+                    objetividadeScore = clamp(65);
+                    objetividadeTip = 'Respostas um pouco longas. Tente ser mais direto sem perder os pontos principais.';
+                } else {
+                    objetividadeScore = clamp(45);
+                    objetividadeTip = 'Suas respostas foram muito longas. Procure ser mais objetivo.';
+                }
+
+                const completionRatio = filledCount / prepSimQuestions.length;
+                comunicacaoScore = clamp(completionRatio * 70 + Math.min(totalWords / 8, 30));
+                comunicacaoTip = completionRatio >= 1
+                    ? 'Você respondeu todas as perguntas, demonstrando boa disposição para se comunicar.'
+                    : 'Tente responder todas as perguntas da simulação para praticar sua comunicação por completo.';
+
+                const hedgeRatio = hedgeCount / filledCount;
+                confiancaScore = clamp(90 - hedgeRatio * 40);
+                confiancaTip = confiancaScore >= 70
+                    ? 'Suas respostas transmitem segurança.'
+                    : 'Evite expressões como "acho que" ou "não sei" para transmitir mais confiança nas respostas.';
+
+                adequacaoScore = clamp(30 + keywordCount * 10);
+                adequacaoTip = adequacaoScore >= 70
+                    ? 'Você conectou bem suas respostas a experiências e resultados concretos.'
+                    : 'Cite experiências, projetos ou resultados concretos para conectar melhor suas respostas à vaga.';
+            }
+
+            return [
+                { name: 'Clareza', score: clarezaScore, level: levelOf(clarezaScore), tip: clarezaTip },
+                { name: 'Objetividade', score: objetividadeScore, level: levelOf(objetividadeScore), tip: objetividadeTip },
+                { name: 'Comunicação', score: comunicacaoScore, level: levelOf(comunicacaoScore), tip: comunicacaoTip },
+                { name: 'Confiança', score: confiancaScore, level: levelOf(confiancaScore), tip: confiancaTip },
+                { name: 'Adequação à vaga', score: adequacaoScore, level: levelOf(adequacaoScore), tip: adequacaoTip }
+            ];
+        }
+
+        function showPrepSimSummary() {
+            const filledCount = prepSimAnswers.filter(answer => answer.trim().length > 0).length;
+            prepSimSummaryIntro.textContent = `Você respondeu ${filledCount} de ${prepSimQuestions.length} perguntas. Veja abaixo como suas respostas se saíram em cada critério.`;
+
+            const results = evaluatePrepSimulation(prepSimAnswers);
+            prepScoreList.innerHTML = '';
+            results.forEach(result => {
+                const item = document.createElement('div');
+                item.className = 'prep-score-item';
+                item.innerHTML = `
+                    <div class="prep-score-top">
+                        <span class="name">${result.name}</span>
+                        <span class="level">${result.level}</span>
+                    </div>
+                    <div class="prep-score-track"><div class="prep-score-fill" style="width:${result.score}%;"></div></div>
+                    <p class="prep-score-tip">${result.tip}</p>
+                `;
+                prepScoreList.appendChild(item);
+            });
+
+            prepSimApp.classList.add('hidden');
+            prepSimSummary.classList.remove('hidden');
+            prepSimSummary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetPrepSimulation() {
+            prepSimIndex = 0;
+            prepSimAnswers = new Array(prepSimQuestions.length).fill('');
+            prepSimSummary.classList.add('hidden');
+            prepSimApp.classList.remove('hidden');
+            renderPrepSimQuestion();
+        }
+
+        prepSimPrev.addEventListener('click', () => {
+            prepSimAnswers[prepSimIndex] = prepSimAnswer.value;
+            if (prepSimIndex > 0) {
+                prepSimIndex--;
+                renderPrepSimQuestion();
+            }
+        });
+
+        prepSimNext.addEventListener('click', () => {
+            prepSimAnswers[prepSimIndex] = prepSimAnswer.value;
+            if (prepSimIndex < prepSimQuestions.length - 1) {
+                prepSimIndex++;
+                renderPrepSimQuestion();
+            } else {
+                showPrepSimSummary();
+            }
+        });
+
+        if (prepSimRestart) {
+            prepSimRestart.addEventListener('click', resetPrepSimulation);
+        }
+
+        renderPrepSimQuestion();
+    }
+    // ── FIM PREPARAÇÃO PARA ENTREVISTAS ───────────────────────────
     // ── FIM ORBIS CAROUSEL ──────────────────────────────────────
 });
 
