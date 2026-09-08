@@ -162,6 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Botão Voltar ao Topo e Rolagem Suave (Smooth Scroll)
     const btnTopo = document.getElementById('btnTopo');
     const headerOffset = 100;
+    // Páginas de dashboard rolam dentro de .dash-main (não na janela), então o
+    // botão de topo precisa observar/rolar o contêiner correto em cada caso.
+    const topoScrollContainer = document.querySelector('.dash-main');
+    const getTopoScrollTop = () => topoScrollContainer ? topoScrollContainer.scrollTop : window.scrollY;
 
     const scrollToSection = (targetId) => {
         const target = document.querySelector(targetId);
@@ -173,15 +177,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    window.addEventListener('scroll', () => {
-        if (btnTopo) btnTopo.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    (topoScrollContainer || window).addEventListener('scroll', () => {
+        if (btnTopo) btnTopo.style.display = getTopoScrollTop() > 300 ? 'flex' : 'none';
     });
 
     if (btnTopo) {
         btnTopo.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (topoScrollContainer) {
+                topoScrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         });
     }
+
+    // Botão "Voltar" reutilizável: retorna à página anterior do histórico,
+    // com fallback para a Home quando não há histórico válido (acesso direto).
+    document.querySelectorAll('.btn-back').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+    });
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -234,7 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const settingsPassword = document.getElementById('settingsPassword');
     const settingsPasswordConfirm = document.getElementById('settingsPasswordConfirm');
     const profileCvLink = document.getElementById('profileCvLink');
-    const companiesSection = document.getElementById('companiesSection');
+    const companiesSection = document.getElementById('companiesDirectorySection');
+    const jobResultsSection = document.getElementById('jobResultsSection');
     const supabaseClient = window.orbisSupabase || null;
     const jobListContainer = document.getElementById('jobListContainer');
     const jobFilters = document.getElementById('jobFilters');
@@ -460,15 +481,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
             <div class="orbis-slide">
                 <div class="card-top">
+                    <div class="company-logo-badge">${logoHtml}</div>
                     <div class="company-brand">
-                        <div class="company-logo-badge">${logoHtml}</div>
                         <span class="company-name">${job.company}</span>
+                        <span class="company-location">
+                            <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                            ${job.city || job.location}
+                        </span>
                     </div>
                 </div>
-                <span class="slide-badge demo slide-demo-flag" title="Vaga criada para demonstrar o funcionamento da plataforma">
-                    <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
-                    Vaga demonstrativa
-                </span>
                 <div class="card-content">
                     <h3 class="slide-job-title">${job.title}</h3>
                     <p class="slide-desc">${job.description}</p>
@@ -478,8 +499,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             ${job.modality}
                         </span>
                         <span class="stag stag-blue">
-                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-                            ${job.location}
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4.5 9.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM4 11.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><path d="M8 1a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 13 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4H6V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v1h2V3a1 1 0 0 0-1-1zM4.5 5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5h-7z"/></svg>
+                            ${job.contractType || 'CLT'}
                         </span>
                         <span class="stag stag-neutral">
                             <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 7a2 2 0 1 1 4 0 2 2 0 0 1-4 0m2 3c-4 0-6 3-6 4s2 1 6 1 6 0 6-1-2-4-6-4"/></svg>
@@ -1695,10 +1716,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span id="jobModalCompany" class="job-modal-company">Empresa</span>
                         </div>
                     </div>
-                    <span id="jobModalBadge" class="slide-badge demo">
-                        <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
-                        Vaga demonstrativa
-                    </span>
                 </div>
                 <div class="job-modal-meta" id="jobModalMeta">
                     <span class="job-meta-chip" id="jobModalLocation"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> Local</span>
@@ -1771,7 +1788,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const modalLogo = document.getElementById('jobModalLogo');
         const modalTitle = document.getElementById('jobModalTitle');
         const modalCompany = document.getElementById('jobModalCompany');
-        const modalBadge = document.getElementById('jobModalBadge');
         const modalLoc = document.getElementById('jobModalLocation');
         const modalMod = document.getElementById('jobModalModality');
         const modalType = document.getElementById('jobModalType');
@@ -1792,10 +1808,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modalTitle.textContent = job.title;
         modalCompany.textContent = job.company;
-
-        // O selo "Vaga demonstrativa" é sempre exibido: todas as oportunidades da
-        // plataforma são exemplos criados para fins acadêmicos e de demonstração.
-        modalBadge.style.display = 'inline-flex';
 
         modalLoc.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> ${job.location || job.city || 'Catanduva, SP'}`;
         modalMod.innerHTML = `<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zM6 3v-.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V3H6zM3.5 4h9a.5.5 0 0 1 .5.5V6h-10V4.5a.5.5 0 0 1 .5-.5zM3 7h10v5.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7z"/></svg> ${job.modality || 'Presencial'}`;
@@ -1938,7 +1950,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3>${company.name}</h3>
                     <p class="company-meta"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${company.city}</p>
                     <p class="company-meta"><i class="bi bi-briefcase" aria-hidden="true"></i> ${company.segment}</p>
-                    <span class="company-count">${company.count} ${company.count === 1 ? 'oportunidade demonstrativa' : 'oportunidades demonstrativas'}</span>
+                    <span class="company-count">${company.count} ${company.count === 1 ? 'oportunidade' : 'oportunidades'}</span>
                     <button type="button" class="btn btn-outline-alt btn-view-company" data-company="${company.name}">Ver oportunidades</button>
                 </article>
             `;
@@ -1956,11 +1968,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function hasActiveJobFilters() {
+        return Boolean(
+            (jobSearch && jobSearch.value.trim())
+            || (jobAreaFilter && jobAreaFilter.value)
+            || (jobCompanyFilter && jobCompanyFilter.value)
+            || (jobTitleFilter && jobTitleFilter.value)
+            || (jobModalityFilter && jobModalityFilter.value)
+            || (jobLevelFilter && jobLevelFilter.value)
+            || (jobLocationFilter && jobLocationFilter.value)
+        );
+    }
+
+    function updateCompaniesView() {
+        const showResults = hasActiveJobFilters();
+        if (companiesSection) companiesSection.classList.toggle('hidden', showResults);
+        if (jobResultsSection) jobResultsSection.classList.toggle('hidden', !showResults);
+    }
+
     function renderCompanies() {
         const listWrapper = jobListContainer || document.querySelector('#jobListContainer');
         if (!listWrapper) return;
         listWrapper.innerHTML = '';
         const filteredJobs = getFilteredJobs();
+        updateCompaniesView();
 
         if (jobResultsCount) {
             jobResultsCount.textContent = `${filteredJobs.length} ${filteredJobs.length === 1 ? 'vaga encontrada' : 'vagas encontradas'}`;
@@ -1996,10 +2027,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${logoHtml}
                     <span class="vaga-time">${job.location}</span>
                 </div>
-                <span class="slide-badge demo vaga-demo-flag" title="Vaga criada para demonstrar o funcionamento da plataforma">
-                    <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
-                    Vaga demonstrativa
-                </span>
                 <h3>${job.title}</h3>
                 <p class="vaga-empresa">${job.company}</p>
                 <p class="vaga-desc">${job.description}</p>
@@ -2043,6 +2070,11 @@ document.addEventListener('DOMContentLoaded', () => {
         clearJobFilters?.addEventListener('click', () => {
             jobFilters.reset();
             renderCompanies();
+        });
+        document.getElementById('jobResultsBack')?.addEventListener('click', () => {
+            jobFilters.reset();
+            renderCompanies();
+            companiesSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         jobFilters.dataset.ready = 'true';
     }
@@ -2092,43 +2124,72 @@ document.addEventListener('DOMContentLoaded', () => {
             ? getStoredApplications().some(app => app.userEmail === detailUser.email && app.jobId === job.id)
             : false;
         const detailApplyButtonHtml = detailAlreadyApplied
-            ? `<button type="button" class="btn btn-outline-alt" disabled>Candidatura enviada</button>`
-            : `<button id="btnApplyJob" class="btn btn-primary" data-job-id="${job.id}">Candidatar-se</button>`;
+            ? `<button type="button" class="btn btn-outline-alt job-detail-apply-btn" disabled>Candidatura enviada</button>`
+            : `<button id="btnApplyJob" class="btn btn-primary job-detail-apply-btn" data-job-id="${job.id}">Candidatar-se</button>`;
+
+        const initials = (job.company.match(/[A-Za-zÀ-ÿ]+/g) || ['?']).map(word => word[0]).join('').slice(0, 2).toUpperCase();
+        const logoHtml = job.logo
+            ? `<img src="${job.logo}" alt="${job.company}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="company-logo-fallback" style="display:none;">${initials}</span>`
+            : `<span class="company-logo-fallback">${initials}</span>`;
 
         jobDetailContainer.innerHTML = `
-            <div class="dash-card">
-                <span class="slide-badge demo" title="Vaga criada para demonstrar o funcionamento da plataforma" style="margin-bottom:0.85rem;">
-                    <svg width="11" height="11" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
-                    Vaga demonstrativa
-                </span>
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-                    <div>
+            <div class="job-detail-wrapper">
+                <div class="job-detail-header">
+                    <div class="job-detail-logo">${logoHtml}</div>
+                    <div class="job-detail-heading">
                         <h1>${job.title}</h1>
-                        <p class="text-muted">${job.company} • ${job.city} • ${job.modality} • ${job.level || 'Não informado'}</p>
+                        <p class="job-detail-company-name">${job.company}</p>
+                        <div class="job-detail-tags">
+                            <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> ${job.location}</span>
+                            <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 12.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zM6 3v-.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V3H6zM3.5 4h9a.5.5 0 0 1 .5.5V6h-10V4.5a.5.5 0 0 1 .5-.5zM3 7h10v5.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7z"/></svg> ${job.modality}</span>
+                            <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4.5 9.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM4 11.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5z"/><path d="M8 1a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 13 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4H6V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v1h2V3a1 1 0 0 0-1-1zM4.5 5a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.5-.5h-7z"/></svg> ${job.contractType || 'Não informado'}</span>
+                            <span class="vaga-tag"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h.5A1.5 1.5 0 0 1 15 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5v-12A1.5 1.5 0 0 1 2.5 1H3V.5a.5.5 0 0 1 .5-.5zM2 4v10.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V4H2z"/></svg> Publicada em ${publishedLabel}</span>
+                        </div>
                     </div>
-                    ${detailApplyButtonHtml}
                 </div>
-                <div style="margin-top:1.5rem; display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
-                    <div>
-                        <h3>Sobre a vaga</h3>
-                        <p>${job.description}</p>
-                        ${reqs.length ? `<h3>Requisitos e qualificações</h3><ul style="padding-left:1.2rem; display:grid; gap:0.35rem;">${reqs.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
-                        ${bens.length ? `<h3>Benefícios demonstrativos</h3><ul style="padding-left:1.2rem; display:grid; gap:0.35rem;">${bens.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
-                        ${skills.length ? `<h3>Competências desejadas</h3><div style="display:flex; flex-wrap:wrap; gap:0.4rem;">${skills.map(s => `<span class="job-skill-chip">${s}</span>`).join('')}</div>` : ''}
+
+                <div class="job-detail-layout">
+                    <div class="job-detail-content">
+                        <section class="job-detail-section">
+                            <h3>Sobre a vaga</h3>
+                            <p>${job.description}</p>
+                        </section>
+                        ${reqs.length ? `
+                        <section class="job-detail-section">
+                            <h3>Requisitos</h3>
+                            <ul>${reqs.map(r => `<li>${r}</li>`).join('')}</ul>
+                        </section>` : ''}
+                        ${skills.length ? `
+                        <section class="job-detail-section">
+                            <h3>Competências desejadas</h3>
+                            <div class="job-detail-chips">${skills.map(s => `<span class="job-skill-chip">${s}</span>`).join('')}</div>
+                        </section>` : ''}
+                        ${bens.length ? `
+                        <section class="job-detail-section">
+                            <h3>Benefícios</h3>
+                            <ul>${bens.map(b => `<li>${b}</li>`).join('')}</ul>
+                        </section>` : ''}
+                        <section class="job-detail-section">
+                            <h3>Informações adicionais</h3>
+                            <ul>
+                                <li><strong>Área:</strong> ${job.type}</li>
+                                <li><strong>Nível:</strong> ${job.level || 'Não informado'}</li>
+                            </ul>
+                        </section>
                     </div>
-                    <div>
-                        <h3>Detalhes</h3>
-                        <ul style="display:grid; gap:0.5rem; list-style:none; padding:0; margin:0;">
-                            <li><strong>Empresa:</strong> ${job.company}</li>
-                            <li><strong>Local:</strong> ${job.location}</li>
-                            <li><strong>Modalidade:</strong> ${job.modality}</li>
-                            <li><strong>Cidade:</strong> ${job.city}</li>
-                            <li><strong>Área:</strong> ${job.type}</li>
-                            <li><strong>Nível:</strong> ${job.level || 'Não informado'}</li>
-                            <li><strong>Tipo de contratação:</strong> ${job.contractType || 'Não informado'}</li>
-                            <li><strong>Publicada em:</strong> ${publishedLabel}</li>
-                        </ul>
-                    </div>
+
+                    <aside class="job-detail-sidebar">
+                        <div class="job-detail-sidebar-card">
+                            ${detailApplyButtonHtml}
+                            <ul class="job-detail-summary-list">
+                                <li><strong>Empresa</strong>${job.company}</li>
+                                <li><strong>Local</strong>${job.location}</li>
+                                <li><strong>Modalidade</strong>${job.modality}</li>
+                                <li><strong>Tipo de contratação</strong>${job.contractType || 'Não informado'}</li>
+                                <li><strong>Nível</strong>${job.level || 'Não informado'}</li>
+                            </ul>
+                        </div>
+                    </aside>
                 </div>
             </div>
         `;
@@ -2828,30 +2889,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (skillProgressGrid || skillCategoryGrids.length) {
         const SKILL_CATALOG = [
-            { id: 'comunicacao-profissional', category: 'comunicacao', name: 'Comunicação profissional', level: 'basico', desc: 'Estruture ideias com clareza e adapte sua comunicação a diferentes públicos.', icon: '<path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9 9 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.4 10.4 0 0 1-.524 2.318l-.003.011a11 11 0 0 1-.244.637c-.079.186.074.394.273.362a22 22 0 0 0 .693-.125m.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6-3.004 6-7 6a8 8 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a11 11 0 0 0 .398-2"/>' },
-            { id: 'oratoria', category: 'comunicacao', name: 'Oratória', level: 'intermediario', desc: 'Desenvolva confiança e fluência para se expressar em apresentações e reuniões.', icon: '<path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/><path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3"/>' },
-            { id: 'escrita-profissional', category: 'comunicacao', name: 'Escrita profissional', level: 'basico', desc: 'Escreva e-mails, relatórios e mensagens de forma clara e objetiva.', icon: '<path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>' },
+            { id: 'comunicacao-profissional', category: 'comunicacao', name: 'Comunicação profissional', level: 'basico', desc: 'Estruture ideias com clareza e adapte sua comunicação a diferentes públicos.', icon: '<path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9 9 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.4 10.4 0 0 1-.524 2.318l-.003.011a11 11 0 0 1-.244.637c-.079.186.074.394.273.362a22 22 0 0 0 .693-.125m.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6-3.004 6-7 6a8 8 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a11 11 0 0 0 .398-2"/>' , detail: { why: 'Uma comunicação clara evita retrabalho e mal-entendidos, e fortalece sua imagem profissional.', how: 'Pratique resumir suas ideias em poucas frases antes de falar ou escrever, e peça feedback sobre sua clareza.', tip: 'Antes de enviar uma mensagem importante, releia pensando: a pessoa que vai ler tem todo o contexto que eu tenho?' }},
+            { id: 'oratoria', category: 'comunicacao', name: 'Oratória', level: 'intermediario', desc: 'Desenvolva confiança e fluência para se expressar em apresentações e reuniões.', icon: '<path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/><path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3"/>' , detail: { why: 'Falar bem em público aumenta sua confiança e abre espaço para liderança e reconhecimento.', how: 'Grave-se falando sobre um tema e assista depois, ou pratique pequenas apresentações no dia a dia.', tip: 'Respire fundo antes de comecar e fale um pouco mais devagar do que parece necessario.' }},
+            { id: 'escrita-profissional', category: 'comunicacao', name: 'Escrita profissional', level: 'basico', desc: 'Escreva e-mails, relatórios e mensagens de forma clara e objetiva.', icon: '<path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>' , detail: { why: 'E-mails e relatórios bem escritos economizam tempo e reduzem ruídos na comunicação com colegas e clientes.', how: 'Estruture seus textos com início (contexto), meio (informação principal) e fim (próximos passos).', tip: 'Releia sempre antes de enviar e corte frases que não agregam informação.' }},
 
-            { id: 'organizacao', category: 'gestao', name: 'Organização', level: 'basico', desc: 'Estruture tarefas e prioridades para manter o controle da sua rotina.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z"/><path d="M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z"/><path fill-rule="evenodd" d="M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z"/>' },
-            { id: 'gestao-do-tempo', category: 'gestao', name: 'Gestão do tempo', level: 'intermediario', desc: 'Planeje seu tempo com foco no que realmente importa.', icon: '<path d="M8.5 5.5a.5.5 0 0 0-1 0v3.362l-1.429 2.38a.5.5 0 1 0 .858.515l1.5-2.5A.5.5 0 0 0 8.5 9z"/><path d="M6.5 0a.5.5 0 0 0 0 1H7v1.07a7.001 7.001 0 0 0-3.273 12.474l-.602.602a.5.5 0 0 0 .707.708l.746-.746A6.97 6.97 0 0 0 8 16a6.97 6.97 0 0 0 3.422-.892l.746.746a.5.5 0 0 0 .707-.708l-.601-.602A7.001 7.001 0 0 0 9 2.07V1h.5a.5.5 0 0 0 0-1zm1.038 3.018a6 6 0 0 1 .924 0 6 6 0 1 1-.924 0M0 3.5c0 .753.333 1.429.86 1.887A8.04 8.04 0 0 1 4.387 1.86 2.5 2.5 0 0 0 0 3.5M13.5 1c-.753 0-1.429.333-1.887.86a8.04 8.04 0 0 1 3.527 3.527A2.5 2.5 0 0 0 13.5 1"/>' },
-            { id: 'produtividade', category: 'gestao', name: 'Produtividade', level: 'intermediario', desc: 'Elimine distrações e aumente sua entrega com métodos práticos.', icon: '<path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A8 8 0 0 1 0 10m8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3"/>' },
-            { id: 'planejamento', category: 'gestao', name: 'Planejamento', level: 'basico', desc: 'Defina metas claras e organize os passos para alcançá-las.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1zm5.354.354a.5.5 0 0 0-.708-.708L6.5 4.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0zM2 6.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM3 7H2v1h1zm5.354.354a.5.5 0 1 0-.708-.708L6.5 8.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0zM2 10.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM3 11H2v1h1zm5.5-1a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0-4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0-4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"/>' },
-            { id: 'lideranca', category: 'gestao', name: 'Liderança', level: 'avancado', desc: 'Inspire e oriente equipes rumo a resultados consistentes.', icon: '<path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z"/><path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>' },
+            { id: 'organizacao', category: 'gestao', name: 'Organização', level: 'basico', desc: 'Estruture tarefas e prioridades para manter o controle da sua rotina.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1z"/><path d="M5 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M5.5 7a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 4a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1z"/><path fill-rule="evenodd" d="M1.5 7a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5zM2 7h1v1H2zm0 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm1 .5H2v1h1z"/>' , detail: { why: 'Manter tarefas organizadas reduz o estresse e evita que prazos importantes sejam esquecidos.', how: 'Liste suas tarefas diárias por prioridade e revise a lista no início e no fim do dia.', tip: 'Use uma regra simples: se leva menos de 2 minutos, faça na hora.' }},
+            { id: 'gestao-do-tempo', category: 'gestao', name: 'Gestão do tempo', level: 'intermediario', desc: 'Planeje seu tempo com foco no que realmente importa.', icon: '<path d="M8.5 5.5a.5.5 0 0 0-1 0v3.362l-1.429 2.38a.5.5 0 1 0 .858.515l1.5-2.5A.5.5 0 0 0 8.5 9z"/><path d="M6.5 0a.5.5 0 0 0 0 1H7v1.07a7.001 7.001 0 0 0-3.273 12.474l-.602.602a.5.5 0 0 0 .707.708l.746-.746A6.97 6.97 0 0 0 8 16a6.97 6.97 0 0 0 3.422-.892l.746.746a.5.5 0 0 0 .707-.708l-.601-.602A7.001 7.001 0 0 0 9 2.07V1h.5a.5.5 0 0 0 0-1zm1.038 3.018a6 6 0 0 1 .924 0 6 6 0 1 1-.924 0M0 3.5c0 .753.333 1.429.86 1.887A8.04 8.04 0 0 1 4.387 1.86 2.5 2.5 0 0 0 0 3.5M13.5 1c-.753 0-1.429.333-1.887.86a8.04 8.04 0 0 1 3.527 3.527A2.5 2.5 0 0 0 13.5 1"/>' , detail: { why: 'Saber priorizar o que é importante evita a sensação de estar sempre correndo atrás do prazo.', how: 'Separe blocos de tempo no seu dia para as tarefas que exigem mais concentração.', tip: 'Evite abrir e-mail ou redes sociais logo ao começar uma tarefa importante.' }},
+            { id: 'produtividade', category: 'gestao', name: 'Produtividade', level: 'intermediario', desc: 'Elimine distrações e aumente sua entrega com métodos práticos.', icon: '<path d="M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4M3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707M2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10m9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5m.754-4.246a.39.39 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.39.39 0 0 0-.029-.518z"/><path fill-rule="evenodd" d="M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A8 8 0 0 1 0 10m8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3"/>' , detail: { why: 'Produtividade não é fazer mais coisas, e sim entregar o que realmente importa com menos esforço desperdiçado.', how: 'Elimine distrações durante blocos de foco e revise periodicamente o que consome seu tempo sem necessidade.', tip: 'Experimente 25 minutos de foco seguidos de uma pequena pausa.' }},
+            { id: 'planejamento', category: 'gestao', name: 'Planejamento', level: 'basico', desc: 'Defina metas claras e organize os passos para alcançá-las.', icon: '<path fill-rule="evenodd" d="M2 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5zM3 3H2v1h1zm5.354.354a.5.5 0 0 0-.708-.708L6.5 4.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0zM2 6.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM3 7H2v1h1zm5.354.354a.5.5 0 1 0-.708-.708L6.5 8.793l-.646-.647a.5.5 0 1 0-.708.708l1 1a.5.5 0 0 0 .708 0zM2 10.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM3 11H2v1h1zm5.5-1a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0-4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0-4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"/>' , detail: { why: 'Planejar seus passos evita retrabalho e ajuda a enxergar com clareza o caminho até um objetivo.', how: 'Divida metas grandes em etapas menores com prazos realistas.', tip: 'Revise seu plano semanalmente e ajuste o que não estiver funcionando.' }},
+            { id: 'lideranca', category: 'gestao', name: 'Liderança', level: 'avancado', desc: 'Inspire e oriente equipes rumo a resultados consistentes.', icon: '<path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z"/><path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>' , detail: { why: 'Boas lideranças criam equipes mais engajadas e resultados mais consistentes ao longo do tempo.', how: 'Pratique ouvir sua equipe antes de decidir e dê feedback claro e frequente.', tip: 'Reconheça publicamente um bom trabalho — isso motiva mais do que parece.' }},
 
-            { id: 'trabalho-em-equipe', category: 'relacionamento', name: 'Trabalho em equipe', level: 'basico', desc: 'Colabore de forma efetiva, unindo pessoas em torno de um objetivo comum.', icon: '<path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>' },
-            { id: 'inteligencia-emocional', category: 'relacionamento', name: 'Inteligência emocional', level: 'intermediario', desc: 'Lide com estresse e desafios profissionais de forma mais equilibrada.', icon: '<path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/>' },
+            { id: 'trabalho-em-equipe', category: 'relacionamento', name: 'Trabalho em equipe', level: 'basico', desc: 'Colabore de forma efetiva, unindo pessoas em torno de um objetivo comum.', icon: '<path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>' , detail: { why: 'Empresas valorizam profissionais que somam com o grupo, não apenas resultados individuais.', how: 'Esteja aberto a ideias diferentes das suas e comunique dificuldades cedo, antes que virem problemas.', tip: 'Pergunte \'como posso ajudar?\' quando perceber um colega sobrecarregado.' }},
+            { id: 'inteligencia-emocional', category: 'relacionamento', name: 'Inteligência emocional', level: 'intermediario', desc: 'Lide com estresse e desafios profissionais de forma mais equilibrada.', icon: '<path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/>' , detail: { why: 'Lidar bem com pressão e emoções evita conflitos desnecessários e melhora suas relações no trabalho.', how: 'Perceba o que sente antes de reagir e busque entender o ponto de vista da outra pessoa.', tip: 'Antes de responder algo no calor do momento, respire e conte até 5.' }},
 
-            { id: 'curriculo', category: 'carreira', name: 'Currículo', level: 'basico', desc: 'Construa um currículo claro, objetivo e alinhado ao mercado.', icon: '<path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>' },
-            { id: 'entrevistas', category: 'carreira', name: 'Entrevistas', level: 'intermediario', desc: 'Prepare-se para responder com confiança nos processos seletivos.', icon: '<path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/>' },
-            { id: 'linkedin', category: 'carreira', name: 'LinkedIn', level: 'basico', desc: 'Fortaleça seu perfil e sua presença profissional online.', icon: '<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>' },
-            { id: 'networking', category: 'carreira', name: 'Networking', level: 'intermediario', desc: 'Construa e mantenha relações profissionais relevantes.', icon: '<path fill-rule="evenodd" d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/>' },
-            { id: 'negociacao', category: 'carreira', name: 'Negociação', level: 'avancado', desc: 'Conduza conversas difíceis e chegue a acordos favoráveis para ambas as partes.', icon: '<path fill-rule="evenodd" d="M1 11.5a.5.5 0 0 0 .5.5h11.793l-3.147 3.146a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 11H1.5a.5.5 0 0 0-.5.5m14-7a.5.5 0 0 1-.5.5H2.707l3.147 3.146a.5.5 0 1 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 4H14.5a.5.5 0 0 1 .5.5"/>' },
+            { id: 'curriculo', category: 'carreira', name: 'Currículo', level: 'basico', desc: 'Construa um currículo claro, objetivo e alinhado ao mercado.', icon: '<path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/>' , detail: { why: 'Um currículo claro é muitas vezes o primeiro contato entre você e uma oportunidade — ele precisa comunicar bem em poucos segundos.', how: 'Destaque resultados e responsabilidades reais, e adapte o currículo para cada vaga.', tip: 'Evite textos genéricos demais; seja específico sobre o que você fez.' }},
+            { id: 'entrevistas', category: 'carreira', name: 'Entrevistas', level: 'intermediario', desc: 'Prepare-se para responder com confiança nos processos seletivos.', icon: '<path fill-rule="evenodd" d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/>' , detail: { why: 'Uma boa entrevista mostra não só sua experiência, mas como você pensa e se comunica sob pressão.', how: 'Treine respostas para perguntas comuns e prepare exemplos reais de situações que viveu.', tip: 'Chegue com 2 ou 3 perguntas prontas para fazer ao entrevistador.' }},
+            { id: 'linkedin', category: 'carreira', name: 'LinkedIn', level: 'basico', desc: 'Fortaleça seu perfil e sua presença profissional online.', icon: '<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>' , detail: { why: 'Um perfil profissional bem cuidado aumenta suas chances de ser encontrado por recrutadores.', how: 'Mantenha experiências atualizadas e escreva um resumo claro sobre o que você busca.', tip: 'Interaja com publicações da sua área — isso aumenta sua visibilidade.' }},
+            { id: 'networking', category: 'carreira', name: 'Networking', level: 'intermediario', desc: 'Construa e mantenha relações profissionais relevantes.', icon: '<path fill-rule="evenodd" d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/>' , detail: { why: 'Muitas oportunidades surgem por indicação ou conexão, não apenas por candidaturas formais.', how: 'Mantenha contato genuíno com colegas e ex-colegas, sem esperar retorno imediato.', tip: 'Comece pequeno: reconecte com uma pessoa por semana.' }},
+            { id: 'negociacao', category: 'carreira', name: 'Negociação', level: 'avancado', desc: 'Conduza conversas difíceis e chegue a acordos favoráveis para ambas as partes.', icon: '<path fill-rule="evenodd" d="M1 11.5a.5.5 0 0 0 .5.5h11.793l-3.147 3.146a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 11H1.5a.5.5 0 0 0-.5.5m14-7a.5.5 0 0 1-.5.5H2.707l3.147 3.146a.5.5 0 1 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 4H14.5a.5.5 0 0 1 .5.5"/>' , detail: { why: 'Saber negociar ajuda tanto em propostas de trabalho quanto em decisões do dia a dia com colegas e fornecedores.', how: 'Prepare-se com dados antes de negociar e escute mais do que fale no início da conversa.', tip: 'Nunca aceite ou recuse uma proposta importante na hora; peça um tempo para pensar.' }},
 
-            { id: 'ferramentas-digitais', category: 'tecnologia', name: 'Ferramentas digitais', level: 'basico', desc: 'Domine ferramentas essenciais para o dia a dia profissional.', icon: '<path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"/>' },
-            { id: 'organizacao-de-arquivos', category: 'tecnologia', name: 'Organização de arquivos', level: 'basico', desc: 'Mantenha documentos e informações organizados e acessíveis.', icon: '<path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5zM2.5 3a.5.5 0 0 0-.5.5V6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3zM14 7H2v5.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5z"/>' },
-            { id: 'seguranca-digital', category: 'tecnologia', name: 'Segurança digital', level: 'intermediario', desc: 'Proteja seus dados e informações no ambiente digital.', icon: '<path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.914V9.5a.5.5 0 0 1-1 0V7.914A1.5 1.5 0 0 1 8 5"/>' },
-            { id: 'programacao', category: 'tecnologia', name: 'Programação', level: 'avancado', desc: 'Compreenda lógica de programação e ferramentas de desenvolvimento.', icon: '<path fill-rule="evenodd" d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/>' },
-            { id: 'design', category: 'tecnologia', name: 'Design', level: 'intermediario', desc: 'Aplique princípios visuais para comunicar ideias de forma clara e atraente.', icon: '<path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"/>' }
+            { id: 'ferramentas-digitais', category: 'tecnologia', name: 'Ferramentas digitais', level: 'basico', desc: 'Domine ferramentas essenciais para o dia a dia profissional.', icon: '<path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5"/>' , detail: { why: 'Dominar as ferramentas do dia a dia aumenta sua produtividade e reduz erros no trabalho.', how: 'Explore atalhos e funções básicas das ferramentas que já usa antes de aprender novas.', tip: 'Reserve 15 minutos por semana para aprender um recurso novo de uma ferramenta que já usa.' }},
+            { id: 'organizacao-de-arquivos', category: 'tecnologia', name: 'Organização de arquivos', level: 'basico', desc: 'Mantenha documentos e informações organizados e acessíveis.', icon: '<path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5zM2.5 3a.5.5 0 0 0-.5.5V6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3zM14 7H2v5.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5z"/>' , detail: { why: 'Arquivos bem organizados economizam tempo e evitam perda de informações importantes.', how: 'Crie uma estrutura simples de pastas e nomeie arquivos de forma padronizada.', tip: 'Revise e limpe suas pastas periodicamente, não deixe acumular.' }},
+            { id: 'seguranca-digital', category: 'tecnologia', name: 'Segurança digital', level: 'intermediario', desc: 'Proteja seus dados e informações no ambiente digital.', icon: '<path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.914V9.5a.5.5 0 0 1-1 0V7.914A1.5 1.5 0 0 1 8 5"/>' , detail: { why: 'Proteger seus dados evita prejuízos pessoais e profissionais, especialmente em ambientes de trabalho remoto.', how: 'Use senhas diferentes para cada serviço e ative a autenticação em duas etapas sempre que possível.', tip: 'Desconfie de links e anexos inesperados, mesmo de contatos conhecidos.' }},
+            { id: 'programacao', category: 'tecnologia', name: 'Programação', level: 'avancado', desc: 'Compreenda lógica de programação e ferramentas de desenvolvimento.', icon: '<path fill-rule="evenodd" d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/>' , detail: { why: 'Entender lógica de programação abre portas em áreas de tecnologia e ajuda a automatizar tarefas repetitivas.', how: 'Comece com pequenos projetos práticos em vez de tentar aprender toda a teoria de uma vez.', tip: 'Pratique um pouco todos os dias — consistência importa mais que sessões longas e raras.' }},
+            { id: 'design', category: 'tecnologia', name: 'Design', level: 'intermediario', desc: 'Aplique princípios visuais para comunicar ideias de forma clara e atraente.', icon: '<path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"/>', detail: { why: 'Boas escolhas visuais ajudam suas ideias a serem compreendidas e lembradas com mais facilidade.', how: 'Estude princípios básicos como hierarquia, espaçamento e contraste antes de partir para ferramentas.', tip: 'Observe designs que você admira e tente entender por que eles funcionam.' } }
         ];
 
         const LEVEL_LABELS = { basico: 'Básico', intermediario: 'Intermediário', avancado: 'Avançado' };
@@ -2922,6 +2983,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="habilidades-card-icon"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">${skill.icon}</svg></div>
                             <h3>${skill.name}</h3>
                             <p class="habilidades-card-desc">${skill.desc}</p>
+                            ${skill.detail ? `<button type="button" class="habilidades-card-link" data-detail-id="${skill.id}"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 1 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> Saiba mais</button>` : ''}
                             <span class="habilidades-card-level ${skill.level}">${LEVEL_LABELS[skill.level]}</span>
                             <button type="button" class="habilidades-card-btn${isAdded ? ' added' : ''}" data-skill-id="${skill.id}">
                                 ${isAdded
@@ -2936,6 +2998,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         skillCategoryGrids.forEach(grid => {
             grid.addEventListener('click', (e) => {
+                const detailBtn = e.target.closest('.habilidades-card-link');
+                if (detailBtn) {
+                    openSkillDetailModal(detailBtn.getAttribute('data-detail-id'));
+                    return;
+                }
                 const btn = e.target.closest('.habilidades-card-btn');
                 if (!btn) return;
                 const skillId = btn.getAttribute('data-skill-id');
@@ -2951,6 +3018,72 @@ document.addEventListener('DOMContentLoaded', () => {
                 updatePlanSummary();
             });
         });
+
+        function createSkillDetailModalDOM() {
+            if (document.getElementById('skillDetailOverlay')) return;
+            const overlay = document.createElement('div');
+            overlay.id = 'skillDetailOverlay';
+            overlay.className = 'job-modal-overlay hidden';
+            overlay.innerHTML = `
+                <div class="job-modal-card skill-detail-card">
+                    <button type="button" class="job-modal-close" id="skillDetailCloseBtn" aria-label="Fechar modal">&times;</button>
+                    <div class="skill-detail-header">
+                        <div class="skill-detail-icon" id="skillDetailIcon"></div>
+                        <div class="skill-detail-title-group">
+                            <h2 id="skillDetailTitle">Competência</h2>
+                            <span class="habilidades-card-level" id="skillDetailLevel"></span>
+                        </div>
+                    </div>
+                    <div class="skill-detail-body">
+                        <div class="skill-detail-section">
+                            <h4>O que é</h4>
+                            <p id="skillDetailWhat"></p>
+                        </div>
+                        <div class="skill-detail-section">
+                            <h4>Por que é importante</h4>
+                            <p id="skillDetailWhy"></p>
+                        </div>
+                        <div class="skill-detail-section">
+                            <h4>Como desenvolver</h4>
+                            <p id="skillDetailHow"></p>
+                        </div>
+                        <div class="skill-detail-section tip">
+                            <h4><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/></svg> Dica prática</h4>
+                            <p id="skillDetailTip"></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSkillDetailModal(); });
+            document.getElementById('skillDetailCloseBtn').addEventListener('click', closeSkillDetailModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeSkillDetailModal();
+            });
+        }
+
+        function closeSkillDetailModal() {
+            const overlay = document.getElementById('skillDetailOverlay');
+            if (overlay) { overlay.classList.add('hidden'); document.body.style.overflow = ''; }
+        }
+
+        function openSkillDetailModal(skillId) {
+            const skill = SKILL_CATALOG.find(s => s.id === skillId);
+            if (!skill || !skill.detail) return;
+            createSkillDetailModalDOM();
+            document.getElementById('skillDetailIcon').innerHTML = `<svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">${skill.icon}</svg>`;
+            document.getElementById('skillDetailTitle').textContent = skill.name;
+            const levelEl = document.getElementById('skillDetailLevel');
+            levelEl.textContent = LEVEL_LABELS[skill.level];
+            levelEl.className = `habilidades-card-level ${skill.level}`;
+            document.getElementById('skillDetailWhat').textContent = skill.desc;
+            document.getElementById('skillDetailWhy').textContent = skill.detail.why;
+            document.getElementById('skillDetailHow').textContent = skill.detail.how;
+            document.getElementById('skillDetailTip').textContent = skill.detail.tip;
+            const overlay = document.getElementById('skillDetailOverlay');
+            overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
 
         renderSkillProgress();
         renderSkillCatalog();

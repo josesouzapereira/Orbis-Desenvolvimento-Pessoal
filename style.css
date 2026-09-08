@@ -1543,31 +1543,32 @@ body.dark-mode .about-img { filter: brightness(0) invert(1); }
     font-size: 0.8rem;
 }
 
-/* Botão Topo */
+/* Botão Topo — agrupado na mesma coluna do widget de Acessibilidade/VLibras,
+   sempre logo abaixo deles, com espaçamento consistente entre os três. */
 #btnTopo {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 50px;
-    height: 50px;
+    top: calc(50% + 128px);
+    right: 14px;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: var(--primary-dark);
     color: #fff;
-    border: 1px solid var(--border-soft);
-    font-size: 1.25rem;
-    font-weight: 700;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
     line-height: 1;
     cursor: pointer;
-    box-shadow: var(--shadow-soft);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 0;
-    z-index: 999;
-    transition: var(--transition-default);
+    z-index: 1998;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
+#btnTopo svg { width: 24px; height: 24px; display: block; }
 #btnTopo:hover {
-    transform: translateY(-3px);
+    transform: translateY(-50%) scale(1.08);
     background: #0ea5e9;
 }
 #btnTopo:focus-visible {
@@ -2104,7 +2105,8 @@ body.dark-mode .chat-input-area button:hover { color: #7dd3fc; }
     .form-row { flex-direction: column; gap: 1.25rem; }
     
     .chatbot-wrapper { bottom: 15px; left: 15px; }
-    #btnTopo { bottom: 15px; right: 15px; }
+    /* Tamanho final e alinhamento do botão de topo em telas pequenas fica
+       definido junto com Acessibilidade/VLibras (ver @media 680px abaixo). */
     .chat-window { width: 320px; height: 400px; }
     
     .hero-buttons .btn { 
@@ -2274,6 +2276,38 @@ body.dark-mode .pwd-segment { background: #334155; }
     .auth-success-actions { flex-direction: column; }
 }
 
+/* Botão "Voltar" reutilizável no início do conteúdo principal */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--border-radius-btn);
+    border: 1.5px solid var(--border-soft);
+    background: var(--white);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition-default);
+}
+.btn-back svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.2s ease; }
+.btn-back:hover { background: var(--surface-muted); border-color: var(--primary-accent); color: var(--primary-accent); }
+.btn-back:hover svg { transform: translateX(-3px); }
+.btn-back:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); }
+body.dark-mode .btn-back { background: #1e293b; border-color: #334155; color: #f8fafc; }
+body.dark-mode .btn-back:hover { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+
+.dash-header .btn-back { margin-bottom: 0; margin-right: auto; }
+@media (max-width: 640px) {
+    .dash-header { flex-wrap: wrap; gap: 0.75rem; }
+    .dash-header .btn-back { order: -1; width: 100%; margin-right: 0; }
+}
+
 /* Botão flutuante de voltar apenas para a página isolada */
 .btn-back-floating {
     position: absolute; top: 20px; left: 20px; z-index: 10;
@@ -2302,7 +2336,7 @@ body.dark-mode .dash-footer { border-color: rgba(255,255,255,0.05); }
 
 .dash-main { flex: 1; display: flex; flex-direction: column; padding: 2.5rem 4rem; max-width: 1200px; width: 100%; margin: 0 auto; overflow-y: auto; }
 
-.page-main { padding: 7rem 1.5rem 3rem; min-height: calc(100vh - 80px); }
+.page-main { padding: 7rem 1.5rem 3rem; min-height: calc(100vh - 80px); align-items: stretch; gap: 2rem; width: 100%; box-sizing: border-box; }
 
 @media (max-width: 520px) {
     .page-main { padding: 6rem 1rem 2.5rem; }
@@ -2335,13 +2369,58 @@ body.dark-mode .job-filter-field { color: #f8fafc; }
 body.dark-mode .job-filter-field input, body.dark-mode .job-filter-field select, body.dark-mode .job-empty-state { background: #0f172a; border-color: #475569; color: #e2e8f0; }
 body.dark-mode .job-empty-state strong { color: #f8fafc; }
 .companies-job-list .vaga-card { min-width: 0; overflow: hidden; }
-.companies-job-list .vaga-actions { display: flex; align-self: stretch; width: 100%; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
-.companies-job-list .vaga-actions .btn { box-sizing: border-box; width: calc(50% - 0.25rem); min-width: 0; white-space: nowrap; }
+.companies-job-list .vaga-actions { display: flex; align-items: stretch; align-self: stretch; width: 100%; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
+.companies-job-list .vaga-actions .btn {
+    box-sizing: border-box;
+    width: calc(50% - 0.25rem);
+    min-width: 0;
+    padding: 0.65rem 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+}
 
 @media (max-width: 420px) {
     .companies-job-list .vaga-actions { flex-direction: column; }
     .companies-job-list .vaga-actions .btn { width: 100%; }
 }
+
+/* Transição visual entre "Empresas disponíveis" e "Vagas encontradas" */
+.companies-directory-section.hidden,
+.job-results-section.hidden { display: none; }
+
+.job-results-section { max-width: 1040px; margin: 0 auto; }
+.job-results-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+.job-results-header h2 { color: var(--primary-dark); font-size: 1.4rem; font-weight: 800; margin: 0; }
+body.dark-mode .job-results-header h2 { color: #f8fafc; }
+body.dark-mode .job-results-header { border-color: rgba(255,255,255,0.08); }
+.job-results-header .job-results-count { margin: 0; }
+.job-results-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--primary-accent);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+.job-results-back:hover { text-decoration: underline; }
+.job-results-back svg { width: 14px; height: 14px; }
 
 @media (max-width: 900px) {
     .job-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2352,6 +2431,89 @@ body.dark-mode .job-empty-state strong { color: #f8fafc; }
     .companies-page { padding-right: 1rem; padding-left: 1rem; }
     .job-filters { grid-template-columns: 1fr; }
     .job-filters > .btn { grid-column: auto; }
+}
+
+/* --- Página de Detalhes da Vaga --- */
+.job-detail-wrapper { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+
+.job-detail-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 2rem;
+}
+.job-detail-logo {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    border: 1px solid var(--border-soft);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--primary-accent);
+}
+.job-detail-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.job-detail-heading { min-width: 0; }
+.job-detail-heading h1 { font-size: 1.8rem; margin: 0.6rem 0 0.35rem; color: var(--primary-dark); }
+body.dark-mode .job-detail-heading h1 { color: #f8fafc; }
+.job-detail-company-name { font-size: 1.05rem; font-weight: 700; color: var(--primary-accent); margin: 0 0 0.85rem; }
+.job-detail-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.job-detail-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: start; }
+
+.job-detail-content { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+.job-detail-section {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 1.75rem 2rem;
+}
+.job-detail-section h3 { color: var(--primary-dark); font-size: 1.15rem; margin: 0 0 1rem; font-weight: 800; }
+body.dark-mode .job-detail-section h3 { color: #f8fafc; }
+.job-detail-section p { color: var(--text-regular); line-height: 1.7; margin: 0; }
+.job-detail-section ul { padding-left: 1.25rem; display: grid; gap: 0.6rem; margin: 0; color: var(--text-regular); line-height: 1.5; }
+.job-detail-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.job-detail-sidebar-card {
+    position: sticky;
+    top: 6.5rem;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.job-detail-apply-btn { width: 100%; padding: 0.95rem 1.5rem; font-size: 1.02rem; }
+.job-detail-summary-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.job-detail-summary-list li { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9rem; color: var(--text-regular); }
+.job-detail-summary-list li strong { color: var(--primary-dark); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 800; }
+body.dark-mode .job-detail-summary-list li strong { color: #f8fafc; }
+
+body.dark-mode .job-detail-header,
+body.dark-mode .job-detail-section,
+body.dark-mode .job-detail-sidebar-card { background: #1e293b; border-color: rgba(255,255,255,0.08); }
+body.dark-mode .job-detail-logo { background: #0f172a; border-color: #334155; }
+
+@media (max-width: 860px) {
+    .job-detail-layout { grid-template-columns: 1fr; }
+    .job-detail-sidebar-card { position: static; }
+}
+@media (max-width: 640px) {
+    .job-detail-header { flex-direction: column; padding: 1.5rem; }
+    .job-detail-section { padding: 1.5rem; }
 }
 
 /* Seção "Empresas" (diretório) */
@@ -2700,11 +2862,11 @@ body.dark-mode .error-quote { background: #1e293b; }
     will-change: transform;
 }
 
-/* Cada slide / card — Proporção equilibrada (largura ≈ altura) */
+/* Cada slide / card — altura mínima consistente para todos os cards da leva atual */
 .orbis-slide {
     flex: 0 0 calc(33.333% - 0.85rem);
     min-width: 0;
-    min-height: 290px;
+    min-height: 365px;
     background: var(--surface-elevated, #ffffff);
     border-radius: 14px;
     border: 1px solid rgba(15, 23, 42, 0.09);
@@ -2732,11 +2894,24 @@ body.dark-mode .error-quote { background: #1e293b; }
 
 .company-brand {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 2px;
     min-width: 0;
     flex: 1;
 }
+
+.company-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.company-location svg { flex-shrink: 0; color: var(--primary-accent); }
 
 .company-logo-badge {
     width: 38px;
@@ -2844,9 +3019,12 @@ body.dark-mode .error-quote { background: #1e293b; }
     color: var(--primary-dark);
     margin: 0;
     line-height: 1.3;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: calc(1.3em * 3);
+    word-break: break-word;
 }
 
 .slide-desc {
@@ -3087,6 +3265,13 @@ body.dark-mode .slide-cta-btn:hover {
         width: 290px;
         max-width: calc(100vw - 60px);
     }
+    #btnTopo {
+        top: calc(50% + 118px);
+        right: 10px;
+        width: 44px;
+        height: 44px;
+    }
+    #btnTopo svg { width: 21px; height: 21px; }
 }
 
 /* ==========================================================================
@@ -6227,6 +6412,53 @@ body.dark-mode .orientacao-chip.selected {
 .habilidades-card-level.basico { background: #f0fdf4; color: #16a34a; border: 1px solid #dcfce7; }
 .habilidades-card-level.intermediario { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; }
 .habilidades-card-level.avancado { background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; }
+
+.habilidades-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: -0.4rem 0 0.85rem;
+    color: var(--primary-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.habilidades-card-link:hover { text-decoration: underline; }
+
+/* Modal de detalhe de competência (reaproveita a base visual do job-modal) */
+.skill-detail-card {
+    max-width: 520px;
+}
+.skill-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.75rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+.skill-detail-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-accent);
+    color: var(--primary-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.skill-detail-title-group h2 { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); margin: 0 0 0.3rem; }
+body.dark-mode .skill-detail-title-group h2 { color: #f8fafc; }
+.skill-detail-body { padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; max-height: 60vh; overflow-y: auto; }
+.skill-detail-section h4 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 0.5rem; }
+body.dark-mode .skill-detail-section h4 { color: #f8fafc; }
+.skill-detail-section p { margin: 0; color: var(--text-regular); line-height: 1.6; font-size: 0.94rem; }
+.skill-detail-section.tip { background: rgba(2, 132, 199, 0.06); border: 1px solid rgba(2, 132, 199, 0.15); border-radius: 12px; padding: 1rem 1.25rem; }
+body.dark-mode .skill-detail-section.tip { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.2); }
 
 .habilidades-card-btn {
     width: 100%;
