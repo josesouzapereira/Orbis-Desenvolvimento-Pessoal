@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu currículo | Orbis</title>
+    <meta name="description" content="Currículo gerado a partir do perfil Orbis.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Meu currículo | Orbis">
+    <meta property="og:description" content="Currículo gerado a partir do perfil Orbis.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="curriculo">
+    <div id="site-header"></div>
+
+    <main>
+        <div class="container dash-layout">
+            <nav class="card dash-nav" id="dashNav" aria-label="Área do candidato"></nav>
+            <div>
+                <div class="dash-title no-print"><div><h1>Gerar currículo</h1><p>Seu currículo é montado automaticamente com os dados do perfil.</p></div>
+                    <div class="flex gap-2 wrap"><a href="perfil.html" class="btn btn-outline"><span data-icon="edit"></span>Editar perfil</a><button class="btn" id="printBtn"><span data-icon="printer"></span>Imprimir / salvar PDF</button></div></div>
+                <div class="alert mb-3 no-print"><span data-icon="info"></span><p>Na janela de impressão, escolha <strong>“Salvar como PDF”</strong> como destino para baixar o arquivo.</p></div>
+                <article class="card cv-sheet" id="cv"></article>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/curriculo.js"></script>
+</body>
+</html>

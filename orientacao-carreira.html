@@ -1,363 +1,55 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orientação de Carreira | Orbis</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Orientação de carreira — diagnóstico gratuito | Orbis</title>
+    <meta name="description" content="Faça o diagnóstico de carreira da Orbis e receba recomendações de áreas, vagas e próximos passos.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Orientação de carreira — diagnóstico gratuito | Orbis">
+    <meta property="og:description" content="Faça o diagnóstico de carreira da Orbis e receba recomendações de áreas, vagas e próximos passos.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
 </head>
-<body>
-    <!-- Decorações de Fundo -->
-    <div class="decoration dec-top-left" aria-hidden="true"></div>
-    <div class="decoration dec-bottom-right" aria-hidden="true"></div>
+<body data-page="orientacao">
+    <div id="site-header"></div>
 
-    <!-- Cabeçalho / Navbar Global -->
-    <header class="header">
-        <div class="logo">
-            <a href="index.html" class="logo-link" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit;">
-                <img src="orbis-jellyfish.png" alt="Orbis Logo" class="logo-icon" id="logo-evolutiva">
-                <span class="logo-text">ORBIS DESENVOLVIMENTO PROFISSIONAL</span>
-            </a>
-            <div class="header-controls">
-                <div class="notification-wrapper">
-                    <button id="btnNotification" class="theme-btn" aria-label="Notificações">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z"/></svg>
-                        <span id="notificationBadge" class="notification-badge hidden">0</span>
-                    </button>
-                    <div id="notificationMenu" class="notification-menu">
-                        <div class="notification-header">
-                            <h4>Notificações</h4>
-                            <button id="btnMarkAllRead" class="btn-mark-all">Marcar todas como lidas</button>
-                        </div>
-                        <div id="notificationList" class="notification-list"></div>
-                    </div>
-                </div>
-                <button id="dark-mode-toggle" class="theme-btn" aria-label="Alternar tema">
-                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
-                    <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
-                </button>
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <nav aria-label="Trilha de navegação"><ol class="breadcrumb"><li><a href="index.html">Início</a></li><li>Desenvolvimento</li><li aria-current="page">Orientação de carreira</li></ol></nav>
+                <span class="eyebrow">Área de orientação</span>
+                <h1>Orientação de carreira</h1>
+                <p class="lead">Encontre clareza para seus próximos passos. Responda ao diagnóstico em cerca de 2 minutos e receba um plano personalizado.</p>
             </div>
-        </div>
-        <nav class="navigation" id="navMenu">
-            <a href="index.html">Início</a>
-            <a href="sobre.html">Sobre Nós</a>
-            <a href="empresas.html">Empresas</a>
-            <a href="index.html#vagas">Vagas</a>
-            <a href="desenvolvimento-habilidades.html" class="active">Capacitação</a>
-            <span class="nav-separator">|</span>
-            <a href="cadastro.html" id="btnOpenCadastro" class="btn btn-dark">Cadastre-se</a>
-            <div class="user-profile-menu hidden" id="userProfileMenu">
-                <div class="avatar-trigger" id="avatarTrigger" aria-label="Menu do Usuário">
-                    <div class="avatar-circle" id="userAvatar"></div>
-                    <span class="user-name" id="userNameDisplay">Usuário</span>
-                </div>
-                <div class="profile-dropdown" id="profileDropdown">
-                    <a href="perfil.html">Meu Perfil</a>
-                    <a href="candidaturas.html">Minhas Candidaturas</a>
-                    <a href="configuracoes.html">Configurações</a>
-                    <a href="#" id="btnLogout" class="text-danger">Sair</a>
-                </div>
-            </div>
-        </nav>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-    </header>
-
-    <main class="orientacao-main">
-        <button type="button" class="btn-back" style="margin: 1.5rem 0 0 1.5rem;">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
-            Voltar
-        </button>
-
-        <!-- HERO -->
-        <section class="orientacao-hero">
-            <div class="orientacao-hero-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/><path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z"/></svg>
-            </div>
-            <span class="orientacao-eyebrow">ÁREA DE ORIENTAÇÃO</span>
-            <h1 class="reveal">Orientação de Carreira</h1>
-            <p class="orientacao-subtitle reveal">Encontre clareza para seus próximos passos profissionais.</p>
         </section>
-
-        <div class="orientacao-container">
-
-            <!-- 1. DIAGNÓSTICO PROFISSIONAL -->
-            <section class="orientacao-card reveal" id="diagnosisSection">
-                <div class="orientacao-card-header">
-                    <span class="orientacao-step-tag">1</span>
-                    <div>
-                        <h2>Diagnóstico profissional</h2>
-                        <p>Responda algumas perguntas para entendermos melhor o seu momento de carreira.</p>
-                    </div>
-                </div>
-
-                <form id="careerDiagnosisForm" class="orientacao-form" novalidate>
-                    <div class="orientacao-form-grid">
-                        <div class="orientacao-field">
-                            <label for="diagExperience">Qual o seu nível de experiência?</label>
-                            <select id="diagExperience" required>
-                                <option value="">Selecione uma opção</option>
-                                <option value="Sem experiência profissional">Sem experiência profissional</option>
-                                <option value="Estagiário(a)">Estagiário(a)</option>
-                                <option value="Júnior">Júnior</option>
-                                <option value="Pleno">Pleno</option>
-                                <option value="Sênior">Sênior</option>
-                            </select>
-                        </div>
-
-                        <div class="orientacao-field">
-                            <label for="diagArea">Qual área deseja seguir?</label>
-                            <select id="diagArea" required>
-                                <option value="">Selecione uma opção</option>
-                                <option>Administrativo</option>
-                                <option>Comercial e Vendas</option>
-                                <option>Tecnologia</option>
-                                <option>Produção e Operações</option>
-                                <option>Atendimento ao Cliente</option>
-                                <option>Recursos Humanos</option>
-                                <option>Outra área</option>
-                            </select>
-                        </div>
-
-                        <div class="orientacao-field">
-                            <label for="diagFirstJob">Está procurando o primeiro emprego?</label>
-                            <select id="diagFirstJob" required>
-                                <option value="">Selecione uma opção</option>
-                                <option value="Sim">Sim</option>
-                                <option value="Não">Não</option>
-                            </select>
-                        </div>
-
-                        <div class="orientacao-field">
-                            <label for="diagRecolocacao">Está buscando recolocação?</label>
-                            <select id="diagRecolocacao" required>
-                                <option value="">Selecione uma opção</option>
-                                <option value="Sim">Sim</option>
-                                <option value="Não">Não</option>
-                            </select>
-                        </div>
-
-                        <div class="orientacao-field">
-                            <label for="diagMudanca">Quer mudar de carreira?</label>
-                            <select id="diagMudanca" required>
-                                <option value="">Selecione uma opção</option>
-                                <option value="Sim">Sim</option>
-                                <option value="Não">Não</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="orientacao-field-group">
-                        <span class="orientacao-field-label">Quais áreas despertam seu interesse? <em>(selecione quantas quiser)</em></span>
-                        <div class="orientacao-chip-select" id="diagInterests" data-min="1">
-                            <button type="button" class="orientacao-chip" data-value="Tecnologia">Tecnologia</button>
-                            <button type="button" class="orientacao-chip" data-value="Administrativo">Administrativo</button>
-                            <button type="button" class="orientacao-chip" data-value="Comercial e Vendas">Comercial e Vendas</button>
-                            <button type="button" class="orientacao-chip" data-value="Atendimento ao Cliente">Atendimento ao Cliente</button>
-                            <button type="button" class="orientacao-chip" data-value="Produção e Operações">Produção e Operações</button>
-                            <button type="button" class="orientacao-chip" data-value="Recursos Humanos">Recursos Humanos</button>
-                        </div>
-                    </div>
-
-                    <!-- 2. OBJETIVOS PROFISSIONAIS -->
-                    <div class="orientacao-field-group" id="objectivesGroup">
-                        <div class="orientacao-subsection-header">
-                            <span class="orientacao-step-tag small">2</span>
-                            <span class="orientacao-field-label">Objetivos profissionais <em>— selecione quantos quiser</em></span>
-                        </div>
-                        <div class="orientacao-chip-select" id="diagObjectives" data-min="1">
-                            <button type="button" class="orientacao-chip" data-value="Primeiro emprego">Primeiro emprego</button>
-                            <button type="button" class="orientacao-chip" data-value="Recolocação">Recolocação</button>
-                            <button type="button" class="orientacao-chip" data-value="Mudança de carreira">Mudança de carreira</button>
-                            <button type="button" class="orientacao-chip" data-value="Crescimento profissional">Crescimento profissional</button>
-                            <button type="button" class="orientacao-chip" data-value="Estágio">Estágio</button>
-                            <button type="button" class="orientacao-chip" data-value="Desenvolvimento de habilidades">Desenvolvimento de habilidades</button>
-                            <button type="button" class="orientacao-chip" data-value="Preparação para entrevistas">Preparação para entrevistas</button>
-                        </div>
-                    </div>
-
-                    <p class="orientacao-form-hint" id="diagFormHint" role="alert" aria-live="polite"></p>
-
-                    <div class="orientacao-form-actions">
-                        <button type="submit" class="btn btn-primary">Gerar meu diagnóstico</button>
-                        <button type="button" id="btnResetDiagnosis" class="btn btn-outline-alt hidden">Refazer diagnóstico</button>
-                    </div>
-                </form>
-            </section>
-
-            <!-- RESUMO VISUAL DO PERFIL -->
-            <section class="orientacao-card orientacao-summary-card hidden reveal" id="profileSummarySection">
-                <div class="orientacao-card-header">
-                    <span class="orientacao-step-tag alt"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/><path d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z"/></svg></span>
-                    <div>
-                        <h2>Resumo do seu perfil</h2>
-                        <p>Este é um retrato rápido de onde você está agora.</p>
-                    </div>
-                </div>
-                <div class="orientacao-summary-grid" id="profileSummaryGrid"></div>
-            </section>
-
-            <!-- 3. PLANO DE DESENVOLVIMENTO -->
-            <section class="orientacao-card orientacao-nextstep-card hidden reveal" id="nextStepSection">
-                <div class="orientacao-card-header">
-                    <span class="orientacao-step-tag alt"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/></svg></span>
-                    <div>
-                        <h2>Seu próximo passo</h2>
-                        <p>Sugestões de foco com base nas respostas do seu diagnóstico.</p>
-                    </div>
-                </div>
-                <p class="orientacao-nextstep-text" id="nextStepText"></p>
-                <div class="orientacao-tag-list" id="nextStepTags"></div>
-            </section>
-
-            <!-- 4. CHECKLIST PROFISSIONAL -->
-            <section class="orientacao-card reveal">
-                <div class="orientacao-card-header">
-                    <span class="orientacao-step-tag alt"><svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/></svg></span>
-                    <div>
-                        <h2>Checklist profissional</h2>
-                        <p>Marque os itens conforme for avançando na sua preparação.</p>
-                    </div>
-                </div>
-
-                <ul class="orientacao-checklist" id="careerChecklist">
-                    <li class="orientacao-checklist-item">
-                        <label>
-                            <input type="checkbox" data-item="curriculo">
-                            <span class="orientacao-checklist-box" aria-hidden="true"></span>
-                            <span class="orientacao-checklist-label">Atualizar currículo</span>
-                        </label>
-                    </li>
-                    <li class="orientacao-checklist-item">
-                        <label>
-                            <input type="checkbox" data-item="perfil">
-                            <span class="orientacao-checklist-box" aria-hidden="true"></span>
-                            <span class="orientacao-checklist-label">Completar perfil</span>
-                        </label>
-                    </li>
-                    <li class="orientacao-checklist-item">
-                        <label>
-                            <input type="checkbox" data-item="competencias">
-                            <span class="orientacao-checklist-box" aria-hidden="true"></span>
-                            <span class="orientacao-checklist-label">Identificar competências</span>
-                        </label>
-                    </li>
-                    <li class="orientacao-checklist-item">
-                        <label>
-                            <input type="checkbox" data-item="objetivo">
-                            <span class="orientacao-checklist-box" aria-hidden="true"></span>
-                            <span class="orientacao-checklist-label">Definir objetivo profissional</span>
-                        </label>
-                    </li>
-                    <li class="orientacao-checklist-item">
-                        <label>
-                            <input type="checkbox" data-item="entrevistas">
-                            <span class="orientacao-checklist-box" aria-hidden="true"></span>
-                            <span class="orientacao-checklist-label">Preparar-se para entrevistas</span>
-                        </label>
-                    </li>
-                    <li class="orientacao-checklist-item">
-                        <label>
-                            <input type="checkbox" data-item="oportunidades">
-                            <span class="orientacao-checklist-box" aria-hidden="true"></span>
-                            <span class="orientacao-checklist-label">Explorar oportunidades</span>
-                        </label>
-                    </li>
-                </ul>
-
-                <div class="orientacao-checklist-progress">
-                    <div class="orientacao-checklist-bar"><div class="orientacao-checklist-bar-fill" id="checklistBarFill" style="width:0%;"></div></div>
-                    <span id="checklistProgressText">0 de 6 itens concluídos</span>
-                </div>
-            </section>
-
-            <!-- 5. CTA -->
-            <section class="orientacao-cta reveal">
-                <h2>Já sabe o que precisa fazer?</h2>
-                <p>Explore as oportunidades disponíveis na plataforma e coloque seu plano em prática.</p>
-                <a href="empresas.html" class="btn orientacao-cta-btn">
-                    Explorar oportunidades
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
-                </a>
-            </section>
-
-        </div>
+        <section class="section-sm">
+            <div class="container container-md">
+                <div class="card tool-card" id="quiz"></div>
+                <div id="result" hidden></div>
+                <section class="card tool-card mt-3" aria-labelledby="ckTitle">
+                    <div class="card-head"><div><h2 id="ckTitle">Checklist profissional</h2><p class="text-sm text-muted mb-0">Marque os itens conforme avança. Seu progresso fica salvo neste navegador.</p></div><span class="badge badge-primary" id="ckCount">0 de 6</span></div>
+                    <div class="progress mb-2"><span id="ckBar" style="width:0"></span></div>
+                    <ul class="checklist" id="checklist"></ul>
+                </section>
+            </div>
+        </section>
     </main>
 
-    <footer class="footer" style="padding-top: 2rem;">
-        <div class="footer-bottom" style="border-top: none;">
-            <p>© 2026 Orbis Desenvolvimento Profissional. Todos os direitos reservados.</p>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
 
-    <!-- Botão Voltar ao Topo -->
-    <button id="btnTopo" aria-label="Voltar para o topo"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></button>
-
-    <!-- Widget de Acessibilidade Flutuante -->
-    <div class="floating-access-wrapper">
-        <button id="btnAccessibility" class="floating-access-btn" aria-label="Menu de Acessibilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-        </button>
-        <div id="accessibilityMenu" class="floating-access-menu">
-            <div class="access-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessMenu" aria-label="Fechar menu">&times;</button>
-            </div>
-
-            <div class="access-content">
-                <div class="access-group">
-                    <h4>Modo de Visão</h4>
-                    <div class="access-grid">
-                        <button id="btn-mode-normal"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></svg> Padrão</button>
-                        <button id="btn-mode-protanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Protanopia</button>
-                        <button id="btn-mode-deuteranopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Deuteranopia</button>
-                        <button id="btn-mode-tritanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Tritanopia</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Tamanho da Fonte</h4>
-                    <div class="access-flex">
-                        <button id="btnFontDecrease" aria-label="Diminuir Fonte">A-</button>
-                        <button id="btnFontDefault" aria-label="Tamanho Padrão">A</button>
-                        <button id="btnFontIncrease" aria-label="Aumentar Fonte">A+</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Leitura em Voz Alta</h4>
-                    <div class="access-flex">
-                        <button id="btnTtsPlay" title="Ouvir Página"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg></button>
-                        <button id="btnTtsPause" title="Pausar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></button>
-                        <button id="btnTtsResume" title="Continuar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/><path d="M13 4v8h2V4h-2z"/></svg></button>
-                        <button id="btnTtsStop" title="Parar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg></button>
-                    </div>
-                    <div class="tts-settings mt-2">
-                        <label>Velocidade: <select id="ttsRate"><option value="0.7">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label>
-                        <label>Volume: <select id="ttsVolume"><option value="0.3">Baixo</option><option value="0.6">Médio</option><option value="1" selected>Alto</option></select></label>
-                    </div>
-                    <div id="ttsStatus" class="tts-status hidden">Leitura em andamento...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast de Acessibilidade -->
-    <div id="toastNotification" class="toast-notification"></div>
-
-    <!-- VLibras Widget -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div vp></div>
-        </div>
-    </div>
-
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
-    <script src="script.js"></script>
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/orientacao.js"></script>
 </body>
 </html>

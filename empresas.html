@@ -1,198 +1,63 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empresas | Orbis Desenvolvimento</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Empresas contratando em Catanduva e região | Orbis</title>
+    <meta name="description" content="Conheça as empresas de Catanduva e região que anunciam vagas na Orbis: agronegócio, indústria, saúde, varejo, tecnologia e alimentação.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Empresas contratando em Catanduva e região | Orbis">
+    <meta property="og:description" content="Conheça as empresas de Catanduva e região que anunciam vagas na Orbis: agronegócio, indústria, saúde, varejo, tecnologia e alimentação.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
 </head>
-<body>
-    <header class="header">
-        <a class="logo" href="index.html" aria-label="Orbis Desenvolvimento Profissional — Página inicial">
-            <img src="orbis-jellyfish.png" alt="Orbis Logo" class="logo-icon" id="logo-evolutiva">
-            <span class="logo-text">ORBIS DESENVOLVIMENTO PROFISSIONAL</span>
-        </a>
-        <div class="header-controls">
-            <button id="dark-mode-toggle" class="theme-btn" aria-label="Alternar tema">
-                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
-                <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
-            </button>
-        </div>
-        <nav class="navigation" id="navMenu" aria-label="Navegação principal">
-            <a href="index.html">Início</a>
-            <a href="sobre.html">Sobre</a>
-            <a href="empresas.html" class="active" aria-current="page">Empresas</a>
-            <span class="nav-separator">|</span>
-            <a href="cadastro.html" id="btnOpenCadastro" class="btn btn-dark">Cadastre-se</a>
-            <div class="user-profile-menu hidden" id="userProfileMenu">
-                <div class="avatar-trigger" id="avatarTrigger" aria-label="Menu do Usuário">
-                    <div class="avatar-circle" id="userAvatar"></div>
-                    <span class="user-name" id="userNameDisplay">Usuário</span>
-                </div>
-                <div class="profile-dropdown" id="profileDropdown">
-                    <a href="perfil.html">Meu Perfil</a>
-                    <a href="candidaturas.html">Minhas Candidaturas</a>
-                    <a href="configuracoes.html">Configurações</a>
-                    <a href="#" id="btnLogout" class="text-danger">Sair</a>
+<body data-page="empresas">
+    <div id="site-header"></div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <nav aria-label="Trilha de navegação"><ol class="breadcrumb"><li><a href="index.html">Início</a></li><li aria-current="page">Empresas</li></ol></nav>
+                <h1>Empresas que estão contratando</h1>
+                <p class="lead">Conheça as empresas da região, veja avaliações de quem trabalha lá e encontre as vagas abertas em cada uma.</p>
+                <div class="search-top">
+                    <div class="input-icon"><span data-icon="search"></span><label for="cq" class="sr-only">Buscar empresa</label><input class="input" id="cq" type="search" placeholder="Buscar empresa pelo nome" autocomplete="off"></div>
+                    <div class="input-icon" style="flex:0 1 260px"><span data-icon="building"></span><label for="csector" class="sr-only">Setor</label><select class="select" id="csector"><option value="">Todos os setores</option></select></div>
+                    <div style="flex:0 1 220px"><label for="csort" class="sr-only">Ordenar</label><select class="select" id="csort"><option value="jobs">Mais vagas abertas</option><option value="name">Nome (A–Z)</option><option value="rating">Melhor avaliadas</option></select></div>
                 </div>
             </div>
-        </nav>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-    </header>
-
-    <main class="page-main companies-page">
-        <button type="button" class="btn-back">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
-            Voltar
-        </button>
-        <section class="dash-card companies-intro" aria-labelledby="companies-title">
-            <h1 id="companies-title">Encontre sua próxima oportunidade.</h1>
-            <p>Explore empresas e oportunidades alinhadas ao seu perfil profissional.</p>
-
-            <form class="job-filters" id="jobFilters" aria-label="Filtros de vagas">
-                <label class="job-filter-field job-filter-field-search" for="jobSearch">
-                    <span>Pesquisar</span>
-                    <input id="jobSearch" type="search" placeholder="Pesquise por cargo, empresa ou palavra-chave">
-                </label>
-                <label class="job-filter-field" for="jobCompanyFilter">
-                    <span>Empresa</span>
-                    <select id="jobCompanyFilter">
-                        <option value="">Todas as empresas</option>
-                    </select>
-                </label>
-                <label class="job-filter-field" for="jobTitleFilter">
-                    <span>Cargo</span>
-                    <select id="jobTitleFilter">
-                        <option value="">Todos os cargos</option>
-                    </select>
-                </label>
-                <label class="job-filter-field" for="jobAreaFilter">
-                    <span>Área</span>
-                    <select id="jobAreaFilter">
-                        <option value="">Todas as áreas</option>
-                    </select>
-                </label>
-                <label class="job-filter-field" for="jobModalityFilter">
-                    <span>Modalidade</span>
-                    <select id="jobModalityFilter">
-                        <option value="">Todas</option>
-                    </select>
-                </label>
-                <label class="job-filter-field" for="jobLevelFilter">
-                    <span>Nível</span>
-                    <select id="jobLevelFilter">
-                        <option value="">Todos os níveis</option>
-                    </select>
-                </label>
-                <label class="job-filter-field" for="jobLocationFilter">
-                    <span>Localização</span>
-                    <select id="jobLocationFilter">
-                        <option value="">Todas as cidades</option>
-                    </select>
-                </label>
-                <label class="job-filter-field" for="jobSort">
-                    <span>Ordenar</span>
-                    <select id="jobSort">
-                        <option value="default">Mais recentes</option>
-                        <option value="title">Cargo: A–Z</option>
-                        <option value="company">Empresa: A–Z</option>
-                    </select>
-                </label>
-                <button id="clearJobFilters" type="button" class="btn btn-outline-alt">Limpar filtros</button>
-            </form>
         </section>
-
-        <section id="companiesDirectorySection" class="companies-directory-section" aria-labelledby="companies-directory-title">
-            <div class="companies-directory-header">
-                <h2 id="companies-directory-title">Empresas disponíveis</h2>
-                <p>Conheça as empresas de Catanduva e região com oportunidades na Orbis.</p>
+        <section class="section-sm">
+            <div class="container">
+                <div class="chip-select mb-3" id="sectorChips" role="group" aria-label="Filtrar por setor"></div>
+                <p class="text-muted mb-2" id="ccount" aria-live="polite"></p>
+                <div class="grid grid-3" id="companies"></div>
             </div>
-            <div id="companyDirectoryContainer" class="companies-directory-grid"></div>
         </section>
-
-        <section id="jobResultsSection" class="job-results-section hidden" aria-label="Resultado da busca de vagas">
-            <button type="button" class="job-results-back" id="jobResultsBack">
-                <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
-                Ver todas as empresas
-            </button>
-            <div class="job-results-header">
-                <h2>Vagas encontradas</h2>
-                <p id="jobResultsCount" class="job-results-count" aria-live="polite"></p>
+        <section class="section-sm">
+            <div class="container">
+                <div class="cta-band">
+                    <div><h2>Sua empresa ainda não está na Orbis?</h2><p>Anuncie vagas gratuitamente e encontre talentos qualificados de Catanduva e região.</p></div>
+                    <div class="actions"><a href="para-empresas.html" class="btn btn-white btn-lg">Anunciar vagas</a></div>
+                </div>
             </div>
-            <div id="jobListContainer" class="companies-job-list" aria-label="Lista de vagas disponíveis" aria-live="polite"></div>
         </section>
     </main>
 
-    <!-- Botao Voltar ao Topo -->
-    <button id="btnTopo" aria-label="Voltar para o topo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></button>
+    <div id="site-footer"></div>
 
-    <!-- Widget de Acessibilidade Flutuante -->
-    <div class="floating-access-wrapper">
-        <button id="btnAccessibility" class="floating-access-btn" aria-label="Menu de Acessibilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-        </button>
-        <div id="accessibilityMenu" class="floating-access-menu">
-            <div class="access-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessMenu" aria-label="Fechar menu">&times;</button>
-            </div>
-
-            <div class="access-content">
-                <div class="access-group">
-                    <h4>Modo de Visão</h4>
-                    <div class="access-grid">
-                        <button id="btn-mode-normal"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></svg> Padrão</button>
-                        <button id="btn-mode-protanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Protanopia</button>
-                        <button id="btn-mode-deuteranopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Deuteranopia</button>
-                        <button id="btn-mode-tritanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Tritanopia</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Tamanho da Fonte</h4>
-                    <div class="access-flex">
-                        <button id="btnFontDecrease" aria-label="Diminuir Fonte">A-</button>
-                        <button id="btnFontDefault" aria-label="Tamanho Padrão">A</button>
-                        <button id="btnFontIncrease" aria-label="Aumentar Fonte">A+</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Leitura em Voz Alta</h4>
-                    <div class="access-flex">
-                        <button id="btnTtsPlay" title="Ouvir Página"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg></button>
-                        <button id="btnTtsPause" title="Pausar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></button>
-                        <button id="btnTtsResume" title="Continuar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/><path d="M13 4v8h2V4h-2z"/></svg></button>
-                        <button id="btnTtsStop" title="Parar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg></button>
-                    </div>
-                    <div class="tts-settings mt-2">
-                        <label>Velocidade: <select id="ttsRate"><option value="0.7">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label>
-                        <label>Volume: <select id="ttsVolume"><option value="0.3">Baixo</option><option value="0.6">Médio</option><option value="1" selected>Alto</option></select></label>
-                    </div>
-                    <div id="ttsStatus" class="tts-status hidden">Leitura em andamento...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast de Acessibilidade -->
-    <div id="toastNotification" class="toast-notification"></div>
-
-    <!-- VLibras Widget -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div vp></div>
-        </div>
-    </div>
-
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
-    <script src="script.js"></script>
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/empresas.js"></script>
 </body>
 </html>

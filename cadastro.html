@@ -1,381 +1,71 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro | Orbis Desenvolvimento Profissional</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Criar conta grátis | Orbis</title>
+    <meta name="description" content="Crie sua conta gratuita na Orbis e candidate-se às vagas de Catanduva e região.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Criar conta grátis | Orbis">
+    <meta property="og:description" content="Crie sua conta gratuita na Orbis e candidate-se às vagas de Catanduva e região.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- SDKs Oficiais de Autenticação Social -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
-    <script src="auth-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
 </head>
-<body class="cadastro-body">
-
-    <!-- Cabeçalho Corporativo Discreto -->
-    <header class="cadastro-header">
-        <div class="cadastro-header-container">
-            <div class="cadastro-header-left">
-                <a href="index.html" class="cadastro-brand" aria-label="Orbis - Página Inicial">
-                    <img src="orbis-jellyfish.png" alt="Logo Orbis" class="cadastro-brand-logo" id="logo-evolutiva">
-                    <div class="cadastro-brand-text">
-                        <span class="cadastro-brand-title">ORBIS</span>
-                        <span class="cadastro-brand-subtitle">DESENVOLVIMENTO PROFISSIONAL</span>
+<body data-page="cadastro">
+    <main class="auth-page">
+        <aside class="auth-side">
+            <a href="index.html" class="brand"><img src="assets/img/brand/orbis-mark-64.png" alt="" width="40" height="40"><span class="brand-text"><span class="brand-name">ORBIS</span><span class="brand-sub">Desenvolvimento Profissional</span></span></a>
+            <div data-jelly></div>
+            <h2>Seu próximo nível começa agora.</h2>
+            <p>Crie sua conta gratuita em menos de um minuto e tenha acesso a todas as vagas e ferramentas da Orbis.</p>
+            <ul><li><span data-icon="checkCircle"></span>100% gratuito para candidatos</li><li><span data-icon="checkCircle"></span>Candidatura em poucos cliques</li><li><span data-icon="checkCircle"></span>Seus dados protegidos pela LGPD</li></ul>
+        </aside>
+        <div class="auth-main">
+            <div class="auth-top"><a href="index.html" class="btn btn-ghost btn-sm"><span data-icon="arrowLeft"></span>Voltar ao site</a><span class="text-sm text-muted">Já tem conta? <a href="login.html" data-keep-next>Entrar</a></span></div>
+            <div class="auth-box">
+                <div class="stepper" aria-hidden="true"><span class="on"></span><span></span></div>
+                <h1 id="stepTitle">Crie sua conta</h1>
+                <p class="sub" id="stepSub">Etapa 1 de 2 — seus dados de acesso.</p>
+                <div id="authAlert"></div>
+                <form id="signupForm" novalidate>
+                    <div class="grid" style="gap:18px" data-step="1">
+                        <div class="field"><label for="cName">Nome completo</label><input class="input" id="cName" name="name" autocomplete="name" placeholder="Seu nome e sobrenome"></div>
+                        <div class="field"><label for="cEmail">E-mail</label><input class="input" id="cEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+                        <div class="field"><label for="cPhone">Celular / WhatsApp</label><input class="input" id="cPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(17) 99999-9999"></div>
+                        <div class="field"><label for="cPass">Senha</label>
+                            <div class="input-action"><input class="input" id="cPass" name="password" type="password" autocomplete="new-password" placeholder="Crie uma senha forte"><button type="button" data-toggle-password></button></div>
+                            <div class="pw-meter mt-1"><span id="pwBar"></span></div>
+                            <ul class="pw-rules" id="pwRules"><li data-r="len">8 ou mais caracteres</li><li data-r="upper">Uma letra maiúscula</li><li data-r="lower">Uma letra minúscula</li><li data-r="num">Um número</li><li data-r="special">Um caractere especial</li></ul>
+                        </div>
+                        <div class="field"><label for="cPass2">Confirmar senha</label><div class="input-action"><input class="input" id="cPass2" name="password2" type="password" autocomplete="new-password" placeholder="Repita a senha"><button type="button" data-toggle-password></button></div></div>
+                        <div class="field"><label class="check"><input type="checkbox" name="terms"><span>Li e aceito os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="privacidade.html" target="_blank">Política de privacidade</a>.</span></label></div>
+                        <button class="btn btn-lg btn-block" type="submit">Continuar</button>
                     </div>
-                </a>
-                <span class="cadastro-header-divider" aria-hidden="true"></span>
-                <a href="index.html" class="cadastro-nav-back">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
-                    <span>Voltar para o início</span>
-                </a>
-            </div>
-
-            <div class="cadastro-header-right">
-                <!-- Botão de Alternar Tema (Dark Mode) -->
-                <button id="dark-mode-toggle" class="theme-btn cadastro-theme-btn" aria-label="Alternar tema">
-                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
-                    <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
-                </button>
-                <span class="cadastro-login-prompt">Já possui uma conta?</span>
-                <a href="login.html" class="cadastro-btn-header-login">Entrar</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Área Principal Centralizada -->
-    <main class="cadastro-main">
-        <div class="cadastro-card-wrapper">
-            
-            <!-- Card de Cadastro -->
-            <div class="cadastro-card" id="cadastroCard">
-                
-                <!-- Formulário de Cadastro -->
-                <div id="authFormContainer" class="cadastro-form-container">
-                    
-                    <div class="cadastro-title-group">
-                        <div class="cadastro-badge">NOVA CONTA</div>
-                        <h1 class="cadastro-title">Crie sua conta</h1>
-                        <p class="cadastro-subtitle">Comece sua jornada de desenvolvimento profissional na Orbis.</p>
+                    <div class="grid" style="gap:18px" data-step="2" hidden>
+                        <div class="field"><label for="cCity">Cidade onde mora</label><input class="input" id="cCity" name="city" list="cityList" placeholder="Ex.: Catanduva, SP" autocomplete="address-level2"><datalist id="cityList"><option value="Catanduva, SP"><option value="Bebedouro, SP"><option value="Novo Horizonte, SP"><option value="São José do Rio Preto, SP"><option value="Pindorama, SP"><option value="Santa Adélia, SP"><option value="Itajobi, SP"><option value="Tabapuã, SP"></datalist></div>
+                        <div class="field"><label for="cLevel">Momento profissional</label><select class="select" id="cLevel" name="level"><option value="">Selecione</option><option value="Iniciante">Buscando o primeiro emprego</option><option value="Júnior">Tenho até 3 anos de experiência</option><option value="Pleno">Tenho de 3 a 6 anos de experiência</option><option value="Sênior">Tenho mais de 6 anos de experiência</option></select></div>
+                        <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="label mb-1">Áreas de interesse <span class="opt">(escolha até 5)</span></legend><div class="chip-select" id="interestChips"></div></fieldset>
+                        <label class="check"><input type="checkbox" name="newsletter" checked><span>Quero receber vagas e dicas de carreira por e-mail.</span></label>
+                        <div class="flex gap-2"><button class="btn btn-outline btn-lg" type="button" id="skipStep">Pular</button><button class="btn btn-lg" style="flex:1" type="submit">Concluir cadastro</button></div>
                     </div>
-
-                    <!-- Botões de Autenticação Social -->
-                    <div class="auth-social-section">
-                        <div class="auth-social-buttons">
-                            <button type="button" id="btnGoogleAuth" class="btn-social-auth btn-google" aria-label="Continuar com Google">
-                                <svg class="social-icon" width="18" height="18" viewBox="0 0 18 18">
-                                    <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                                    <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                                    <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.173 0 7.547 0 9s.348 2.827.957 4.039l3.007-2.332z"/>
-                                    <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-                                </svg>
-                                <span>Continuar com Google</span>
-                            </button>
-                            
-                            <button type="button" id="btnMicrosoftAuth" class="btn-social-auth btn-microsoft" aria-label="Continuar com Microsoft">
-                                <svg class="social-icon" width="18" height="18" viewBox="0 0 21 21">
-                                    <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
-                                    <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
-                                    <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
-                                    <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
-                                </svg>
-                                <span>Continuar com Microsoft</span>
-                            </button>
-                        </div>
-
-                        <div class="auth-social-separator">
-                            <span>ou cadastre-se com e-mail</span>
-                        </div>
-                    </div>
-
-                    <!-- Mensagem de Status de Autenticação Social -->
-                    <div id="socialAuthStatus" class="auth-social-status hidden" role="status" aria-live="polite">
-                        <span class="auth-status-spinner"></span>
-                        <span id="socialAuthStatusText">Conectando...</span>
-                    </div>
-
-                    <form id="formCadastroPage" class="cadastro-form" novalidate>
-                        
-                        <!-- Campo: Nome Completo -->
-                        <div class="cadastro-field-group" id="groupCadNome">
-                            <label for="cadNome" class="cadastro-label">
-                                Nome completo <span class="cadastro-required">*</span>
-                            </label>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
-                                </span>
-                                <input 
-                                    type="text" 
-                                    id="cadNome" 
-                                    name="nome" 
-                                    class="cadastro-input" 
-                                    placeholder="Digite seu nome completo" 
-                                    autocomplete="name" 
-                                    required>
-                                <span class="cadastro-status-icon" aria-hidden="true"></span>
-                            </div>
-                            <span class="cadastro-error-msg" id="errorCadNome">Por favor, informe seu nome completo (mínimo de 3 caracteres).</span>
-                        </div>
-
-                        <!-- Campo: E-mail Profissional -->
-                        <div class="cadastro-field-group" id="groupCadEmail">
-                            <label for="cadEmail" class="cadastro-label">
-                                E-mail profissional <span class="cadastro-required">*</span>
-                            </label>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.801V4.697l-5.803 3.546z"/></svg>
-                                </span>
-                                <input 
-                                    type="email" 
-                                    id="cadEmail" 
-                                    name="email" 
-                                    class="cadastro-input" 
-                                    placeholder="exemplo@empresa.com ou pessoal" 
-                                    autocomplete="email" 
-                                    required>
-                                <span class="cadastro-status-icon" aria-hidden="true"></span>
-                            </div>
-                            <span class="cadastro-error-msg" id="errorCadEmail">Informe um endereço de e-mail válido.</span>
-                        </div>
-
-                        <!-- Campo: Telefone Celular -->
-                        <div class="cadastro-field-group" id="groupCadTelefone">
-                            <label for="cadTelefone" class="cadastro-label">
-                                Telefone celular <span class="cadastro-required">*</span>
-                            </label>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
-                                </span>
-                                <input 
-                                    type="tel" 
-                                    id="cadTelefone" 
-                                    name="telefone" 
-                                    class="cadastro-input" 
-                                    placeholder="(11) 99999-9999" 
-                                    maxlength="15" 
-                                    autocomplete="tel" 
-                                    required>
-                                <span class="cadastro-status-icon" aria-hidden="true"></span>
-                            </div>
-                            <span class="cadastro-error-msg" id="errorCadTelefone">Informe um número de telefone válido com DDD.</span>
-                        </div>
-
-                        <!-- Campo: Senha -->
-                        <div class="cadastro-field-group" id="groupCadSenha">
-                            <label for="cadSenha" class="cadastro-label">
-                                Senha <span class="cadastro-required">*</span>
-                            </label>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
-                                </span>
-                                <input 
-                                    type="password" 
-                                    id="cadSenha" 
-                                    name="senha" 
-                                    class="cadastro-input" 
-                                    placeholder="Crie uma senha segura" 
-                                    autocomplete="new-password" 
-                                    required>
-                                <button type="button" class="btn-toggle-pwd cadastro-toggle-pwd" data-target="cadSenha" aria-label="Mostrar ou ocultar senha">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>
-                                </button>
-                            </div>
-
-                            <!-- Indicador de Força da Senha -->
-                            <div class="cadastro-strength-wrapper">
-                                <div class="cadastro-strength-header">
-                                    <span class="cadastro-strength-title">Força da senha:</span>
-                                    <span id="pwdStrengthText" class="cadastro-strength-label">Não informada</span>
-                                </div>
-                                <div class="cadastro-strength-bar">
-                                    <div id="seg1" class="cadastro-strength-seg"></div>
-                                    <div id="seg2" class="cadastro-strength-seg"></div>
-                                    <div id="seg3" class="cadastro-strength-seg"></div>
-                                </div>
-                            </div>
-
-                            <!-- Requisitos Mínimos da Senha -->
-                            <div class="cadastro-requirements-box">
-                                <ul class="cadastro-requirements-list">
-                                    <li id="reqLength" class="cadastro-req-item">
-                                        <span class="cadastro-req-bullet" aria-hidden="true"></span>
-                                        <span>Mínimo de 8 caracteres</span>
-                                    </li>
-                                    <li id="reqUpper" class="cadastro-req-item">
-                                        <span class="cadastro-req-bullet" aria-hidden="true"></span>
-                                        <span>Uma letra maiúscula</span>
-                                    </li>
-                                    <li id="reqNumber" class="cadastro-req-item">
-                                        <span class="cadastro-req-bullet" aria-hidden="true"></span>
-                                        <span>Um número</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Campo: Confirmar Senha -->
-                        <div class="cadastro-field-group" id="groupCadConfirmaSenha">
-                            <label for="cadConfirmaSenha" class="cadastro-label">
-                                Confirmar senha <span class="cadastro-required">*</span>
-                            </label>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M9.05.435c-.58-.58-1.52-.58-2.1 0L.436 6.95c-.58.58-.58 1.519 0 2.098l6.516 6.516c.58.58 1.519.58 2.098 0l6.516-6.516c.58-.58.58-1.519 0-2.098L9.05.435zM5.495 6.033a.5.5 0 0 1 .707 0L8 7.828l1.798-1.795a.5.5 0 1 1 .707.707L8.707 8.535l1.798 1.798a.5.5 0 0 1-.707.707L8 9.243l-1.798 1.797a.5.5 0 1 1-.707-.707l1.798-1.798-1.798-1.797a.5.5 0 0 1 0-.707z"/></svg>
-                                </span>
-                                <input 
-                                    type="password" 
-                                    id="cadConfirmaSenha" 
-                                    name="confirmaSenha" 
-                                    class="cadastro-input" 
-                                    placeholder="Repita a senha digitada" 
-                                    autocomplete="new-password" 
-                                    required>
-                                <button type="button" class="btn-toggle-pwd cadastro-toggle-pwd" data-target="cadConfirmaSenha" aria-label="Mostrar ou ocultar senha">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>
-                                </button>
-                            </div>
-                            <span class="cadastro-error-msg" id="pwdMatchError">As senhas não coincidem.</span>
-                        </div>
-
-                        <!-- Checkbox: Termos de Uso e Política de Privacidade -->
-                        <div class="cadastro-terms-container" id="groupCadTermos">
-                            <label class="cadastro-checkbox-label">
-                                <input type="checkbox" id="cadTermos" class="cadastro-checkbox" required>
-                                <span class="cadastro-checkbox-custom" aria-hidden="true"></span>
-                                <span class="cadastro-terms-text">
-                                    Li e aceito os <a href="termos.html" target="_blank" rel="noopener" class="cadastro-link">Termos de Uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener" class="cadastro-link">Política de Privacidade</a>.
-                                </span>
-                            </label>
-                            <span class="cadastro-error-msg" id="errorCadTermos">Você precisa aceitar os termos para continuar.</span>
-                        </div>
-
-                        <!-- Botão Principal de Submissão -->
-                        <div class="cadastro-submit-box">
-                            <button type="submit" id="btnSubmitCadastro" class="cadastro-btn-submit" disabled>
-                                <span class="cadastro-btn-text">CRIAR MINHA CONTA</span>
-                                <span class="cadastro-spinner hidden" aria-hidden="true"></span>
-                            </button>
-                        </div>
-
-                    </form>
-
-                    <!-- Rodapé do Card: Acesso para quem já tem conta -->
-                    <div class="cadastro-card-footer">
-                        <span>Já possui uma conta?</span>
-                        <a href="login.html" class="cadastro-footer-link">Entrar agora</a>
-                    </div>
-
-                </div>
-
-                <!-- Tela de Sucesso Profissional (Oculta Inicialmente) -->
-                <div id="authSuccessContainer" class="cadastro-success-container hidden" role="region" aria-live="polite">
-                    <div class="cadastro-success-badge">
-                        <svg class="cadastro-success-check-icon" viewBox="0 0 52 52">
-                            <circle class="cadastro-check-circle" cx="26" cy="26" r="24" fill="none"/>
-                            <path class="cadastro-check-path" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-                        </svg>
-                    </div>
-                    
-                    <h2 class="cadastro-success-title">Conta criada com sucesso!</h2>
-                    <p class="cadastro-success-subtitle">
-                        Seu perfil Orbis está pronto. Agora você pode começar a construir seu futuro profissional.
-                    </p>
-
-                    <div class="cadastro-user-summary-card">
-                        <div class="cadastro-user-summary-avatar" id="successUserAvatar">U</div>
-                        <div class="cadastro-user-summary-info">
-                            <strong id="successUserName">Usuário</strong>
-                            <span id="successUserEmail">email@exemplo.com</span>
-                        </div>
-                    </div>
-
-                    <div class="cadastro-success-actions">
-                        <a href="perfil.html" class="cadastro-btn-success-main">
-                            <span>IR PARA MEU PERFIL</span>
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/></svg>
-                        </a>
-                        <a href="index.html" class="cadastro-btn-success-secondary">Voltar à Página Inicial</a>
-                    </div>
-                </div>
-
+                </form>
             </div>
         </div>
     </main>
 
-    <!-- Botao Voltar ao Topo -->
-    <button id="btnTopo" aria-label="Voltar para o topo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></button>
-
-    <!-- Widget de Acessibilidade Flutuante -->
-    <div class="floating-access-wrapper">
-        <button id="btnAccessibility" class="floating-access-btn" aria-label="Menu de Acessibilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-        </button>
-        <div id="accessibilityMenu" class="floating-access-menu">
-            <div class="access-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessMenu" aria-label="Fechar menu">&times;</button>
-            </div>
-
-            <div class="access-content">
-                <div class="access-group">
-                    <h4>Modo de Visão</h4>
-                    <div class="access-grid">
-                        <button id="btn-mode-normal"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></svg> Padrão</button>
-                        <button id="btn-mode-protanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Protanopia</button>
-                        <button id="btn-mode-deuteranopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Deuteranopia</button>
-                        <button id="btn-mode-tritanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Tritanopia</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Tamanho da Fonte</h4>
-                    <div class="access-flex">
-                        <button id="btnFontDecrease" aria-label="Diminuir Fonte">A-</button>
-                        <button id="btnFontDefault" aria-label="Tamanho Padrão">A</button>
-                        <button id="btnFontIncrease" aria-label="Aumentar Fonte">A+</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Leitura em Voz Alta</h4>
-                    <div class="access-flex">
-                        <button id="btnTtsPlay" title="Ouvir Página"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg></button>
-                        <button id="btnTtsPause" title="Pausar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></button>
-                        <button id="btnTtsResume" title="Continuar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/><path d="M13 4v8h2V4h-2z"/></svg></button>
-                        <button id="btnTtsStop" title="Parar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg></button>
-                    </div>
-                    <div class="tts-settings mt-2">
-                        <label>Velocidade: <select id="ttsRate"><option value="0.7">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label>
-                        <label>Volume: <select id="ttsVolume"><option value="0.3">Baixo</option><option value="0.6">Médio</option><option value="1" selected>Alto</option></select></label>
-                    </div>
-                    <div id="ttsStatus" class="tts-status hidden">Leitura em andamento...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast de Acessibilidade -->
-    <div id="toastNotification" class="toast-notification"></div>
-
-    <!-- VLibras Widget -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div vp></div>
-        </div>
-    </div>
-
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
-    <script src="script.js"></script>
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/auth.js"></script>
 </body>
 </html>

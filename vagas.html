@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vagas de emprego em Catanduva e região | Orbis</title>
+    <meta name="description" content="Busque vagas de emprego em Catanduva, Bebedouro, Novo Horizonte e região. Filtre por área, nível, modalidade e salário.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Vagas de emprego em Catanduva e região | Orbis">
+    <meta property="og:description" content="Busque vagas de emprego em Catanduva, Bebedouro, Novo Horizonte e região. Filtre por área, nível, modalidade e salário.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="vagas">
+    <div id="site-header"></div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <nav aria-label="Trilha de navegação"><ol class="breadcrumb"><li><a href="index.html">Início</a></li><li aria-current="page">Vagas</li></ol></nav>
+                <h1>Encontre sua próxima oportunidade</h1>
+                <p class="lead" id="heroLead">Vagas em empresas de Catanduva e região, atualizadas diariamente.</p>
+                <form class="search-top" id="searchForm" role="search">
+                    <div class="input-icon">
+                        <span data-icon="search"></span>
+                        <label for="q" class="sr-only">Cargo, área, empresa ou habilidade</label>
+                        <input class="input" id="q" name="q" type="search" placeholder="Cargo, área, empresa ou habilidade" autocomplete="off">
+                    </div>
+                    <div class="input-icon" style="flex:0 1 240px">
+                        <span data-icon="pin"></span>
+                        <label for="city" class="sr-only">Cidade</label>
+                        <select class="select" id="city" name="city"><option value="">Todas as cidades</option></select>
+                    </div>
+                    <button class="btn btn-lg" type="submit">Buscar</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section-sm">
+            <div class="container search-layout">
+                <aside class="card filters" id="filters" aria-label="Filtros">
+                    <div class="filters-head">
+                        <h2>Filtros</h2>
+                        <div class="flex gap-1">
+                            <button type="button" class="btn btn-ghost btn-sm" id="clearFilters">Limpar</button>
+                            <button type="button" class="btn btn-ghost btn-icon btn-sm filters-toggle" id="closeFilters" aria-label="Fechar filtros"><span data-icon="x"></span></button>
+                        </div>
+                    </div>
+                    <div class="filter-group"><h3>Publicação</h3>
+                        <select class="select" id="fDate" aria-label="Data de publicação">
+                            <option value="">Qualquer data</option><option value="1">Últimas 24 horas</option><option value="3">Últimos 3 dias</option><option value="7">Última semana</option><option value="14">Últimas 2 semanas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group"><h3>Área</h3><div id="fArea"></div><button type="button" class="btn btn-ghost btn-sm mt-1" id="moreAreas" style="padding:0 6px">Ver todas as áreas</button></div>
+                    <div class="filter-group"><h3>Nível</h3><div id="fLevel"></div></div>
+                    <div class="filter-group"><h3>Modalidade</h3><div id="fModality"></div></div>
+                    <div class="filter-group"><h3>Salário mínimo</h3>
+                        <select class="select" id="fSalary" aria-label="Salário mínimo">
+                            <option value="">Qualquer valor</option><option value="2000">A partir de R$ 2.000</option><option value="3000">A partir de R$ 3.000</option><option value="4000">A partir de R$ 4.000</option><option value="6000">A partir de R$ 6.000</option>
+                        </select>
+                        <label class="check mt-2"><input type="checkbox" id="fHasSalary"><span>Somente com salário informado</span></label>
+                    </div>
+                    <div class="filter-group"><h3>Outros</h3>
+                        <label class="check"><input type="checkbox" id="fPcd"><span>Vagas afirmativas / PcD</span></label>
+                        <label class="check mt-1"><input type="checkbox" id="fNotApplied"><span>Ocultar vagas em que já me candidatei</span></label>
+                    </div>
+                    <button type="button" class="btn btn-block filters-toggle mt-2" id="applyFiltersMobile">Ver resultados</button>
+                </aside>
+
+                <div>
+                    <div class="results-bar">
+                        <div class="flex items-center gap-2 wrap">
+                            <button type="button" class="btn btn-outline btn-sm filters-toggle" id="openFilters"><span data-icon="filter"></span>Filtros <span class="badge badge-primary" id="filterCount" hidden></span></button>
+                            <h2 id="resultCount" aria-live="polite">Carregando vagas...</h2>
+                        </div>
+                        <div class="controls">
+                            <button type="button" class="btn btn-soft btn-sm" id="createAlert"><span data-icon="bell"></span>Criar alerta</button>
+                            <label for="sort" class="sr-only">Ordenar por</label>
+                            <select class="select" id="sort">
+                                <option value="relevance">Mais relevantes</option>
+                                <option value="recent">Mais recentes</option>
+                                <option value="salary">Maior salário</option>
+                                <option value="match">Mais compatíveis</option>
+                            </select>
+                            <div class="segmented" role="group" aria-label="Modo de exibição">
+                                <button type="button" data-view="grid" aria-pressed="true" aria-label="Grade"><span data-icon="grid"></span></button>
+                                <button type="button" data-view="list" aria-pressed="false" aria-label="Lista"><span data-icon="list"></span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="active-filters" id="activeFilters"></div>
+                    <div class="grid grid-2" id="results"></div>
+                    <nav class="pagination" id="pagination" aria-label="Paginação"></nav>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/vagas.js"></script>
+</body>
+</html>

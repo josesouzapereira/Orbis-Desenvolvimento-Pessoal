@@ -1,280 +1,83 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidade | Orbis</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Política de privacidade | Orbis</title>
+    <meta name="description" content="Como a Orbis trata seus dados pessoais, em conformidade com a LGPD.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Política de privacidade | Orbis">
+    <meta property="og:description" content="Como a Orbis trata seus dados pessoais, em conformidade com a LGPD.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
 </head>
-<body>
-    <!-- Tela de Carregamento (Loading Screen) -->
-    <div id="loadingScreen" class="loading-screen">
-        <div class="particles-container"></div>
-        <div class="loading-content">
-            <div class="loading-logo-wrapper">
-                <div class="loading-logo">
-                    <img src="orbis-jellyfish.png" alt="Orbis Logo" class="loading-logo-img">
-                </div>
-                <h2 class="loading-brand">ORBIS</h2>
+<body data-page="privacidade">
+    <div id="site-header"></div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container container-md">
+                <nav aria-label="Trilha de navegação"><ol class="breadcrumb"><li><a href="index.html">Início</a></li><li aria-current="page">Política de privacidade</li></ol></nav>
+                <h1>Política de privacidade</h1>
+                <p class="lead">Última atualização: 1º de dezembro de 2026</p>
             </div>
-            <div class="loading-messages" id="loadingMessages">Conectando talentos a oportunidades...</div>
-            <div class="loading-progress-container">
-                <div class="loading-progress-bar" id="loadingProgressBar"></div>
-            </div>
-            <div class="loading-percentage" id="loadingPercentage">0%</div>
-        </div>
-    </div>
-
-    <!-- Decorações de Fundo -->
-    <div class="decoration dec-top-left" aria-hidden="true"></div>
-    <div class="decoration dec-bottom-right" aria-hidden="true"></div>
-
-    <!-- Cabeçalho Simplificado -->
-    <header class="header">
-        <div class="logo">
-            <img src="orbis-jellyfish.png" alt="Orbis Logo" class="logo-icon" id="logo-evolutiva">
-            <span class="logo-text">ORBIS DESENVOLVIMENTO PROFISSIONAL</span>
-        </div>
-        <nav class="navigation">
-            <a href="index.html" class="btn btn-outline-alt" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Voltar ao Início</a>
-            <div class="header-controls" style="margin-left: 1rem;">
-                <button id="dark-mode-toggle" class="theme-btn" aria-label="Alternar tema">
-                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
-                    <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <main class="terms-main">
-        <button type="button" class="btn-back" style="margin-bottom:0; align-self:flex-start;">
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
-            Voltar
-        </button>
-        <div class="terms-header reveal">
-            <div class="terms-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.465 9.99a11.8 11.8 0 0 0 2.517 2.453c.386.273.744.482 1.048.625.28.132.581.24.829.24s.548-.108.829-.24a7 7 0 0 0 1.048-.625 11.8 11.8 0 0 0 2.517-2.453c1.678-2.195 3.061-5.513 2.465-9.99a1.54 1.54 0 0 0-1.044-1.263 63 63 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.914V9.5a.5.5 0 0 1-1 0V7.914A1.5 1.5 0 0 1 8 5"/></svg>
-            </div>
-            <h1 class="terms-title">Política de Privacidade</h1>
-            <p class="terms-subtitle">Este documento explica quais dados a Orbis coleta, como são utilizados e quais direitos o usuário possui sobre suas informações pessoais.</p>
-            <p class="terms-update">Última atualização: Junho de 2026</p>
-        </div>
-
-        <div class="terms-container">
-            <!-- Índice -->
-            <aside class="terms-sidebar reveal">
-                <div class="terms-sidebar-title">Índice</div>
-                <a href="#sec-1" class="terms-nav-link active">1. Introdução</a>
-                <a href="#sec-2" class="terms-nav-link">2. Dados coletados</a>
-                <a href="#sec-3" class="terms-nav-link">3. Dados fornecidos pelo usuário</a>
-                <a href="#sec-4" class="terms-nav-link">4. Dados de navegação</a>
-                <a href="#sec-5" class="terms-nav-link">5. Finalidade do uso dos dados</a>
-                <a href="#sec-6" class="terms-nav-link">6. Armazenamento</a>
-                <a href="#sec-7" class="terms-nav-link">7. Segurança</a>
-                <a href="#sec-8" class="terms-nav-link">8. Compartilhamento de informações</a>
-                <a href="#sec-9" class="terms-nav-link">9. Direitos do usuário</a>
-                <a href="#sec-10" class="terms-nav-link">10. Cookies e tecnologias semelhantes</a>
-                <a href="#sec-11" class="terms-nav-link">11. Serviços de terceiros</a>
-                <a href="#sec-12" class="terms-nav-link">12. Alterações da política</a>
-                <a href="#sec-13" class="terms-nav-link">13. Contato</a>
-            </aside>
-
-            <!-- Conteúdo -->
-            <div class="terms-content reveal">
-                <p class="terms-intro">A Orbis respeita a privacidade de seus usuários e busca ser transparente sobre como as informações são tratadas dentro da plataforma. Esta política é parte integrante dos nossos <a href="termos.html">Termos de Serviço</a>.</p>
-
-                <section id="sec-1" class="terms-section">
-                    <h2>1. Introdução</h2>
-                    <p>Esta Política de Privacidade descreve como a Orbis coleta, utiliza e armazena informações no contexto de um projeto acadêmico voltado à empregabilidade e ao desenvolvimento profissional. Ao utilizar a plataforma, o usuário concorda com as práticas aqui descritas.</p>
-                </section>
-
-                <section id="sec-2" class="terms-section">
-                    <h2>2. Dados coletados</h2>
-                    <p>A Orbis coleta apenas os dados necessários para o funcionamento de suas funcionalidades, divididos em duas categorias: dados fornecidos diretamente pelo usuário e dados gerados pela navegação na plataforma, detalhados nas seções seguintes.</p>
-                </section>
-
-                <section id="sec-3" class="terms-section">
-                    <h2>3. Dados fornecidos pelo usuário</h2>
-                    <p>Durante o cadastro e o uso da plataforma, o usuário pode fornecer informações como:</p>
+        </section>
+        <section class="section-sm">
+            <div class="container container-md">
+                <article class="card tool-card prose">
+                    <blockquote><strong>Resumo:</strong> nesta versão acadêmica, todos os dados que você informa (cadastro, perfil, currículo e candidaturas) ficam salvos <strong>somente no seu navegador</strong> (armazenamento local). Nenhum dado pessoal é enviado a servidores da Orbis.</blockquote>
+                    <h2>1. Quem somos</h2>
+                    <p>A Orbis Desenvolvimento Profissional é um projeto acadêmico do SENAI Catanduva que conecta pessoas a oportunidades de trabalho em Catanduva e região. Esta política segue os princípios da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+                    <h2>2. Dados que coletamos</h2>
                     <ul>
-                        <li>Nome completo, e-mail e número de telefone</li>
-                        <li>Cidade e área de interesse profissional</li>
-                        <li>Senha de acesso (armazenada de forma protegida)</li>
-                        <li>Informações de perfil profissional, como experiências e habilidades</li>
-                        <li>Candidaturas realizadas a oportunidades disponibilizadas</li>
+                        <li><strong>Cadastro:</strong> nome, e-mail, telefone (opcional) e senha (armazenada apenas como hash criptográfico);</li>
+                        <li><strong>Perfil profissional:</strong> foto, cidade, resumo, experiências, formação, idiomas, habilidades e currículo em PDF, se você enviar;</li>
+                        <li><strong>Uso da plataforma:</strong> vagas salvas, candidaturas, vagas vistas recentemente, alertas e progresso nas ferramentas;</li>
+                        <li><strong>Preferências:</strong> tema, acessibilidade e consentimento de cookies.</li>
                     </ul>
-                </section>
-
-                <section id="sec-4" class="terms-section">
-                    <h2>4. Dados de navegação</h2>
-                    <p>Durante a navegação, a plataforma pode registrar informações técnicas básicas, como preferências de exibição (tema claro/escuro, modo de acessibilidade e tamanho de fonte), para melhorar a experiência de uso. Essas informações são armazenadas localmente no navegador do usuário, conforme descrito na seção 9.</p>
-                </section>
-
-                <section id="sec-5" class="terms-section">
-                    <h2>5. Finalidade do uso dos dados</h2>
-                    <p>Os dados coletados são utilizados exclusivamente para:</p>
+                    <h2>3. Para que usamos</h2>
                     <ul>
-                        <li>Viabilizar o cadastro e a autenticação do usuário.</li>
-                        <li>Exibir e gerenciar candidaturas a oportunidades.</li>
-                        <li>Personalizar a experiência de navegação e acessibilidade.</li>
-                        <li>Melhorar o funcionamento e a usabilidade da plataforma.</li>
+                        <li>Permitir login e candidaturas;</li>
+                        <li>Recomendar vagas compatíveis com seu perfil;</li>
+                        <li>Gerar o seu currículo e acompanhar suas candidaturas;</li>
+                        <li>Lembrar suas preferências de navegação.</li>
                     </ul>
-                    <div class="terms-note"><strong>Importante:</strong> os dados não são utilizados para fins comerciais nem cedidos a terceiros para publicidade.</div>
-                </section>
-
-                <section id="sec-6" class="terms-section">
-                    <h2>6. Armazenamento</h2>
-                    <p>As informações inseridas pelo usuário são armazenadas com boas práticas de desenvolvimento, seguindo os princípios de necessidade e finalidade: apenas os dados essenciais ao funcionamento da plataforma são mantidos, pelo tempo necessário para cumprir os propósitos descritos nesta política ou até que o usuário solicite sua exclusão.</p>
-                </section>
-
-                <section id="sec-7" class="terms-section">
-                    <h2>7. Segurança</h2>
-                    <p>A Orbis adota medidas técnicas razoáveis para proteger os dados armazenados contra acessos não autorizados, como o armazenamento protegido de senhas. Ainda assim, nenhum sistema digital pode garantir segurança absoluta, e o usuário também é responsável por proteger seus próprios dados de acesso, como a senha da conta.</p>
-                    <div class="terms-note"><strong>Recomendação:</strong> evite utilizar a mesma senha em outros serviços e não compartilhe seus dados de acesso com terceiros.</div>
-                </section>
-
-                <section id="sec-8" class="terms-section">
-                    <h2>8. Compartilhamento de informações</h2>
-                    <p>A Orbis não comercializa nem compartilha indevidamente os dados dos usuários. As informações de candidatura podem ser disponibilizadas à empresa responsável pela respectiva oportunidade, exclusivamente para fins de seleção, quando o usuário realiza uma candidatura.</p>
-                </section>
-
-                <section id="sec-9" class="terms-section">
-                    <h2>9. Direitos do usuário</h2>
-                    <p>O usuário tem o direito de:</p>
+                    <h2>4. Onde os dados ficam</h2>
+                    <p>Os dados são armazenados no <em>localStorage</em> e no <em>sessionStorage</em> do seu navegador. Por isso, eles não aparecem em outros dispositivos e são apagados se você limpar os dados do navegador.</p>
+                    <h2>5. Compartilhamento</h2>
+                    <p>Não vendemos nem compartilhamos seus dados. Serviços externos carregados pela página — fontes do Google, widget VLibras (governo federal) e o assistente virtual — podem receber informações técnicas de acesso, como o endereço IP, conforme as políticas de cada serviço.</p>
+                    <h2>6. Cookies e armazenamento</h2>
+                    <p>Usamos armazenamento essencial para manter sua sessão e suas preferências. Você pode revisar suas escolhas em <a href="#" data-cookie-prefs>preferências de cookies</a>.</p>
+                    <h2>7. Seus direitos</h2>
+                    <p>Conforme a LGPD, você pode a qualquer momento:</p>
                     <ul>
-                        <li>Acessar e revisar seus dados cadastrados a qualquer momento em seu perfil.</li>
-                        <li>Corrigir informações incompletas, desatualizadas ou incorretas.</li>
-                        <li>Solicitar a exclusão de sua conta e dos dados associados.</li>
-                        <li>Retirar o consentimento para o uso de determinados dados, quando aplicável.</li>
+                        <li><strong>Acessar e corrigir</strong> seus dados em <a href="perfil.html">Meu perfil</a>;</li>
+                        <li><strong>Exportar</strong> seus dados em formato JSON em <a href="configuracoes.html">Configurações</a>;</li>
+                        <li><strong>Excluir</strong> sua conta e todos os dados associados em <a href="configuracoes.html">Configurações</a>;</li>
+                        <li><strong>Revogar</strong> consentimentos de comunicação nas preferências da conta.</li>
                     </ul>
-                </section>
-
-                <section id="sec-10" class="terms-section">
-                    <h2>10. Cookies e tecnologias semelhantes</h2>
-                    <p>A Orbis não utiliza cookies de rastreamento ou publicidade. Para lembrar preferências do usuário — como tema claro/escuro, modo de acessibilidade e tamanho de fonte — a plataforma utiliza o armazenamento local do navegador (<em>localStorage</em>), uma tecnologia semelhante a cookies que mantém essas informações apenas no dispositivo do próprio usuário.</p>
-                    <p>O usuário pode limpar esses dados a qualquer momento através das configurações do próprio navegador.</p>
-                </section>
-
-                <section id="sec-11" class="terms-section">
-                    <h2>11. Serviços de terceiros</h2>
-                    <p>Para o funcionamento de determinados recursos, a plataforma utiliza serviços de terceiros, como fontes tipográficas do Google Fonts e o widget de tradução em Libras VLibras, mantido pelo Governo Federal. Esses serviços podem processar dados técnicos de conexão conforme suas próprias políticas de privacidade.</p>
-                </section>
-
-                <section id="sec-12" class="terms-section">
-                    <h2>12. Alterações da política</h2>
-                    <p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir melhorias na plataforma ou mudanças nas práticas de tratamento de dados. A versão mais recente estará sempre disponível nesta página.</p>
-                </section>
-
-                <section id="sec-13" class="terms-section">
-                    <h2>13. Contato</h2>
-                    <p>Em caso de dúvidas sobre esta Política de Privacidade ou sobre o tratamento de seus dados, entre em contato através dos canais oficiais disponibilizados pela plataforma.</p>
-                </section>
-
-                <div class="terms-actions reveal">
-                    <a href="termos.html" class="btn btn-outline-alt">Ver Termos de Serviço</a>
-                </div>
+                    <h2>8. Segurança</h2>
+                    <p>Senhas são protegidas com hash SHA-256 e salt individual. Ainda assim, recomendamos não usar em projetos de demonstração a mesma senha de outros serviços.</p>
+                    <h2>9. Contato</h2>
+                    <p>Para dúvidas sobre privacidade, use a <a href="contato.html">central de ajuda</a>.</p>
+                </article>
             </div>
-        </div>
+        </section>
     </main>
 
-    <footer class="footer" style="padding-top: 2rem;">
-        <div class="footer-bottom" style="border-top: none;">
-            <p>© 2026 Orbis Desenvolvimento Profissional. Política atualizada em Junho de 2026.</p>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
 
-    <!-- Botao Voltar ao Topo -->
-    <button id="btnTopo" aria-label="Voltar para o topo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></button>
-
-    <!-- Widget de Acessibilidade Flutuante -->
-    <div class="floating-access-wrapper">
-        <button id="btnAccessibility" class="floating-access-btn" aria-label="Menu de Acessibilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-        </button>
-        <div id="accessibilityMenu" class="floating-access-menu">
-            <div class="access-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessMenu" aria-label="Fechar menu">&times;</button>
-            </div>
-
-            <div class="access-content">
-                <div class="access-group">
-                    <h4>Modo de Visão</h4>
-                    <div class="access-grid">
-                        <button id="btn-mode-normal"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></svg> Padrão</button>
-                        <button id="btn-mode-protanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Protanopia</button>
-                        <button id="btn-mode-deuteranopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Deuteranopia</button>
-                        <button id="btn-mode-tritanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Tritanopia</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Tamanho da Fonte</h4>
-                    <div class="access-flex">
-                        <button id="btnFontDecrease" aria-label="Diminuir Fonte">A-</button>
-                        <button id="btnFontDefault" aria-label="Tamanho Padrão">A</button>
-                        <button id="btnFontIncrease" aria-label="Aumentar Fonte">A+</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Leitura em Voz Alta</h4>
-                    <div class="access-flex">
-                        <button id="btnTtsPlay" title="Ouvir Página"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg></button>
-                        <button id="btnTtsPause" title="Pausar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></button>
-                        <button id="btnTtsResume" title="Continuar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/><path d="M13 4v8h2V4h-2z"/></svg></button>
-                        <button id="btnTtsStop" title="Parar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg></button>
-                    </div>
-                    <div class="tts-settings mt-2">
-                        <label>Velocidade: <select id="ttsRate"><option value="0.7">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label>
-                        <label>Volume: <select id="ttsVolume"><option value="0.3">Baixo</option><option value="0.6">Médio</option><option value="1" selected>Alto</option></select></label>
-                    </div>
-                    <div id="ttsStatus" class="tts-status hidden">Leitura em andamento...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- VLibras Widget -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div vp></div>
-        </div>
-    </div>
-
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
-    <script src="script.js"></script>
-    <script>
-        // Lógica de "Scroll Spy" para a Barra Lateral iluminar conforme a leitura
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.terms-section');
-            const navLinks = document.querySelectorAll('.terms-nav-link');
-
-            window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    if (pageYOffset >= sectionTop - 150) {
-                        current = section.getAttribute('id');
-                    }
-                });
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href').includes(current)) {
-                        link.classList.add('active');
-                    }
-                });
-            });
-        });
-    </script>
-
-    <!-- Toast de Acessibilidade -->
-    <div id="toastNotification" class="toast-notification"></div>
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
 </body>
 </html>

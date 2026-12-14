@@ -1,0 +1,12 @@
+{
+  "name": "Orbis Desenvolvimento Profissional",
+  "short_name": "Orbis",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f6f9fd",
+  "theme_color": "#0f2754",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/img/brand/orbis-mark-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
