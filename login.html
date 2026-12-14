@@ -1,314 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar | Orbis Desenvolvimento Profissional</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Entrar | Orbis</title>
+    <meta name="description" content="Acesse sua conta Orbis para se candidatar a vagas e acompanhar seus processos seletivos.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Entrar | Orbis">
+    <meta property="og:description" content="Acesse sua conta Orbis para se candidatar a vagas e acompanhar seus processos seletivos.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- SDKs Oficiais de Autenticação Social -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
-    <script src="auth-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
 </head>
-<body class="cadastro-body">
-
-    <!-- Cabeçalho Corporativo Discreto -->
-    <header class="cadastro-header">
-        <div class="cadastro-header-container">
-            <div class="cadastro-header-left">
-                <a href="index.html" class="cadastro-brand" aria-label="Orbis - Página Inicial">
-                    <img src="orbis-jellyfish.png" alt="Logo Orbis" class="cadastro-brand-logo" id="logo-evolutiva">
-                    <div class="cadastro-brand-text">
-                        <span class="cadastro-brand-title">ORBIS</span>
-                        <span class="cadastro-brand-subtitle">DESENVOLVIMENTO PROFISSIONAL</span>
+<body data-page="login">
+    <main class="auth-page">
+        <aside class="auth-side">
+            <a href="index.html" class="brand"><img src="assets/img/brand/orbis-mark-64.png" alt="" width="40" height="40"><span class="brand-text"><span class="brand-name">ORBIS</span><span class="brand-sub">Desenvolvimento Profissional</span></span></a>
+            <div data-jelly></div>
+            <h2>Bem-vindo(a) de volta.</h2>
+            <p>Acompanhe suas candidaturas, veja vagas compatíveis com o seu perfil e continue evoluindo na sua carreira.</p>
+            <ul><li><span data-icon="checkCircle"></span>Vagas de empresas da região</li><li><span data-icon="checkCircle"></span>Acompanhamento de cada etapa do processo</li><li><span data-icon="checkCircle"></span>Ferramentas gratuitas de carreira</li></ul>
+        </aside>
+        <div class="auth-main">
+            <div class="auth-top"><a href="index.html" class="btn btn-ghost btn-sm"><span data-icon="arrowLeft"></span>Voltar ao site</a><span class="text-sm text-muted">Novo por aqui? <a href="cadastro.html" data-keep-next>Criar conta</a></span></div>
+            <div class="auth-box">
+                <h1>Entrar na sua conta</h1>
+                <p class="sub">Use o e-mail e a senha cadastrados.</p>
+                <div id="authAlert"></div>
+                <form id="loginForm" novalidate class="grid" style="gap:18px">
+                    <div class="field"><label for="lEmail">E-mail</label><input class="input" id="lEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></div>
+                    <div class="field">
+                        <div class="flex justify-between items-center"><label for="lPass">Senha</label><a href="recuperar-senha.html" class="text-sm">Esqueci minha senha</a></div>
+                        <div class="input-action"><input class="input" id="lPass" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required><button type="button" data-toggle-password></button></div>
                     </div>
-                </a>
-                <span class="cadastro-header-divider" aria-hidden="true"></span>
-                <a href="index.html" class="cadastro-nav-back">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
-                    <span>Voltar para o início</span>
-                </a>
-            </div>
-
-            <div class="cadastro-header-right">
-                <!-- Botão de Alternar Tema (Dark Mode) -->
-                <button id="dark-mode-toggle" class="theme-btn cadastro-theme-btn" aria-label="Alternar tema">
-                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
-                    <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
-                </button>
-                <span class="cadastro-login-prompt">Não possui uma conta?</span>
-                <a href="cadastro.html" class="cadastro-btn-header-login">Cadastre-se</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Área Principal Centralizada -->
-    <main class="cadastro-main">
-        <div class="cadastro-card-wrapper">
-            
-            <!-- Card de Login -->
-            <div class="cadastro-card" id="loginCard">
-                
-                <!-- Formulário de Login -->
-                <div id="loginFormContainer" class="cadastro-form-container">
-                    
-                    <div class="cadastro-title-group">
-                        <div class="cadastro-badge">ACESSO ORBIS</div>
-                        <h1 class="cadastro-title">Bem-vindo de volta</h1>
-                        <p class="cadastro-subtitle">Entre na sua conta Orbis e continue sua jornada profissional.</p>
-                    </div>
-
-                    <!-- Botões de Autenticação Social -->
-                    <div class="auth-social-section">
-                        <div class="auth-social-buttons">
-                            <button type="button" id="btnGoogleAuth" class="btn-social-auth btn-google" aria-label="Continuar com Google">
-                                <svg class="social-icon" width="18" height="18" viewBox="0 0 18 18">
-                                    <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                                    <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                                    <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.173 0 7.547 0 9s.348 2.827.957 4.039l3.007-2.332z"/>
-                                    <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-                                </svg>
-                                <span>Continuar com Google</span>
-                            </button>
-                            
-                            <button type="button" id="btnMicrosoftAuth" class="btn-social-auth btn-microsoft" aria-label="Continuar com Microsoft">
-                                <svg class="social-icon" width="18" height="18" viewBox="0 0 21 21">
-                                    <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
-                                    <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
-                                    <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
-                                    <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
-                                </svg>
-                                <span>Continuar com Microsoft</span>
-                            </button>
-                        </div>
-
-                        <div class="auth-social-separator">
-                            <span>ou entre com seu e-mail</span>
-                        </div>
-                    </div>
-
-                    <!-- Mensagem de Status de Autenticação Social -->
-                    <div id="socialAuthStatus" class="auth-social-status hidden" role="status" aria-live="polite">
-                        <span class="auth-status-spinner"></span>
-                        <span id="socialAuthStatusText">Conectando...</span>
-                    </div>
-
-                    <!-- Mensagem Geral de Erro de Login -->
-                    <div id="loginErrorAlert" class="cadastro-alert-error hidden" role="alert">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/></svg>
-                        <span id="loginErrorText">E-mail ou senha incorretos.</span>
-                    </div>
-
-                    <form id="loginForm" class="cadastro-form" novalidate>
-                        
-                        <!-- Campo: E-mail -->
-                        <div class="cadastro-field-group" id="groupLoginEmail">
-                            <label for="loginEmail" class="cadastro-label">
-                                E-mail profissional <span class="cadastro-required">*</span>
-                            </label>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.801V4.697l-5.803 3.546z"/></svg>
-                                </span>
-                                <input 
-                                    type="email" 
-                                    id="loginEmail" 
-                                    name="email" 
-                                    class="cadastro-input" 
-                                    placeholder="seuemail@empresa.com ou pessoal" 
-                                    autocomplete="email" 
-                                    required>
-                                <span class="cadastro-status-icon" aria-hidden="true"></span>
-                            </div>
-                            <span class="cadastro-error-msg" id="errorLoginEmail">Informe um endereço de e-mail válido.</span>
-                        </div>
-
-                        <!-- Campo: Senha -->
-                        <div class="cadastro-field-group" id="groupLoginPassword">
-                            <div class="cadastro-label-row">
-                                <label for="loginPassword" class="cadastro-label">
-                                    Senha <span class="cadastro-required">*</span>
-                                </label>
-                                <button type="button" id="btnForgotPassword" class="cadastro-link-btn" aria-label="Recuperar senha">
-                                    Esqueceu sua senha?
-                                </button>
-                            </div>
-                            <div class="cadastro-input-box">
-                                <span class="cadastro-input-icon" aria-hidden="true">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
-                                </span>
-                                <input 
-                                    type="password" 
-                                    id="loginPassword" 
-                                    name="senha" 
-                                    class="cadastro-input" 
-                                    placeholder="Sua senha de acesso" 
-                                    autocomplete="current-password" 
-                                    required>
-                                <button type="button" class="btn-toggle-pwd cadastro-toggle-pwd" data-target="loginPassword" aria-label="Mostrar ou ocultar senha">
-                                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>
-                                </button>
-                            </div>
-                            <span class="cadastro-error-msg" id="errorLoginPassword">Informe sua senha para entrar.</span>
-                        </div>
-
-                        <!-- Botão Principal de Login -->
-                        <div class="cadastro-submit-box">
-                            <button type="submit" id="btnSubmitLogin" class="cadastro-btn-submit">
-                                <span class="cadastro-btn-text">ENTRAR</span>
-                                <span class="cadastro-spinner hidden" aria-hidden="true"></span>
-                            </button>
-                        </div>
-
-                    </form>
-
-                    <!-- Rodapé do Card -->
-                    <div class="cadastro-card-footer">
-                        <span>Não possui uma conta?</span>
-                        <a href="cadastro.html" class="cadastro-footer-link">Cadastre-se gratuitamente</a>
-                    </div>
-
-                </div>
-
-                <!-- Tela de Sucesso de Login (Oculta Inicialmente) -->
-                <div id="loginSuccessContainer" class="cadastro-success-container hidden" role="region" aria-live="polite">
-                    <div class="cadastro-success-badge">
-                        <svg class="cadastro-success-check-icon" viewBox="0 0 52 52">
-                            <circle class="cadastro-check-circle" cx="26" cy="26" r="24" fill="none"/>
-                            <path class="cadastro-check-path" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-                        </svg>
-                    </div>
-                    
-                    <h2 class="cadastro-success-title">Login realizado com sucesso!</h2>
-                    <p class="cadastro-success-subtitle">
-                        Redirecionando para seu perfil profissional...
-                    </p>
-
-                    <div class="cadastro-user-summary-card">
-                        <div class="cadastro-user-summary-avatar" id="loginSuccessAvatar">U</div>
-                        <div class="cadastro-user-summary-info">
-                            <strong id="loginSuccessName">Usuário</strong>
-                            <span id="loginSuccessEmail">email@exemplo.com</span>
-                        </div>
-                    </div>
-                </div>
-
+                    <label class="check"><input type="checkbox" name="remember" checked><span>Manter conectado neste dispositivo</span></label>
+                    <button class="btn btn-lg btn-block" type="submit">Entrar</button>
+                </form>
+                <div class="divider-text">ou</div>
+                <button type="button" class="btn btn-outline btn-block" id="demoBtn"><span data-icon="sparkles"></span>Explorar com uma conta de demonstração</button>
+                <p class="text-xs text-subtle text-center mt-2">A conta de demonstração já vem com perfil preenchido e candidaturas de exemplo.</p>
             </div>
         </div>
     </main>
 
-    <!-- Modal Moderno de Recuperação de Senha -->
-    <div id="forgotPasswordModal" class="login-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
-        <div class="login-modal-card">
-            <div class="login-modal-header">
-                <div class="login-modal-icon">
-                    <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
-                </div>
-                <div>
-                    <h3 id="forgotModalTitle" class="login-modal-title">Recuperação de Senha</h3>
-                    <p class="login-modal-subtitle">Insira o e-mail cadastrado para receber o link de redefinição.</p>
-                </div>
-                <button type="button" id="closeForgotModal" class="login-modal-close" aria-label="Fechar">&times;</button>
-            </div>
-            
-            <form id="formForgotPassword">
-                <div class="cadastro-field-group">
-                    <label for="forgotEmail" class="cadastro-label">E-mail cadastrado</label>
-                    <div class="cadastro-input-box">
-                        <span class="cadastro-input-icon" aria-hidden="true">
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.801V4.697l-5.803 3.546z"/></svg>
-                        </span>
-                        <input type="email" id="forgotEmail" class="cadastro-input" placeholder="seuemail@empresa.com" required>
-                    </div>
-                </div>
-
-                <div id="forgotSuccessAlert" class="cadastro-alert-success hidden">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
-                    <span>Instruções enviadas com sucesso para seu e-mail!</span>
-                </div>
-
-                <div class="login-modal-actions">
-                    <button type="button" id="btnCancelForgot" class="cadastro-btn-success-secondary" style="flex:1;">Cancelar</button>
-                    <button type="submit" id="btnSubmitForgot" class="cadastro-btn-submit" style="flex:1;">
-                        <span>Enviar Link</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Botao Voltar ao Topo -->
-    <button id="btnTopo" aria-label="Voltar para o topo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></button>
-
-    <!-- Widget de Acessibilidade Flutuante -->
-    <div class="floating-access-wrapper">
-        <button id="btnAccessibility" class="floating-access-btn" aria-label="Menu de Acessibilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-        </button>
-        <div id="accessibilityMenu" class="floating-access-menu">
-            <div class="access-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.25"/><path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/></svg>
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessMenu" aria-label="Fechar menu">&times;</button>
-            </div>
-
-            <div class="access-content">
-                <div class="access-group">
-                    <h4>Modo de Visão</h4>
-                    <div class="access-grid">
-                        <button id="btn-mode-normal"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></svg> Padrão</button>
-                        <button id="btn-mode-protanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Protanopia</button>
-                        <button id="btn-mode-deuteranopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Deuteranopia</button>
-                        <button id="btn-mode-tritanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Tritanopia</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Tamanho da Fonte</h4>
-                    <div class="access-flex">
-                        <button id="btnFontDecrease" aria-label="Diminuir Fonte">A-</button>
-                        <button id="btnFontDefault" aria-label="Tamanho Padrão">A</button>
-                        <button id="btnFontIncrease" aria-label="Aumentar Fonte">A+</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Leitura em Voz Alta</h4>
-                    <div class="access-flex">
-                        <button id="btnTtsPlay" title="Ouvir Página"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg></button>
-                        <button id="btnTtsPause" title="Pausar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></button>
-                        <button id="btnTtsResume" title="Continuar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/><path d="M13 4v8h2V4h-2z"/></svg></button>
-                        <button id="btnTtsStop" title="Parar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg></button>
-                    </div>
-                    <div class="tts-settings mt-2">
-                        <label>Velocidade: <select id="ttsRate"><option value="0.7">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label>
-                        <label>Volume: <select id="ttsVolume"><option value="0.3">Baixo</option><option value="0.6">Médio</option><option value="1" selected>Alto</option></select></label>
-                    </div>
-                    <div id="ttsStatus" class="tts-status hidden">Leitura em andamento...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast de Acessibilidade -->
-    <div id="toastNotification" class="toast-notification"></div>
-
-    <!-- VLibras Widget -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div vp></div>
-        </div>
-    </div>
-
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
-    <script src="script.js"></script>
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/auth.js"></script>
 </body>
 </html>
-

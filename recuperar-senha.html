@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar senha | Orbis</title>
+    <meta name="description" content="Recupere o acesso à sua conta Orbis.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Recuperar senha | Orbis">
+    <meta property="og:description" content="Recupere o acesso à sua conta Orbis.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="recuperar">
+    <main class="auth-page">
+        <aside class="auth-side">
+            <a href="index.html" class="brand"><img src="assets/img/brand/orbis-mark-64.png" alt="" width="40" height="40"><span class="brand-text"><span class="brand-name">ORBIS</span><span class="brand-sub">Desenvolvimento Profissional</span></span></a>
+            <div data-jelly></div>
+            <h2>Acontece com todo mundo.</h2>
+            <p>Em poucos passos você cria uma nova senha e volta a acompanhar suas oportunidades.</p>
+        </aside>
+        <div class="auth-main">
+            <div class="auth-top"><a href="login.html" class="btn btn-ghost btn-sm"><span data-icon="arrowLeft"></span>Voltar para o login</a></div>
+            <div class="auth-box">
+                <div class="stepper" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+                <h1 id="rTitle">Recuperar senha</h1>
+                <p class="sub" id="rSub">Informe o e-mail da sua conta para receber um código de verificação.</p>
+                <div id="authAlert"></div>
+                <form id="r1" novalidate class="grid" style="gap:18px">
+                    <div class="field"><label for="rEmail">E-mail</label><input class="input" id="rEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+                    <button class="btn btn-lg btn-block" type="submit">Enviar código</button>
+                </form>
+                <form id="r2" novalidate class="grid" style="gap:18px" hidden>
+                    <div class="field"><label for="rCode">Código de verificação</label><input class="input" id="rCode" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" style="letter-spacing:.4em;font-size:1.3rem;text-align:center"></div>
+                    <button class="btn btn-lg btn-block" type="submit">Verificar código</button>
+                    <button class="btn btn-ghost btn-block" type="button" id="resend">Reenviar código</button>
+                </form>
+                <form id="r3" novalidate class="grid" style="gap:18px" hidden>
+                    <div class="field"><label for="rPass">Nova senha</label><div class="input-action"><input class="input" id="rPass" name="password" type="password" autocomplete="new-password"><button type="button" data-toggle-password></button></div><span class="field-help">Mínimo de 8 caracteres, com maiúscula, minúscula, número e caractere especial.</span></div>
+                    <div class="field"><label for="rPass2">Confirmar nova senha</label><div class="input-action"><input class="input" id="rPass2" name="password2" type="password" autocomplete="new-password"><button type="button" data-toggle-password></button></div></div>
+                    <button class="btn btn-lg btn-block" type="submit">Salvar nova senha</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/auth.js"></script>
+</body>
+</html>

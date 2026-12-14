@@ -1,167 +1,52 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Não Encontrada | Orbis</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Página não encontrada | Orbis</title>
+    <meta name="description" content="A página que você procurou não existe ou foi movida.">
+    <meta name="theme-color" content="#0f2754">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Orbis Desenvolvimento Profissional">
+    <meta property="og:title" content="Página não encontrada | Orbis">
+    <meta property="og:description" content="A página que você procurou não existe ou foi movida.">
+    <meta property="og:image" content="assets/img/brand/orbis-mark-192.png">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script src="assets/js/boot.js"></script>
 </head>
-<body>
-    <!-- Tela de Carregamento (Loading Screen) -->
-    <div id="loadingScreen" class="loading-screen">
-        <div class="particles-container"></div>
-        <div class="loading-content">
-            <div class="loading-logo-wrapper">
-                <div class="loading-logo">
-                    <img src="orbis-jellyfish.png" alt="Orbis Logo" class="loading-logo-img">
+<body data-page="404">
+    <div id="site-header"></div>
+
+    <main>
+        <section class="section">
+            <div class="container container-md text-center">
+                <p class="eyebrow">Erro 404</p>
+                <h1>Página não encontrada</h1>
+                <p class="lead">O endereço que você acessou não existe ou foi movido. Que tal buscar uma vaga?</p>
+                <form class="hero-search" action="vagas.html" role="search" style="max-width:560px;margin:28px auto 0">
+                    <div class="input-icon"><span data-icon="search"></span><input class="input" type="search" name="q" placeholder="Cargo, empresa ou palavra-chave" aria-label="Buscar vagas"></div>
+                    <button class="btn" type="submit">Buscar</button>
+                </form>
+                <div class="flex gap-2 wrap mt-4" style="justify-content:center">
+                    <a class="btn btn-outline" href="index.html"><span data-icon="home"></span>Página inicial</a>
+                    <a class="btn btn-outline" href="empresas.html"><span data-icon="building"></span>Empresas</a>
+                    <a class="btn btn-outline" href="contato.html"><span data-icon="chat"></span>Ajuda</a>
                 </div>
-                <h2 class="loading-brand">ORBIS</h2>
             </div>
-            <div class="loading-messages" id="loadingMessages">Conectando talentos a oportunidades...</div>
-            <div class="loading-progress-container">
-                <div class="loading-progress-bar" id="loadingProgressBar"></div>
-            </div>
-            <div class="loading-percentage" id="loadingPercentage">0%</div>
-        </div>
-    </div>
-
-    <!-- Decorações de Fundo -->
-    <div class="decoration dec-top-left" aria-hidden="true"></div>
-    <div class="decoration dec-bottom-right" aria-hidden="true"></div>
-
-    <!-- Cabeçalho Simplificado -->
-    <header class="header">
-        <div class="logo">
-            <img src="orbis-jellyfish.png" alt="Orbis Logo" class="logo-icon" id="logo-evolutiva">
-            <span class="logo-text">ORBIS DESENVOLVIMENTO PROFISSIONAL</span>
-        </div>
-        <nav class="navigation">
-            <div class="header-controls" style="margin-left: 1rem;">
-                <button id="dark-mode-toggle" class="theme-btn" aria-label="Alternar tema">
-                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
-                    <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <main class="not-found-main">
-        <div class="error-illustration reveal">
-            <!-- Ilustração Vetorial: Maleta Profissional / Documento com Lupa de Busca -->
-            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <!-- Documento / Currículo Fundo -->
-                <path fill="currentColor" opacity="0.1" d="M150 40H70c-11.046 0-20 8.954-20 20v100c0 11.046 8.954 20 20 20h80c11.046 0 20-8.954 20-20V60c0-11.046-8.954-20-20-20z"/>
-                <path fill="var(--white)" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M140 30H60c-11.046 0-20 8.954-20 20v100c0 11.046 8.954 20 20 20h80c11.046 0 20-8.954 20-20V50c0-11.046-8.954-20-20-20z"/>
-                <!-- Linhas do documento simulando vagas / texto -->
-                <path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M70 70h40M70 100h60M70 130h40"/>
-                
-                <!-- Lupa Animada (Procurando Oportunidades) -->
-                <g class="magnifying-glass">
-                    <circle cx="125" cy="125" r="28" fill="var(--floating-card-bg)" stroke="currentColor" stroke-width="8"/>
-                    <path fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" d="M145 145l25 25"/>
-                    <!-- Brilho no vidro da Lupa -->
-                    <path fill="currentColor" opacity="0.2" d="M110 115a15 15 0 0 1 15-15 15 15 0 0 0-15 15z"/>
-                </g>
-            </svg>
-        </div>
-        
-        <div class="error-content reveal">
-            <h1 class="error-code">404</h1>
-            <h2 class="error-title">Página não encontrada</h2>
-            <p class="error-message">Ops! Parece que esta oportunidade escapou. A página que você procura não existe ou foi movida.</p>
-            
-            <p class="error-quote">
-                "Toda jornada profissional tem seus desvios. Continue explorando novas oportunidades."
-            </p>
-            
-            <div class="error-actions">
-                <a href="index.html" class="btn btn-primary">Voltar para a Página Inicial</a>
-                <a href="index.html#vagas" class="btn btn-outline-alt">Explorar Oportunidades</a>
-            </div>
-        </div>
+        </section>
     </main>
 
-    <footer class="footer" style="padding-top: 2rem;">
-        <div class="footer-bottom" style="border-top: none;">
-            <p>© 2026 Orbis Desenvolvimento Profissional. Todos os direitos reservados.</p>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
 
-    <!-- Toast de Acessibilidade -->
-    <div id="toastNotification" class="toast-notification"></div>
-
-    <!-- Botao Voltar ao Topo -->
-    <button id="btnTopo" aria-label="Voltar para o topo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5"/></svg></button>
-
-    <!-- Widget de Acessibilidade Flutuante -->
-    <div class="floating-access-wrapper">
-        <button id="btnAccessibility" class="floating-access-btn" aria-label="Menu de Acessibilidade" title="Opções de Acessibilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <circle cx="12" cy="4" r="2.25"/>
-                <path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/>
-            </svg>
-        </button>
-        <div id="accessibilityMenu" class="floating-access-menu" role="dialog" aria-label="Opções de Acessibilidade">
-            <div class="access-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <circle cx="12" cy="4" r="2.25"/>
-                    <path d="M20.5 7.5c-2.3.8-4.7 1.2-7 1.2s-4.7-.4-7-1.2l-.5 1.9c2.5.9 5.1 1.3 7.5 1.3v3.8l-3.2 6.5 1.8.9 3.4-6.9 3.4 6.9 1.8-.9-3.2-6.5v-3.8c2.4 0 5-.4 7.5-1.3l-.5-1.9z"/>
-                </svg>
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessMenu" aria-label="Fechar menu">&times;</button>
-            </div>
-            
-            <div class="access-content">
-                <div class="access-group">
-                    <h4>Modo de Visão</h4>
-                    <div class="access-grid">
-                        <button id="btn-mode-normal"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></svg> Padrão</button>
-                        <button id="btn-mode-protanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Protanopia</button>
-                        <button id="btn-mode-deuteranopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Deuteranopia</button>
-                        <button id="btn-mode-tritanopia"><svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg> Tritanopia</button>
-                    </div>
-                </div>
-                
-                <div class="access-group">
-                    <h4>Tamanho da Fonte</h4>
-                    <div class="access-flex">
-                        <button id="btnFontDecrease" aria-label="Diminuir Fonte">A-</button>
-                        <button id="btnFontDefault" aria-label="Tamanho Padrão">A</button>
-                        <button id="btnFontIncrease" aria-label="Aumentar Fonte">A+</button>
-                    </div>
-                </div>
-
-                <div class="access-group">
-                    <h4>Leitura em Voz Alta</h4>
-                    <div class="access-flex">
-                        <button id="btnTtsPlay" title="Ouvir Página"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg></button>
-                        <button id="btnTtsPause" title="Pausar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg></button>
-                        <button id="btnTtsResume" title="Continuar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/><path d="M13 4v8h2V4h-2z"/></svg></button>
-                        <button id="btnTtsStop" title="Parar Leitura"><svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg></button>
-                    </div>
-                    <div class="tts-settings mt-2">
-                        <label>Velocidade: <select id="ttsRate"><option value="0.7">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label>
-                        <label>Volume: <select id="ttsVolume"><option value="0.3">Baixo</option><option value="0.6">Médio</option><option value="1" selected>Alto</option></select></label>
-                    </div>
-                    <div id="ttsStatus" class="tts-status hidden">Leitura em andamento...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- VLibras Widget -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div vp></div>
-        </div>
-    </div>
-
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
-    <script src="script.js"></script>
+    <script src="assets/js/data-jobs.js"></script>
+    <script src="assets/js/data-content.js"></script>
+    <script src="assets/js/app.js"></script>
 </body>
 </html>
